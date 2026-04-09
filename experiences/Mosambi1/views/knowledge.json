@@ -1,0 +1,38 @@
+{
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "7a8f86b8-8159-4218-a025-dfeaae3f20c7",
+  "label" : "Knowledge",
+  "regions" : [ {
+    "id" : "283a6c0b-5d6d-4668-a873-b99d5f1fd57c",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "id" : "f0950a32-846c-4074-abe0-e19fde8ff0c2",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "33bfe20b-5dd8-4660-87af-7cb58f7ac300",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Knowledge"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "e892782a-9a29-48f8-bdc7-18cba7c59e1c",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "8c9dde58-5112-4228-a570-6365635a19c5",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-knowledge"
+}

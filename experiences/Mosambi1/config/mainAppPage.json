@@ -1,0 +1,11 @@
+{
+  "cmsSettings" : { },
+  "currentThemeId" : "178a4285-ce49-4097-9775-20861ed27df2",
+  "headMarkup" : "<link rel=\"shortcut icon\" type=\"image/png\" href=\"/sfsites/c/resource/MosambiFavicon\"/>\n<script>\n\n    window.addEventListener(\n\n        \"onEmbeddedMessagingReady\", () => {\n\n            console.log(\n\n                'Inside Messaging Ready Block'\n\n            );\n\n            let userId = $A.get(\n\n                '$SObjectType.CurrentUser.Id'\n\n            );\n\n            console.log( \n\n                'User Id', \n\n                userId\n\n            );\n\n            embeddedservice_bootstrap.prechatAPI.setHiddenPrechatFields(\n\n                {\n\n                    'Current_User_Id' : userId\n\n                }\n\n            );\n\n        }\n\n    );\n\n</script>",
+  "id" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "isLockerServiceEnabled" : true,
+  "isRelaxedCSPLevel" : true,
+  "label" : "main",
+  "templateName" : "Service Community Template",
+  "type" : "appPage"
+}

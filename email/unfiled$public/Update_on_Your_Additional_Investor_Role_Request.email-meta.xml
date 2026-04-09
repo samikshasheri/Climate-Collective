@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <name>Update on Your Additional Investor Role Request</name>
+    <style>none</style>
+    <subject>Update on Your Additional Investor Role Request</subject>
+    <textOnly>Dear {!Role__c.OwnerFullName},
+
+Thank you for your interest in requesting an additional investor role.
+
+We regret to inform you that your request has been rejected after careful review.
+
+Request Details
+
+User Name
+{!Role__c.OwnerFullName}
+New Additional Role Requested
+{!Role__c.Community_Identity__c}
+Status
+✗ Rejected
+
+If you have any questions or would like to submit a new request, please feel free to reach out to us.
+
+Best Regards,
+
+Mosambi Team</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

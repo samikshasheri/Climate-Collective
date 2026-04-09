@@ -1,0 +1,8 @@
+Hello Mosambi User,
+
+Your Event "{!Mosambi_Events__c.Name}" has been approved.
+
+Approved By:{!ApprovalRequest.Process_Approver} 
+Comments:{!ApprovalRequest.Comments} 
+
+Thank you.

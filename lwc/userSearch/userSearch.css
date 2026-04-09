@@ -1,0 +1,374 @@
+@import "c/cssUtility";
+
+.selected-container {
+    min-height: 44px;
+    padding: 8px;
+    border: 1px solid black;
+    border-radius: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+    margin-top: 6px;
+}
+
+.placeholder {
+    color: #888;
+    font-size: 14px;
+}
+
+.badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #f3f3f3;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    overflow: hidden;
+}
+
+.avatar.small {
+    width: 36px;
+    height: 36px;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.username {
+    font-size: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #0176d3;
+}
+
+.name {
+    font-size: 12px;
+}
+
+.remove-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.search-trigger {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border: 1px solid #d8dde6;
+    border-radius: 8px;
+    background: #ffffff;
+    position: relative;
+}
+
+.search-trigger input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 14px;
+    background: transparent;
+    box-shadow: none;
+}
+
+.search-trigger:focus-within {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.dropdown {
+    position: relative;
+    border: 1px solid #d8dde6;
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    margin-top: -1px;
+    max-height: 300px;
+    overflow-y: auto;
+    background: white;
+}
+
+.dropdown input {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-bottom: 1px solid #eee;
+    outline: none;
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    cursor: pointer;
+}
+
+.dropdown-item:hover {
+    background: #f3f3f3;
+}
+
+.user-details {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.status {
+    padding: 10px;
+    text-align: center;
+    font-size: 14px;
+    color: #888;
+}
+
+.check-icon {
+    color: #0176d3;
+}
+
+/* TABS */
+.tabs-card {
+    background: hsl(var(--card));
+    border-radius: 1rem;
+}
+
+.tabs-nav-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    border-bottom: 1px solid hsl(var(--border));
+}
+.tabs-list-container {
+    flex: 1;
+    overflow: hidden;
+    min-width: 0;
+}
+.tabs-list {
+    display: flex;
+    gap: 1rem;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+}
+
+.tab-button:focus,
+.tab-button:focus-visible {
+    outline: none;
+    scroll-margin: 0;
+    scroll-margin-top: 0;
+}
+
+.tabs-list-container,
+.tabs-list {
+    scroll-margin: 0;
+    overflow-anchor: none;
+}
+
+/* Individual tab buttons */
+.tab-button {
+    flex-shrink: 0;
+    background: transparent;
+    border: none;
+    padding: 0.75rem 0.25rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: hsl(var(--muted-foreground));
+    position: relative;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.15s;
+}
+
+.tab-button:hover {
+    color: #0a3a3f;
+}
+
+.tab-active {
+    color: #0a3a3f;
+    font-weight: 600;
+}
+
+.tab-active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #B2DB0D;
+    border-radius: 2px 2px 0 0;
+}
+
+/* Tab content area */
+.tabs-content {
+    padding-top: 1rem;
+}
+
+.user-list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 4px 2px;
+    overflow-y: auto;
+}
+
+/* ---- Card ---- */
+.user-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    transition: background-color 0.22s ease, transform 0.22s ease, opacity 0.32s ease, max-height 0.32s ease;
+    animation: slideIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+    overflow: hidden;
+    max-height: 120px;
+}
+
+.user-card:hover {
+    background-color: rgba(178, 219, 13, 0.25);
+    cursor: pointer;
+    transform: translateY(-2px);
+}
+
+/* ---- Slide-in Keyframe ---- */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---- Removing animation ---- */
+.user-card.removing {
+    opacity: 0;
+    transform: translateX(30px) scale(0.97);
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin: 0;
+    border-width: 0;
+    pointer-events: none;
+}
+
+/* ---- Left Section: Avatar + Details ---- */
+.permitted-user-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+/* ---- Text Details ---- */
+.user-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.user-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.3;
+}
+
+.user-email {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.3;
+}
+
+/* ---- Remove Button ---- */
+.remove-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    border-radius: 8px;
+    color:  #e05252;
+    transition: background 0.18s ease, color 0.18s ease, transform 0.15s ease;
+    flex-shrink: 0;
+    padding: 0;
+    margin-left: 10px;
+}
+
+.remove-btn:hover {
+    background: #fde8e8;
+    transform: scale(1.15);
+}
+
+.remove-btn:active {
+    color: #b83232;
+    transform: scale(0.92);
+}
+
+.x-icon {
+    width: 16px;
+    height: 16px;
+    pointer-events: none;
+}
+
+/* ---- Empty State ---- */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 40px 20px;
+    color: black;
+    text-align: center;
+    animation: slideIn 0.3s ease both;
+}
+
+.empty-icon {
+    width: 48px;
+    height: 48px;
+    opacity: 0.45;
+}
+
+.empty-text {
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0;
+    color: var(--text-secondary);
+}

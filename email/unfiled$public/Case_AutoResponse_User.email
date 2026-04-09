@@ -1,0 +1,13 @@
+Hi {!Case.SuppliedName},
+
+Thank you for contacting Mosambi Support. We have received your request and created a case for you.
+
+Case Details:
+Case Number: {!Case.CaseNumber}
+Subject: {!Case.Subject}
+
+Our team will review your request and respond within 4-5 business days.
+
+
+Thank you,
+Mosambi Support Team

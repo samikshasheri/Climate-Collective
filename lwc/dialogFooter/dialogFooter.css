@@ -1,0 +1,19 @@
+.dialog-footer {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.5rem;
+}
+
+@media (min-width: 640px) {
+    .dialog-footer {
+        flex-direction: row;
+        justify-content: flex-end;
+        padding-top: 20px;
+    }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+    .dialog-footer{
+        padding: 24px 0px 0px 10px;
+    }
+}

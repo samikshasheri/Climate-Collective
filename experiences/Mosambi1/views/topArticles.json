@@ -1,0 +1,103 @@
+{
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "4f7a222f-81a5-46c9-83e5-a4defc7c380f",
+  "label" : "Top Articles",
+  "regions" : [ {
+    "id" : "8d0dff66-15ba-4367-81c4-af97bbb7c0e6",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "numberOfTopicsToDisplay" : 10,
+        "searchHint" : "Type a topic name, use the arrow keys to select your topic, then press Enter.",
+        "title" : "Topics"
+      },
+      "componentName" : "forceCommunity:topicsOnRecordWrapper",
+      "id" : "d608c893-56ab-4eaa-a2bb-876ab164cc56",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "richTextValue" : "<h1 style=\"text-align: center;\"><strong style=\"font-size: 20px; color: rgb(30, 36, 67);\">Top Articles</strong></h1>"
+      },
+      "componentName" : "forceCommunity:richTextInline",
+      "id" : "2e45d604-88b7-4427-af10-12ae0ecaadc0",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "numberOfArticles" : 5,
+        "showTitle" : true,
+        "title" : "Top Articles",
+        "topicList" : [ {
+          "isPublic" : true,
+          "name" : "0TODf000000DiISOA0"
+        }, {
+          "isPublic" : true,
+          "name" : "0TODf000000DiIXOA0"
+        }, {
+          "isPublic" : true,
+          "name" : "0TODf000000MUh6OAG"
+        } ]
+      },
+      "componentName" : "forceCommunity:topArticleList",
+      "id" : "8e664773-ef21-4b0f-a46a-0f115b1829dd",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "articleListPageSize" : 10,
+        "showTitle" : true,
+        "title" : "Articles",
+        "topicId" : "Faq"
+      },
+      "componentName" : "selfService:topicRelatedArticle",
+      "id" : "1bd8e408-ff49-491c-a786-0943172b2681",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "numberOfArticles" : 8,
+        "title" : "Trending Articles",
+        "topicId" : "Faq"
+      },
+      "componentName" : "selfService:topicTrendingArticles42",
+      "id" : "3a8ce3cb-655e-42c3-a8fe-59a30631a903",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "d5c39ddc-61e5-4c37-a9cb-77039fbdb3e1",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "9e6af56d-e1df-4848-9f4c-51ee23456bba",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Top Articles"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "6fdd5304-0982-43f9-bc5a-83ff687f6516",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "d373213e-25df-4e2a-a190-836429ec9369",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "top-articles"
+}

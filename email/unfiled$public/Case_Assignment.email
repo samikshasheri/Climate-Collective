@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  /* Import Brand Font: Montserrat */
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+  
+  body { margin: 0; padding: 0; background-color: #F4F4F4; font-family: 'Montserrat', sans-serif; }
+  .content { width: 100%; max-width: 600px; margin: 0 auto; background-color: #FFFFFF; border-radius: 8px; overflow: hidden; box-shadow: 0px 2px 5px rgba(0,0,0,0.1); }
+  
+  /* RESPONSIVE */
+  @media only screen and (max-width: 600px) {
+    .content { width: 100% !important; }
+    .header { padding: 20px !important; }
+    .details-table td { display: block; width: 100%; padding-left: 0 !important; }
+  }
+</style>
+</head>
+<body style="margin: 0; padding: 20px; background-color: #F4F4F4; font-family: 'Montserrat', sans-serif;">
+
+  <table class="content" align="center" cellpadding="0" cellspacing="0" border="0" style="background-color: #FFFFFF; width: 600px; border-radius: 8px; border-collapse: separate;">
+    
+<tr>
+      <td bgcolor="#16464C" style="background: linear-gradient(90deg, #B2DB0D 0%, #16464C 100%); padding: 30px; text-align: center;">
+        <h1 style="color: #FFFFFF; font-size: 24px; margin: 0; font-weight: 700; font-family: 'Montserrat', sans-serif;">
+          New Case Assignment
+        </h1>
+        <p style="color: #FFFFFF; margin: 5px 0 0 0; font-size: 14px; opacity: 0.9; font-family: 'Montserrat', sans-serif;">
+          Case #{!Case.CaseNumber}
+        </p>
+      </td>
+    </tr>
+
+    <tr>
+      <td style="padding: 40px; color: #333333;">
+        
+        <p style="font-size: 16px; margin-top: 0; margin-bottom: 20px; color: #16464C; font-weight: 600;">
+          Hello {!Case.OwnerFullName},
+        </p>
+        
+        <p style="font-size: 15px; line-height: 1.6; margin-bottom: 25px; color: #555555;">
+          A new case has been assigned to you and is now available in your queue. Please review the details below.
+        </p>
+
+        <table width="100%" cellpadding="10" cellspacing="0" border="0" style="background-color: #F9F9F9; border-left: 4px solid #16464C; margin-bottom: 25px;">
+          <tr>
+            <td width="30%" style="font-weight: 600; color: #16464C; vertical-align: top;">Case Number:</td>
+            <td style="color: #333333;">{!Case.CaseNumber}</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 600; color: #16464C; vertical-align: top;">Subject:</td>
+            <td style="color: #333333;">{!Case.Subject}</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 600; color: #16464C; vertical-align: top;">Status:</td>
+            <td style="color: #333333;">{!Case.Status}</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 600; color: #16464C; vertical-align: top;">Description:</td>
+            <td style="color: #333333; font-style: italic;">{!Case.Description}</td>
+          </tr>
+        </table>
+
+        <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-bottom: 30px;">
+          <tr>
+            <td align="center">
+              <a href="{!Case.Link}" style="background-color: #16464C; color: #FFFFFF; font-size: 16px; font-weight: 600; text-decoration: none; padding: 14px 28px; border-radius: 4px; display: inline-block;">
+                View Case Record
+              </a>
+            </td>
+          </tr>
+        </table>
+
+        <p style="font-size: 14px; color: #888888; text-align: center; margin-bottom: 0;">
+          If you need assistance, please reach out to your team lead.
+        </p>
+
+      </td>
+    </tr>
+
+    <tr>
+      <td style="background-color: #F8F9FA; padding: 20px; text-align: center; border-top: 2px solid #B2DB0D; color: #888888; font-size: 12px;">
+        <strong>MOSAMBI</strong> Internal Notification System<br>
+        <span style="font-size: 11px;">Please do not reply directly to this automated email.</span>
+      </td>
+    </tr>
+
+  </table>
+</body>
+</html>

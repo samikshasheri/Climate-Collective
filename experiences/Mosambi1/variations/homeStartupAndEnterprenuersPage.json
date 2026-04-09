@@ -1,0 +1,13 @@
+{
+  "componentVariants" : [ {
+    "id" : "5c9cc0d7-9415-4be9-96e9-9d4297becc16",
+    "propertyOverrides" : {
+      "activeViewId" : "6a674d78-34d7-4dd2-b3bc-052dfcf88cab"
+    },
+    "targetId" : "6da6cac6-d354-40b4-b3c8-883bfa90a6c6",
+    "type" : "componentVariant"
+  } ],
+  "developerName" : "Home_Startup_and_Enterprenuers_Page",
+  "id" : "b879300c-7f90-41fd-992e-e906bcd80ece",
+  "type" : "experienceVariation"
+}

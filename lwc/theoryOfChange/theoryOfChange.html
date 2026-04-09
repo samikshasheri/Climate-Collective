@@ -1,0 +1,140 @@
+<template>
+
+    <c-dialog is-open={isOpen} show-close-button={isOpen} close-on-overlay-click={isOpen} onclose={handleDialogClose}
+        width="mdScreen">
+
+        <c-dialog-header>
+            <c-dialog-title>
+                {dialogTitle}
+            </c-dialog-title>
+        </c-dialog-header>
+
+        <form class="grid-view">
+            <div class="grid-full-width">
+                <c-label-wrapper required="true"> Problem Statement</c-label-wrapper>
+                <c-textarea-wrapper name="problemStatement" value={formData.problemStatement}
+                    onchange={handleInputChange} validate-on-blur="true">
+                </c-textarea-wrapper>
+            </div>
+
+
+            <div class="grid-full-width">
+                <c-label-wrapper required="true"> Theory of Change</c-label-wrapper>
+                <c-textarea-wrapper name="theoryOfChange" value={formData.theoryOfChange} onchange={handleInputChange}
+                    validate-on-blur="true">
+                </c-textarea-wrapper>
+            </div>
+
+            <div class="grid-full-width">
+                <c-label-wrapper>Key Impact Metrics</c-label-wrapper>
+                <c-textarea-wrapper name="keyImpactMetrics" validate-on-blur="true" value={formData.keyImpactMetrics}
+                    onchange={handleInputChange}>
+                </c-textarea-wrapper>
+            </div>
+
+
+            <div class="grid-full-width">
+                <c-label-wrapper>Type of Activities</c-label-wrapper>
+                <c-multi-select-dropdown name="typeOfActivities" value={formData.typeOfActivities}
+                    options={activityOptions} onselect={handleSelect}>
+                </c-multi-select-dropdown>
+            </div>
+
+            <template if:true={showOtherActivities}>
+                <div class="grid-full-width">
+                    <c-label-wrapper required="true"> Other Type Of Activities</c-label-wrapper>
+                    <c-textarea-wrapper value={formData.otherActivities} name="otherActivities"
+                        onchange={handleInputChange} custom-validation-type="LONG_TEXT" validate-on-blur="true">
+                    </c-textarea-wrapper>
+                    <p class="otherPickValue"><small><span>Note: </span>Please fill the Other Type Of Activities
+                            seperated
+                            by commas.</small></p>
+                </div>
+            </template>
+
+            <div class="grid-full-width">
+                <c-label-wrapper>Countries Of Operation</c-label-wrapper>
+                <c-multi-select-dropdown name="countriesOfOperation" value={formData.countriesOfOperation}
+                    options={countryOptions} onselect={handleSelect}>
+                </c-multi-select-dropdown>
+            </div>
+            <div class="grid-full-width">
+                <c-label-wrapper>Target Beneficiaries</c-label-wrapper>
+                <c-input-wrapper name="targetBeneficiaries" validate-on-change="true"
+                    value={formData.targetBeneficiaries} onchange={handleInputChange}>
+                </c-input-wrapper>
+            </div>
+            <div class="grid-full-width">
+                <c-label-wrapper required="true"> Solution</c-label-wrapper>
+                <c-textarea-wrapper name="solution" value={formData.solution} onchange={handleInputChange}
+                    validate-on-blur="true">
+                </c-textarea-wrapper>
+            </div>
+            <div class="grid-full-width">
+                <c-label-wrapper>Office Street</c-label-wrapper>
+                <c-input-wrapper value={formData.officeStreet} validate-on-change="true" name="officeStreet"
+                    onchange={handleInputChange}>
+                </c-input-wrapper>
+            </div>
+            <div>
+                <c-label-wrapper>Office Country</c-label-wrapper>
+                <c-custom-select options={countryOptions} value={formData.officeCountry} name="officeCountry"
+                    onselect={countryChange}></c-custom-select>
+            </div>
+            <div>
+                <c-label-wrapper>Office State</c-label-wrapper>
+                <c-custom-select options={stateOptions} value={formData.officeState} name="officeState"
+                    onselect={handleSelect}></c-custom-select>
+            </div>
+            <div>
+                <c-label-wrapper>Office City</c-label-wrapper>
+                <c-input-wrapper value={formData.officeCity} name="officeCity" validate-on-change="true"
+                    onchange={handleInputChange}>
+                </c-input-wrapper>
+            </div>
+            <div class="child">
+                <c-label-wrapper>Office PinCode</c-label-wrapper>
+                <c-input-wrapper value={formData.officePinCode} name="officePincode" validate-on-change="true"
+                    onchange={handleInputChange}></c-input-wrapper>
+            </div>
+            <div>
+                <c-label-wrapper>Short To Medium Outcomes</c-label-wrapper>
+                <c-input-wrapper name="shortToMediumOutcomes" validate-on-change="true"
+                    value={formData.shortToMediumOutcomes} onchange={handleInputChange}>
+                </c-input-wrapper>
+            </div>
+            <div>
+                <c-label-wrapper>Impact Matrices</c-label-wrapper>
+                <c-input-wrapper name="impactMetrics" validate-on-change="true" value={formData.impactMetrics}
+                    onchange={handleInputChange}>
+                </c-input-wrapper>
+            </div>
+
+            <div class="form-group child">
+                <c-label-wrapper>Impact Report Doc</c-label-wrapper>
+                <c-input-wrapper type="file" accept=".pdf, .docx, .xlsx, .xls, .ppt, .pptx" name="impactReportDoc" onchange={handleFileChange}>
+                </c-input-wrapper>
+            </div>
+            <div>
+                <c-label-wrapper>Theory Of Change Doc</c-label-wrapper>
+                <c-input-wrapper type="file" accept=".pdf, .docx, .xlsx, .xls, .ppt, .pptx" name="theoryOfChangeDoc" onchange={handleFileChange}>
+                </c-input-wrapper>
+            </div>
+        </form>
+        <c-dialog-footer>
+            <c-button-wrapper variant="outline" onclick={closeDialog}>
+                Cancel
+            </c-button-wrapper>
+            <c-button-wrapper onclick={handleSubmit}>
+                Save
+            </c-button-wrapper>
+        </c-dialog-footer>
+
+    </c-dialog>
+    <!-- ================= SPINNER OVERLAY (outside dialog, always on top) ================= -->
+    <template if:true={isLoading}>
+        <div class="spinner-overlay">
+            <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+        </div>
+    </template>
+</template>

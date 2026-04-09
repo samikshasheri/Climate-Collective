@@ -1,0 +1,181 @@
+<template>
+    <template if:true={isLoading}>
+        <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+    </template>
+    <c-dialog is-open={isDialogOpen} show-close-button={isDialogOpen} close-on-overlay-click={isDialogOpen}
+        onclose={handleClose} width="mdScreen">
+
+        <c-dialog-header>
+            <c-dialog-title>{modalTitle}</c-dialog-title>
+        </c-dialog-header>
+
+        <form class="modal-form" onsubmit={handleSubmit}>
+            <div class="trackrecord">
+                <!-- Startup Info -->
+                <div class="form-group">
+                    <c-label-wrapper required="true"> Startup Name</c-label-wrapper>
+                    <c-input-wrapper name="startupName" value={formData.startupName} onchange={handleInputChange}
+                        validate-on-change="true">
+                    </c-input-wrapper>
+                </div>
+
+                <!-- Logo -->
+                <div class="form-group">
+                    <c-label-wrapper>Startup Logo</c-label-wrapper>
+                    <c-input-wrapper type="file" name="logo" onchange={handleFile} accept=".jpg, .png, .jpeg">
+                    </c-input-wrapper>
+                </div>
+
+                <!-- Domain -->
+                <div class="form-group grid-full-width">
+                    <c-label-wrapper required="true"> Domain</c-label-wrapper>
+                    <c-multi-select-dropdown options={domainOptions} value={formData.domain} name="domain"
+                        onselect={handleInputChange}>
+                    </c-multi-select-dropdown>
+                </div>
+
+                <!-- Other Domain -->
+<template if:true={isOtherDomain}>
+    <div class="form-group grid-full-width">
+        <c-label-wrapper required="true">Specify other domain</c-label-wrapper>
+        <c-input-wrapper type="text" name="otherDomain" value={formData.otherDomain}
+            onchange={handleInputChange}
+            placeholder="Describe the domain..."
+            validate-on-change="true">
+        </c-input-wrapper>
+    </div>
+</template>
+
+                <!-- Track Record Description -->
+                <div class="form-group grid-full-width">
+                    <c-label-wrapper>Description of Track Record</c-label-wrapper>
+                    <c-textarea-wrapper name="trackRecordDescription" validate-on-blur="true"
+                        value={formData.trackRecordDescription} onchange={handleInputChange}>
+                    </c-textarea-wrapper>
+                </div>
+
+                <div class="form-group grid-full-width">
+                    <c-label-wrapper required="true"> Description of Startup</c-label-wrapper>
+                    <c-textarea-wrapper name="startupDescription" validate-on-blur="true"
+                        value={formData.startupDescription} onchange={handleInputChange}>
+                    </c-textarea-wrapper>
+                </div>
+
+                <!-- Website -->
+                <div class="form-group">
+                    <c-label-wrapper required="true"> Website Link</c-label-wrapper>
+                    <c-input-wrapper type="url" name="website" validate-on-change="true" value={formData.website}
+                        onchange={handleInputChange}>
+                    </c-input-wrapper>
+                </div>
+
+                <!-- Investment Details -->
+                <div class="form-group">
+                    <c-label-wrapper>Investment Amount</c-label-wrapper>
+                    <c-input-wrapper type="number" name="investmentAmount" validate-on-change="true"
+                        value={formData.investmentAmount} onchange={handleInputChange}>
+                    </c-input-wrapper>
+                </div>
+
+                <div class="form-group">
+                    <c-label-wrapper>Pre / Post Money Valuation</c-label-wrapper>
+                    <c-input-wrapper type="number" name="valuation" validate-on-change="true" value={formData.valuation}
+                        onchange={handleInputChange}>
+                    </c-input-wrapper>
+                </div>
+
+                <div class="form-group">
+                    <c-label-wrapper required="true">CAGR</c-label-wrapper>
+                    <c-input-wrapper type="number" name="cagr" validate-on-change="true" value={formData.cagr}
+                        onchange={handleInputChange}>
+                    </c-input-wrapper>
+                </div>
+
+                <!-- Deal Type -->
+                <div class="form-group">
+                    <c-label-wrapper required="true"> Deal Type</c-label-wrapper>
+                    <c-custom-select options={dealTypeOptions} value={formData.dealType} name="dealType"
+                        onselect={handleInputChange}>
+                    </c-custom-select>
+                </div>
+
+                <!-- Stage -->
+                <div class="form-group">
+                    <c-label-wrapper>Investment Stage</c-label-wrapper>
+                    <c-custom-select options={stageOptions} value={formData.investmentStage} name="investmentStage"
+                        onselect={handleInputChange}>
+                    </c-custom-select>
+                </div>
+
+                <!-- Dates -->
+                <div class="form-group">
+                    <c-label-wrapper required="true"> Year of Investment</c-label-wrapper>
+                    <c-input-wrapper type="month" name="investmentYear" validate-on-change="true"
+                        value={formData.investmentYear} onchange={handleInputChange}>
+                    </c-input-wrapper>
+                </div>
+
+                <!-- Exit Status -->
+                <div class="form-group checkbox">
+                    <c-label-wrapper> Have you exited?</c-label-wrapper>
+                    <c-input-wrapper type="checkbox" checked={formData.exited} name="exited"
+                        onchange={handleInputChange} input-size="checkbox">
+                    </c-input-wrapper>
+                </div>
+
+                <div class="form-group">
+                    <c-label-wrapper required="true"> If yes, year of exit</c-label-wrapper>
+                    <c-input-wrapper type="month" name="exitYear" validate-on-change="true" value={formData.exitYear}
+                        onchange={handleInputChange} disabled={hasExited} min={minExitYear}>
+                    </c-input-wrapper>
+                    <template if:true={exitYearError}>
+                        <p style="color: #c23934; font-size: 0.8rem; margin-top: 4px;">
+                            ⚠️ {exitYearError}
+                        </p>
+                    </template>
+                </div>
+
+                <!-- Exit -->
+                <div class="form-group">
+                    <c-label-wrapper>Exit Take</c-label-wrapper>
+                    <c-input-wrapper type="number" name="exitTake" validate-on-change="true" value={formData.exitTake}
+                        onchange={handleInputChange} disabled={hasExited}>
+                    </c-input-wrapper>
+                </div>
+
+                <div class="form-group">
+                    <c-label-wrapper>Exit Valuation</c-label-wrapper>
+                    <c-input-wrapper type="number" name="exitValuation" validate-on-change="true"
+                        value={formData.exitValuation} onchange={handleInputChange} disabled={hasExited}>
+                    </c-input-wrapper>
+                </div>
+
+                <!-- Round Info -->
+                <div class="form-group checkbox">
+                    <c-label-wrapper>Did you lead the round?</c-label-wrapper>
+                    <c-input-wrapper type="checkbox" name="ledRound" validate-on-change="true"
+                        checked={formData.ledRound} onchange={handleInputChange} input-size="checkbox">
+                    </c-input-wrapper>
+                </div>
+
+                <div class="form-group checkbox">
+                    <c-label-wrapper> Invested with someone else?</c-label-wrapper>
+                    <c-input-wrapper type="checkbox" checked={formData.coInvested} name="coInvested"
+                        onchange={handleInputChange} input-size="checkbox">
+                    </c-input-wrapper>
+                </div>
+            </div>
+            <c-dialog-footer>
+                <c-button-wrapper variant="outline" onclick={closeDialog}>
+                    Cancel
+                </c-button-wrapper>
+                <c-button-wrapper type="submit">
+                    Save
+                </c-button-wrapper>
+            </c-dialog-footer>
+        </form>
+    </c-dialog>
+    <template if:true={isLoading}>
+        <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+    </template>
+</template>

@@ -1,0 +1,13 @@
+{
+  "componentVariants" : [ {
+    "id" : "5236a65e-c278-422f-813b-0a2f77c55430",
+    "propertyOverrides" : {
+      "activeViewId" : "162bae98-e2a7-4929-b6da-36faef5c3f15"
+    },
+    "targetId" : "141f1d50-6620-42f1-973b-388af66834e3",
+    "type" : "componentVariant"
+  } ],
+  "developerName" : "TICKETSCases_TICKETSCases_Page",
+  "id" : "210a1b56-65eb-4da5-8952-ffdc1b1aba6b",
+  "type" : "experienceVariation"
+}

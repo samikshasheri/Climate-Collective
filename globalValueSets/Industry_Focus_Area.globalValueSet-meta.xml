@@ -1,0 +1,506 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Agriculture</fullName>
+        <default>false</default>
+        <label>Agriculture</label>
+    </customValue>
+    <customValue>
+        <fullName>Forestry</fullName>
+        <default>false</default>
+        <label>Forestry</label>
+    </customValue>
+    <customValue>
+        <fullName>Fishing &amp; Aquaculture</fullName>
+        <default>false</default>
+        <label>Fishing &amp; Aquaculture</label>
+    </customValue>
+    <customValue>
+        <fullName>Mining</fullName>
+        <default>false</default>
+        <label>Mining</label>
+    </customValue>
+    <customValue>
+        <fullName>Oil &amp; Gas</fullName>
+        <default>false</default>
+        <label>Oil &amp; Gas</label>
+    </customValue>
+    <customValue>
+        <fullName>Coal Mining</fullName>
+        <default>false</default>
+        <label>Coal Mining</label>
+    </customValue>
+    <customValue>
+        <fullName>Renewable Energy</fullName>
+        <default>false</default>
+        <label>Renewable Energy</label>
+    </customValue>
+    <customValue>
+        <fullName>Power Generation</fullName>
+        <default>false</default>
+        <label>Power Generation</label>
+    </customValue>
+    <customValue>
+        <fullName>Utilities (Water, Electricity, Gas)</fullName>
+        <default>false</default>
+        <label>Utilities (Water, Electricity, Gas)</label>
+    </customValue>
+    <customValue>
+        <fullName>Energy Storage</fullName>
+        <default>false</default>
+        <label>Energy Storage</label>
+    </customValue>
+    <customValue>
+        <fullName>Manufacturing</fullName>
+        <default>false</default>
+        <label>Manufacturing</label>
+    </customValue>
+    <customValue>
+        <fullName>Automotive</fullName>
+        <default>false</default>
+        <label>Automotive</label>
+    </customValue>
+    <customValue>
+        <fullName>Electric Vehicles</fullName>
+        <default>false</default>
+        <label>Electric Vehicles</label>
+    </customValue>
+    <customValue>
+        <fullName>Aerospace &amp; Defense</fullName>
+        <default>false</default>
+        <label>Aerospace &amp; Defense</label>
+    </customValue>
+    <customValue>
+        <fullName>Shipbuilding</fullName>
+        <default>false</default>
+        <label>Shipbuilding</label>
+    </customValue>
+    <customValue>
+        <fullName>Construction</fullName>
+        <default>false</default>
+        <label>Construction</label>
+    </customValue>
+    <customValue>
+        <fullName>Real Estate</fullName>
+        <default>false</default>
+        <label>Real Estate</label>
+    </customValue>
+    <customValue>
+        <fullName>Infrastructure Development</fullName>
+        <default>false</default>
+        <label>Infrastructure Development</label>
+    </customValue>
+    <customValue>
+        <fullName>Cement &amp; Building Materials</fullName>
+        <default>false</default>
+        <label>Cement &amp; Building Materials</label>
+    </customValue>
+    <customValue>
+        <fullName>Steel &amp; Metals</fullName>
+        <default>false</default>
+        <label>Steel &amp; Metals</label>
+    </customValue>
+    <customValue>
+        <fullName>Chemicals</fullName>
+        <default>false</default>
+        <label>Chemicals</label>
+    </customValue>
+    <customValue>
+        <fullName>Petrochemicals</fullName>
+        <default>false</default>
+        <label>Petrochemicals</label>
+    </customValue>
+    <customValue>
+        <fullName>Pharmaceuticals</fullName>
+        <default>false</default>
+        <label>Pharmaceuticals</label>
+    </customValue>
+    <customValue>
+        <fullName>Biotechnology</fullName>
+        <default>false</default>
+        <label>Biotechnology</label>
+    </customValue>
+    <customValue>
+        <fullName>Medical Devices</fullName>
+        <default>false</default>
+        <label>Medical Devices</label>
+    </customValue>
+    <customValue>
+        <fullName>Healthcare Services</fullName>
+        <default>false</default>
+        <label>Healthcare Services</label>
+    </customValue>
+    <customValue>
+        <fullName>Hospitals &amp; Clinics</fullName>
+        <default>false</default>
+        <label>Hospitals &amp; Clinics</label>
+    </customValue>
+    <customValue>
+        <fullName>Health Insurance</fullName>
+        <default>false</default>
+        <label>Health Insurance</label>
+    </customValue>
+    <customValue>
+        <fullName>Diagnostics &amp; Labs</fullName>
+        <default>false</default>
+        <label>Diagnostics &amp; Labs</label>
+    </customValue>
+    <customValue>
+        <fullName>Digital Health</fullName>
+        <default>false</default>
+        <label>Digital Health</label>
+    </customValue>
+    <customValue>
+        <fullName>Information Technology</fullName>
+        <default>false</default>
+        <label>Information Technology</label>
+    </customValue>
+    <customValue>
+        <fullName>Software &amp; SaaS</fullName>
+        <default>false</default>
+        <label>Software &amp; SaaS</label>
+    </customValue>
+    <customValue>
+        <fullName>Artificial Intelligence</fullName>
+        <default>false</default>
+        <label>Artificial Intelligence</label>
+    </customValue>
+    <customValue>
+        <fullName>Data &amp; Analytics</fullName>
+        <default>false</default>
+        <label>Data &amp; Analytics</label>
+    </customValue>
+    <customValue>
+        <fullName>Cybersecurity</fullName>
+        <default>false</default>
+        <label>Cybersecurity</label>
+    </customValue>
+    <customValue>
+        <fullName>Cloud Computing</fullName>
+        <default>false</default>
+        <label>Cloud Computing</label>
+    </customValue>
+    <customValue>
+        <fullName>Telecommunications</fullName>
+        <default>false</default>
+        <label>Telecommunications</label>
+    </customValue>
+    <customValue>
+        <fullName>Internet Services</fullName>
+        <default>false</default>
+        <label>Internet Services</label>
+    </customValue>
+    <customValue>
+        <fullName>Consumer Electronics</fullName>
+        <default>false</default>
+        <label>Consumer Electronics</label>
+    </customValue>
+    <customValue>
+        <fullName>Semiconductors</fullName>
+        <default>false</default>
+        <label>Semiconductors</label>
+    </customValue>
+    <customValue>
+        <fullName>Media &amp; Entertainment</fullName>
+        <default>false</default>
+        <label>Media &amp; Entertainment</label>
+    </customValue>
+    <customValue>
+        <fullName>Broadcasting</fullName>
+        <default>false</default>
+        <label>Broadcasting</label>
+    </customValue>
+    <customValue>
+        <fullName>Gaming</fullName>
+        <default>false</default>
+        <label>Gaming</label>
+    </customValue>
+    <customValue>
+        <fullName>Advertising</fullName>
+        <default>false</default>
+        <label>Advertising</label>
+    </customValue>
+    <customValue>
+        <fullName>Marketing Services</fullName>
+        <default>false</default>
+        <label>Marketing Services</label>
+    </customValue>
+    <customValue>
+        <fullName>Publishing</fullName>
+        <default>false</default>
+        <label>Publishing</label>
+    </customValue>
+    <customValue>
+        <fullName>Education</fullName>
+        <default>false</default>
+        <label>Education</label>
+    </customValue>
+    <customValue>
+        <fullName>EdTech</fullName>
+        <default>false</default>
+        <label>EdTech</label>
+    </customValue>
+    <customValue>
+        <fullName>Research &amp; Development</fullName>
+        <default>false</default>
+        <label>Research &amp; Development</label>
+    </customValue>
+    <customValue>
+        <fullName>Training &amp; Skills Development</fullName>
+        <default>false</default>
+        <label>Training &amp; Skills Development</label>
+    </customValue>
+    <customValue>
+        <fullName>Banking</fullName>
+        <default>false</default>
+        <label>Banking</label>
+    </customValue>
+    <customValue>
+        <fullName>Financial Services</fullName>
+        <default>false</default>
+        <label>Financial Services</label>
+    </customValue>
+    <customValue>
+        <fullName>FinTech</fullName>
+        <default>false</default>
+        <label>FinTech</label>
+    </customValue>
+    <customValue>
+        <fullName>Insurance</fullName>
+        <default>false</default>
+        <label>Insurance</label>
+    </customValue>
+    <customValue>
+        <fullName>Asset Management</fullName>
+        <default>false</default>
+        <label>Asset Management</label>
+    </customValue>
+    <customValue>
+        <fullName>Venture Capital</fullName>
+        <default>false</default>
+        <label>Venture Capital</label>
+    </customValue>
+    <customValue>
+        <fullName>Private Equity</fullName>
+        <default>false</default>
+        <label>Private Equity</label>
+    </customValue>
+    <customValue>
+        <fullName>Accounting</fullName>
+        <default>false</default>
+        <label>Accounting</label>
+    </customValue>
+    <customValue>
+        <fullName>Legal Services</fullName>
+        <default>false</default>
+        <label>Legal Services</label>
+    </customValue>
+    <customValue>
+        <fullName>Consulting</fullName>
+        <default>false</default>
+        <label>Consulting</label>
+    </customValue>
+    <customValue>
+        <fullName>Retail</fullName>
+        <default>false</default>
+        <label>Retail</label>
+    </customValue>
+    <customValue>
+        <fullName>E-commerce</fullName>
+        <default>false</default>
+        <label>E-commerce</label>
+    </customValue>
+    <customValue>
+        <fullName>Wholesale &amp; Distribution</fullName>
+        <default>false</default>
+        <label>Wholesale &amp; Distribution</label>
+    </customValue>
+    <customValue>
+        <fullName>Logistics</fullName>
+        <default>false</default>
+        <label>Logistics</label>
+    </customValue>
+    <customValue>
+        <fullName>Transportation</fullName>
+        <default>false</default>
+        <label>Transportation</label>
+    </customValue>
+    <customValue>
+        <fullName>Shipping &amp; Freight</fullName>
+        <default>false</default>
+        <label>Shipping &amp; Freight</label>
+    </customValue>
+    <customValue>
+        <fullName>Aviation</fullName>
+        <default>false</default>
+        <label>Aviation</label>
+    </customValue>
+    <customValue>
+        <fullName>Railways</fullName>
+        <default>false</default>
+        <label>Railways</label>
+    </customValue>
+    <customValue>
+        <fullName>Warehousing</fullName>
+        <default>false</default>
+        <label>Warehousing</label>
+    </customValue>
+    <customValue>
+        <fullName>Supply Chain Management</fullName>
+        <default>false</default>
+        <label>Supply Chain Management</label>
+    </customValue>
+    <customValue>
+        <fullName>Food &amp; Beverage</fullName>
+        <default>false</default>
+        <label>Food &amp; Beverage</label>
+    </customValue>
+    <customValue>
+        <fullName>Food Processing</fullName>
+        <default>false</default>
+        <label>Food Processing</label>
+    </customValue>
+    <customValue>
+        <fullName>Packaged Foods</fullName>
+        <default>false</default>
+        <label>Packaged Foods</label>
+    </customValue>
+    <customValue>
+        <fullName>Restaurants &amp; QSR</fullName>
+        <default>false</default>
+        <label>Restaurants &amp; QSR</label>
+    </customValue>
+    <customValue>
+        <fullName>Hospitality</fullName>
+        <default>false</default>
+        <label>Hospitality</label>
+    </customValue>
+    <customValue>
+        <fullName>Travel &amp; Tourism</fullName>
+        <default>false</default>
+        <label>Travel &amp; Tourism</label>
+    </customValue>
+    <customValue>
+        <fullName>Events &amp; Exhibitions</fullName>
+        <default>false</default>
+        <label>Events &amp; Exhibitions</label>
+    </customValue>
+    <customValue>
+        <fullName>Sports &amp; Recreation</fullName>
+        <default>false</default>
+        <label>Sports &amp; Recreation</label>
+    </customValue>
+    <customValue>
+        <fullName>Fashion &amp; Apparel</fullName>
+        <default>false</default>
+        <label>Fashion &amp; Apparel</label>
+    </customValue>
+    <customValue>
+        <fullName>Textiles</fullName>
+        <default>false</default>
+        <label>Textiles</label>
+    </customValue>
+    <customValue>
+        <fullName>Consumer Goods</fullName>
+        <default>false</default>
+        <label>Consumer Goods</label>
+    </customValue>
+    <customValue>
+        <fullName>FMCG</fullName>
+        <default>false</default>
+        <label>FMCG</label>
+    </customValue>
+    <customValue>
+        <fullName>Personal Care &amp; Cosmetics</fullName>
+        <default>false</default>
+        <label>Personal Care &amp; Cosmetics</label>
+    </customValue>
+    <customValue>
+        <fullName>Household Products</fullName>
+        <default>false</default>
+        <label>Household Products</label>
+    </customValue>
+    <customValue>
+        <fullName>Waste Management</fullName>
+        <default>false</default>
+        <label>Waste Management</label>
+    </customValue>
+    <customValue>
+        <fullName>Recycling</fullName>
+        <default>false</default>
+        <label>Recycling</label>
+    </customValue>
+    <customValue>
+        <fullName>Circular Economy</fullName>
+        <default>false</default>
+        <label>Circular Economy</label>
+    </customValue>
+    <customValue>
+        <fullName>Environmental Services</fullName>
+        <default>false</default>
+        <label>Environmental Services</label>
+    </customValue>
+    <customValue>
+        <fullName>Climate Tech</fullName>
+        <default>false</default>
+        <label>Climate Tech</label>
+    </customValue>
+    <customValue>
+        <fullName>Carbon Markets</fullName>
+        <default>false</default>
+        <label>Carbon Markets</label>
+    </customValue>
+    <customValue>
+        <fullName>Government &amp; Public Administration</fullName>
+        <default>false</default>
+        <label>Government &amp; Public Administration</label>
+    </customValue>
+    <customValue>
+        <fullName>Public Policy &amp; Governance</fullName>
+        <default>false</default>
+        <label>Public Policy &amp; Governance</label>
+    </customValue>
+    <customValue>
+        <fullName>Defense &amp; Homeland Security</fullName>
+        <default>false</default>
+        <label>Defense &amp; Homeland Security</label>
+    </customValue>
+    <customValue>
+        <fullName>Non-profits &amp; NGOs</fullName>
+        <default>false</default>
+        <label>Non-profits &amp; NGOs</label>
+    </customValue>
+    <customValue>
+        <fullName>Foundations &amp; Philanthropy</fullName>
+        <default>false</default>
+        <label>Foundations &amp; Philanthropy</label>
+    </customValue>
+    <customValue>
+        <fullName>Multilateral Organizations</fullName>
+        <default>false</default>
+        <label>Multilateral Organizations</label>
+    </customValue>
+    <customValue>
+        <fullName>Urban Development</fullName>
+        <default>false</default>
+        <label>Urban Development</label>
+    </customValue>
+    <customValue>
+        <fullName>Smart Cities</fullName>
+        <default>false</default>
+        <label>Smart Cities</label>
+    </customValue>
+    <customValue>
+        <fullName>Space Technology</fullName>
+        <default>false</default>
+        <label>Space Technology</label>
+    </customValue>
+    <customValue>
+        <fullName>Robotics &amp; Automation</fullName>
+        <default>false</default>
+        <label>Robotics &amp; Automation</label>
+    </customValue>
+    <description>These values are used in Active programs and service providers user basics.</description>
+    <masterLabel>Industry Focus Area</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

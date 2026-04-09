@@ -1,0 +1,15 @@
+{
+  "componentVariants" : [ {
+    "id" : "58328c50-777a-4a4b-ab23-81c44af0297a",
+    "propertyOverrides" : {
+      "componentAttributes" : {
+        "navigationMenuEditorRefresh" : "Govt_Agency_Navigation"
+      }
+    },
+    "targetId" : "1329fb18-f1d9-409c-a03b-fd446e31b96e",
+    "type" : "componentVariant"
+  } ],
+  "developerName" : "Home_Theme_Navigation_Menu_7_Component_Properties",
+  "id" : "4f9d4d27-b8c3-4f9d-89ba-d972afb03915",
+  "type" : "experienceVariation"
+}

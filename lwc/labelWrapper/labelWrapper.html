@@ -1,0 +1,6 @@
+<template>
+    <label class={computedClass} for={forid}>
+        <template if:true={required}><span class="requiredHastrick">*</span></template>
+        <slot></slot>
+    </label>
+</template>

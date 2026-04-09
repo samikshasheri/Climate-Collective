@@ -1,0 +1,76 @@
+@import 'c/cssUtility';
+
+:host {
+    --primary-bg: hsl(var(--primary));
+    --primary-fg: hsl(var(--primary-foreground));
+    --secondary-bg: hsl(var(--secondary));
+    --secondary-fg: hsl(var(--secondary-foreground));
+    --destructive-bg: hsl(var(--destructive));
+    --destructive-fg: hsl(var(--destructive-foreground));
+    --border-color: hsl(var(--border));
+    --ring-color: hsl(var(--ring));
+    --foreground: hsl(var(--foreground));
+}
+
+/* === Base Badge Styles === */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 9999px;
+    border: 1px solid transparent;
+    padding: 0.125rem 0.625rem; 
+    font-size: 0.75rem; 
+    font-weight: 600; 
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    outline: none;
+    cursor: default;
+}
+
+/* === Default Variant === */
+.badge-default {
+    background-color: var(--primary-bg);
+    color: var(--primary-fg);
+}
+.badge-default:hover {
+    background-color: color-mix(in srgb, var(--primary-bg) 80%, black);
+}
+.badge-default:focus {
+    box-shadow: 0 0 0 2px var(--ring-color), 0 0 0 4px white;
+}
+
+/* === Secondary Variant === */
+.badge-secondary {
+    background-color: var(--secondary-bg);
+    color: var(--secondary-fg);
+}
+.badge-secondary:hover {
+    background-color: color-mix(in srgb, var(--secondary-bg) 80%, black);
+}
+.badge-secondary:focus {
+    box-shadow: 0 0 0 2px var(--ring-color), 0 0 0 4px white;
+}
+
+/* === Destructive Variant === */
+.badge-destructive {
+    background-color: var(--destructive-bg);
+    color: var(--destructive-fg);
+}
+.badge-destructive:hover {
+    background-color: color-mix(in srgb, var(--destructive-bg) 80%, black);
+}
+.badge-destructive:focus {
+    box-shadow: 0 0 0 2px var(--ring-color), 0 0 0 4px white;
+}
+
+/* === Outline Variant === */
+.badge-outline {
+    background-color: transparent;
+    color: var(--foreground);
+    border-color: var(--border-color);
+}
+.badge-outline:hover {
+    background-color: hsl(var(--muted));
+}
+.badge-outline:focus {
+    box-shadow: 0 0 0 2px var(--ring-color), 0 0 0 4px white;
+}

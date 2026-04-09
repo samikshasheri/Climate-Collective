@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "d5202b52-5ace-4e3e-9fc5-b28284113f15",
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "configurationTags" : [ ],
+  "devName" : "Mosambi_Events_Detail__c",
+  "id" : "a7114c9e-a111-4466-94ca-d522d751e622",
+  "label" : "Mosambi Events Detail",
+  "objectApiName" : "Mosambi_Events__c",
+  "routeType" : "detail-a0X",
+  "type" : "route",
+  "urlPrefix" : "mosambi-events"
+}

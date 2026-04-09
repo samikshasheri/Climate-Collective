@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "739e117e-4464-4a3c-9b9d-4acde5a4f65d",
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "configurationTags" : [ ],
+  "devName" : "connect__c",
+  "id" : "74560488-c1e9-4207-be20-e29cc3dd7361",
+  "label" : "Connect",
+  "pageAccess" : "UseParent",
+  "routeType" : "custom-connect",
+  "type" : "route",
+  "urlPrefix" : "connect"
+}

@@ -1,0 +1,88 @@
+.dashboard-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: space-between;
+}
+
+.card {
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    padding: 1rem 1.5rem;
+    min-width: 230px;
+    flex: 1;
+    border: 1px solid #eaeaea;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: default;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 1rem;
+}
+
+.card.green .icon {
+    background-color: #e6f8ec;
+    color: #22c55e;
+}
+
+.card.blue .icon {
+    background-color: #e8f0fe;
+    color: #2563eb;
+}
+
+.card.purple .icon {
+    background-color: #f3e8ff;
+    color: #8b5cf6;
+}
+
+.card.orange .icon {
+    background-color: #fff4e6;
+    color: #f97316;
+}
+
+.content h2 {
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.content p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #64748b;
+}
+
+.trend {
+    display: flex;
+    align-items: center;
+    font-size: 0.8rem;
+    margin-top: 4px;
+    gap: 4px;
+}
+
+.trend.up {
+    color: #16a34a;
+}
+
+.trend.down {
+    color: #dc2626;
+}
+
+.trend.neutral {
+    color: #6b7280;
+}

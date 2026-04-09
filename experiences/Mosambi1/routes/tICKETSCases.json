@@ -1,0 +1,12 @@
+{
+  "activeViewId" : null,
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "configurationTags" : [ ],
+  "devName" : "TICKETS_Cases__c",
+  "id" : "141f1d50-6620-42f1-973b-388af66834e3",
+  "label" : "TICKETS(Cases)",
+  "pageAccess" : "UseParent",
+  "routeType" : "custom-ticketscases",
+  "type" : "route",
+  "urlPrefix" : "ticketscases"
+}

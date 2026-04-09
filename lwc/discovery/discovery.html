@@ -1,0 +1,181 @@
+<template>
+    <!-- PARENT WRAPPER FOR FULL COMPONENT -->
+    <div class="discovery-hub-wrapper">
+
+        <!-- PAGE HEADING -->
+        <h1 class="page-heading">Discovery Hub</h1>
+        <p class="page-description">
+            Explore and search government schemes based on sectors and geography
+        </p>
+
+        <!-- SEARCH AREA -->
+        <div class="search-Wrapper">
+            <div class="search-bar">
+                <span class="search-btn" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18">
+                        <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"></circle>
+                        <line x1="16.65" y1="16.65" x2="22" y2="22" stroke="currentColor" stroke-width="2"></line>
+                    </svg>
+                </span>
+
+                <input 
+                    type="text"
+                    class="custom-search-input"
+                    placeholder="Search by policy name..."
+                    value={searchKeyword}
+                    oninput={handleSearchChange}
+                />
+            </div>
+        </div>
+
+        <!-- CARDS + FILTERS CONTAINER -->
+        <div class="cards-and-filters">
+
+            <!-- FILTER SECTION (LEFT) -->
+            <div class="filter-container">
+
+                <!-- RESULTS COUNT (TOP) -->
+                <template if:true={filteredSchemes.length}>
+                    <div class="result-count-wrapper">
+                        <p class="result-count">
+                            Showing {startIndex} - {endIndex} of {filteredSchemes.length} results
+                        </p>
+                    </div>
+                </template>
+
+                <!-- STATES DROPDOWN -->
+                <div class="filter-block state-dropdown">
+                    <!-- Dynamic class binding for arrow rotation -->
+                    <div class={stateHeadingClass} onclick={toggleStateDropdown}>
+                        {stateHeading}
+                    </div>
+
+                    <template if:true={showStateDropdown}>
+                        <div class="dropdown-list">
+                            <div class="dropdown-item" data-value="" onclick={handleStateSelect}>
+                                All Geography
+                            </div>
+
+                            <template for:each={stateOptions} for:item="s">
+                                <div 
+                                    key={s}
+                                    class="dropdown-item"
+                                    data-value={s}
+                                    onclick={handleStateSelect}>
+                                    {s}
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- SECTORS DROPDOWN -->
+                <div class="filter-block sector-dropdown">
+                    <!-- Dynamic class binding for arrow rotation -->
+                    <div class={sectorHeadingClass} onclick={toggleSectorDropdown}>
+                        {sectorHeading}
+                    </div>
+
+                    <template if:true={showSectorDropdown}>
+                        <div class="dropdown-list">
+                            <div class="dropdown-item" data-value="" onclick={handleSectorSelect}>
+                                All Sectors
+                            </div>
+
+                            <template for:each={sectorOptions} for:item="s">
+                                <div 
+                                    key={s}
+                                    class="dropdown-item"
+                                    data-value={s}
+                                    onclick={handleSectorSelect}>
+                                    {s}
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+
+                <!--  CLEAR FILTERS (BOTTOM) -->
+                <div class="clear-filters">
+                    <button class="clear-btn" onclick={clearAllFilters}>
+                        Clear Filters
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- CARDS GRID (RIGHT) -->
+            <template if:true={pagedSchemes.length}>
+                <div class="card-grid">
+                    <template for:each={pagedSchemesWithTags} for:item="sc">
+                        <div 
+                            key={sc.Id}
+                            class="card">
+
+                            <div class="title-row">
+                                <h2 class="title">{sc.Name}</h2>
+                                <div class="tag-group">
+                                    <template if:true={sc.firstTag}>
+                                        <span class="tag">{sc.firstTag}</span>
+                                    </template>
+                                    <template if:true={sc.remainingTags}>
+                                        <span class="tag tag-more">+{sc.remainingTags} more</span>
+                                    </template>
+                                </div>
+                            </div>
+
+                            <p class="description">{sc.Description__c}</p>
+
+                            <div class="info">
+                                <p><strong>Focus Sector:</strong> {sc.Focus_Sector__c}</p>
+                                <p><strong>Nodal Agency:</strong> {sc.Nodal_Agency__c}</p>
+                            </div>
+
+                            <div class="button-group">
+                                <button 
+                                    class="view-details-btn"
+                                    data-id={sc.Id}
+                                    data-file={sc.File__c}
+                                    onclick={handleViewDetails}>
+                                    View Details
+                                </button>
+
+                                <button 
+                                    class="explore-btn"
+                                    data-link={sc.Link_to_Scheme__c}
+                                    onclick={openPolicy}>
+                                    Explore Policy
+                                </button>
+                            </div>
+
+                        </div>
+                    </template>
+                </div>
+            </template>
+
+        </div>
+
+        <!-- PAGINATION -->
+        <template if:true={filteredSchemes.length}>
+            <div class="pagination">
+                <button class="page-btn" onclick={prevPage} disabled={isPrevDisabled}>
+                    Previous
+                </button>
+                <span class="page-number">
+                    Page {currentPage} of {totalPages}
+                </span>
+                <button class="page-btn" onclick={nextPage} disabled={isNextDisabled}>
+                    Next
+                </button>
+            </div>
+        </template>
+
+        <!-- NO DATA -->
+        <template if:true={showNoData}>
+            <div class="no-results-wrapper">
+                <p>No schemes found.</p>
+            </div>
+        </template>
+
+    </div>
+</template>

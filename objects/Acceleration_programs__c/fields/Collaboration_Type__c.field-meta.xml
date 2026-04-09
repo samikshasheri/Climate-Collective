@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Collaboration_Type__c</fullName>
+    <label>Collaboration Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Implementation support</fullName>
+                <default>false</default>
+                <label>Implementation support</label>
+            </value>
+            <value>
+                <fullName>Program delivery support</fullName>
+                <default>false</default>
+                <label>Program delivery support</label>
+            </value>
+            <value>
+                <fullName>Technical assistance</fullName>
+                <default>false</default>
+                <label>Technical assistance</label>
+            </value>
+            <value>
+                <fullName>Research &amp; analysis support</fullName>
+                <default>false</default>
+                <label>Research &amp; analysis support</label>
+            </value>
+            <value>
+                <fullName>Knowledge &amp; advisory support</fullName>
+                <default>false</default>
+                <label>Knowledge &amp; advisory support</label>
+            </value>
+            <value>
+                <fullName>Pilot or proof-of-concept execution</fullName>
+                <default>false</default>
+                <label>Pilot or proof-of-concept execution</label>
+            </value>
+            <value>
+                <fullName>Co-creation / solution development</fullName>
+                <default>false</default>
+                <label>Co-creation / solution development</label>
+            </value>
+            <value>
+                <fullName>Technology deployment</fullName>
+                <default>false</default>
+                <label>Technology deployment</label>
+            </value>
+            <value>
+                <fullName>Capacity building &amp; training delivery</fullName>
+                <default>false</default>
+                <label>Capacity building &amp; training delivery</label>
+            </value>
+            <value>
+                <fullName>Monitoring, evaluation &amp; learning (MEL)</fullName>
+                <default>false</default>
+                <label>Monitoring, evaluation &amp; learning (MEL)</label>
+            </value>
+            <value>
+                <fullName>Data collection &amp; validation</fullName>
+                <default>false</default>
+                <label>Data collection &amp; validation</label>
+            </value>
+            <value>
+                <fullName>Field execution / on-ground operations</fullName>
+                <default>false</default>
+                <label>Field execution / on-ground operations</label>
+            </value>
+            <value>
+                <fullName>Program management support (PMU)</fullName>
+                <default>false</default>
+                <label>Program management support (PMU)</label>
+            </value>
+            <value>
+                <fullName>Communications &amp; outreach support</fullName>
+                <default>false</default>
+                <label>Communications &amp; outreach support</label>
+            </value>
+            <value>
+                <fullName>Market access / scale-up support</fullName>
+                <default>false</default>
+                <label>Market access / scale-up support</label>
+            </value>
+            <value>
+                <fullName>System design &amp; architecture support</fullName>
+                <default>false</default>
+                <label>System design &amp; architecture support</label>
+            </value>
+            <value>
+                <fullName>Solution customization &amp; localization</fullName>
+                <default>false</default>
+                <label>Solution customization &amp; localization</label>
+            </value>
+            <value>
+                <fullName>Integration with existing systems</fullName>
+                <default>false</default>
+                <label>Integration with existing systems</label>
+            </value>
+            <value>
+                <fullName>Operations &amp; process optimization</fullName>
+                <default>false</default>
+                <label>Operations &amp; process optimization</label>
+            </value>
+            <value>
+                <fullName>Regulatory compliance support</fullName>
+                <default>false</default>
+                <label>Regulatory compliance support</label>
+            </value>
+            <value>
+                <fullName>Policy implementation support</fullName>
+                <default>false</default>
+                <label>Policy implementation support</label>
+            </value>
+            <value>
+                <fullName>Standards development &amp; alignment</fullName>
+                <default>false</default>
+                <label>Standards development &amp; alignment</label>
+            </value>
+            <value>
+                <fullName>Testing, validation &amp; certification</fullName>
+                <default>false</default>
+                <label>Testing, validation &amp; certification</label>
+            </value>
+            <value>
+                <fullName>Quality assurance &amp; audits</fullName>
+                <default>false</default>
+                <label>Quality assurance &amp; audits</label>
+            </value>
+            <value>
+                <fullName>Procurement &amp; vendor management support</fullName>
+                <default>false</default>
+                <label>Procurement &amp; vendor management support</label>
+            </value>
+            <value>
+                <fullName>Financial structuring &amp; modeling support</fullName>
+                <default>false</default>
+                <label>Financial structuring &amp; modeling support</label>
+            </value>
+            <value>
+                <fullName>Risk assessment &amp; mitigation support</fullName>
+                <default>false</default>
+                <label>Risk assessment &amp; mitigation support</label>
+            </value>
+            <value>
+                <fullName>Impact measurement &amp; reporting</fullName>
+                <default>false</default>
+                <label>Impact measurement &amp; reporting</label>
+            </value>
+            <value>
+                <fullName>Data platform development</fullName>
+                <default>false</default>
+                <label>Data platform development</label>
+            </value>
+            <value>
+                <fullName>Tool or platform maintenance &amp; support</fullName>
+                <default>false</default>
+                <label>Tool or platform maintenance &amp; support</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>5</visibleLines>
+</CustomField>

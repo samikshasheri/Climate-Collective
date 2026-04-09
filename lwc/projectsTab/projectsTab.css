@@ -1,0 +1,225 @@
+@import "c/cssUtility";
+
+.projects-tab {
+    font-family: Montserrat;
+    padding: 1rem;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.author-name {
+    font-weight: bold;
+}
+
+.projects-view-more-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 8px;
+}
+
+.title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    cursor: default;
+}
+
+.add-project-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+.projects-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.resource-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    align-items: baseline;
+}
+
+.resource-link {
+    display: block;
+    font-size: 13px;
+    color: #1a73e8;
+    text-decoration: none;
+    margin-bottom: 0.25rem;
+}
+
+.resource-link:hover {
+    text-decoration: underline;
+}
+
+.hyper-link{
+    text-decoration: underline;
+     color: #64748b;
+    cursor: pointer !important;
+}
+
+/* Section container */
+.reviews-section {
+    background: #ffffff;
+    border-radius: 12px;
+    margin-top: 16px;
+    cursor: default;
+}
+
+/* Header */
+.reviews-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.reviews-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* Review Card */
+.review-card {
+    background: #f7f7f7;
+    padding: 14px 16px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
+
+/* Review Header */
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Author */
+.author-name {
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.review-author {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Meta (date + edit) */
+.review-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.review-date {
+    font-size: 13px;
+    color: #7a7a7a;
+    white-space: nowrap;
+}
+
+/* Review text */
+.review-text {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #333;
+    line-height: 1.5;
+}
+
+/* View more */
+.view-more-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 12px;
+}
+
+.view-more-btn {
+    background: none;
+    border: none;
+    color: #5f9b00;
+    font-weight: 600;
+    cursor: pointer;
+}
+.projects-view-more-wrapper {
+    display: flex;
+    justify-content: center;  
+    margin-top: 16px;        
+}
+
+/* Empty state */
+.no-reviews {
+    font-size: 13px;
+    color: #888;
+    text-align: center;
+    padding: 12px 0;
+}
+
+.empty-card {
+    text-align: center;
+    padding: 2rem;
+    border-radius: 0.5rem;
+}
+
+.empty-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 0.5rem;
+}
+
+.empty-subtitle {
+    font-size: 13px;
+    color: #777;
+    margin-top: 0.25rem;
+}
+
+@media (max-width: 639px) {
+
+    .header,
+    .reviews-header,
+    .review-header,
+    .review-meta {
+        flex-direction: column;
+    }
+
+    c-button-wrapper {
+        width: 100%;
+    }
+
+    svg {
+        width: 16px;
+    }
+
+    .reviews-header {
+        gap: 5px;
+    }
+
+    .review-meta {
+        width: 100%;
+    }
+}
+
+@media (max-width:586px) {
+    .projects-tab {
+        padding-left: 0px;
+        padding-right: 0px;
+    }
+
+    .review-author {
+        gap: 15px;
+    }
+
+    .review-text {
+        text-align: center;
+    }
+}

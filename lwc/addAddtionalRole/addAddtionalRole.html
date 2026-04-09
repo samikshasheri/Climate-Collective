@@ -1,0 +1,128 @@
+<template>
+<c-button-wrapper onclick={openDialog}>
+    Manage Community Identity
+</c-button-wrapper>
+
+<c-dialog is-open={isDialogOpen} show-close-button={isDialogOpen} onclose={closeDialog}
+    close-on-overlay-click={isDialogOpen} close-on-escape={isDialogOpen} lwc:ref="roleDialog">
+    <c-dialog-header>
+<template if:true={isMenuView}>
+    <c-dialog-title>Manage Community Identity</c-dialog-title>
+</template>
+<template if:true={isAddView}>
+    <c-dialog-title>Add Community Identity</c-dialog-title>
+</template>
+<template if:true={isDeleteView}>
+    <c-dialog-title>Delete Community Identity</c-dialog-title>
+</template>
+</c-dialog-header>
+
+    <!-- MENU VIEW -->
+    <template if:true={isMenuView}>
+        <div class="menu-grid">
+            <button class="menu-card menu-card--add" onclick={goToAddView}>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                    stroke="currentColor" class="menu-card__icon menu-card__icon--add">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                </svg>
+                <div class="menu-card__text">
+                    <p class="menu-card__title">Add Community Identity</p>
+                    <p class="menu-card__subtitle">Add a new community identity to your profile</p>
+                </div>
+            </button>
+            <button class="menu-card menu-card--delete" onclick={goToDeleteView}>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                    stroke="currentColor" class="menu-card__icon menu-card__icon--delete">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M22 10.5h-6m-2.25-4.125a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0ZM4 19.235v-.11a6.375 6.375 0 0 1 12.75 0v.109A12.318 12.318 0 0 1 10.374 21c-2.331 0-4.512-.645-6.374-1.766Z" />
+                </svg>
+                <div class="menu-card__text">
+                    <p class="menu-card__title">Delete Community Identity</p>
+                    <p class="menu-card__subtitle">Remove existing addition-ommunity identity</p>
+                </div>
+            </button>
+        </div>
+    </template>
+
+    <!-- ADD VIEW -->
+    <template if:true={isAddView}>
+        <form class="intial-info">
+            <div>
+                <c-label-wrapper required='true'>Community Identity</c-label-wrapper>
+                <c-custom-select label="Category" options={roleCategories} value={basicData.category}
+                    data-field="domains" variant-height="secondaryHeight" onselect={handleSelect} name="category">
+                </c-custom-select>
+            </div>
+            <div>
+                <c-label-wrapper required='true'>Associated Contact</c-label-wrapper>
+                <c-custom-select label="Role" options={roleTypes} value={basicData.role} data-field="domains"
+                    onselect={handleSelect} name="role">
+                </c-custom-select>
+            </div>
+        </form>
+    </template>
+
+    <!-- DELETE VIEW -->
+    <template if:true={isDeleteView}>
+        <div class="delete-section">
+            <div class="delete-section__header">
+                <p class="delete-section__label">Current Community Identities</p>
+            </div>
+            <template if:true={hasCurrentRoles}>
+                <div class="role-list">
+                    <template for:each={currentRoles} for:item="role">
+                        <div key={role.value} class="role-item role-item--delete">
+                            <div class="role-item__left">
+                                <div class="role-item__icon role-item__icon--delete">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke-width="1.5" stroke="currentColor" class="shield-icon">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
+                                    </svg>
+                                </div>
+                                <span class="role-item__name">{role.label}</span>
+                            </div>
+                            <button class="delete-btn" data-role={role.value} onclick={handleDeleteRole}>
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                    stroke-width="1.5" stroke="currentColor" class="trash-icon">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" />
+                                </svg>
+                                Delete
+                            </button>
+                        </div>
+                    </template>
+                </div>
+            </template>
+            <template if:false={hasCurrentRoles}>
+                <p class="empty-state">No Community Identity to delete.</p>
+            </template>
+        </div>
+    </template>
+
+    <c-dialog-footer>
+        <!-- Back button shown on add/delete views -->
+        <template if:false={isMenuView}>
+            <c-button-wrapper variant="outline" onclick={goToMenuView}>
+                Back
+            </c-button-wrapper>
+        </template>
+
+        <c-button-wrapper variant="outline" onclick={handleClose}>
+            Cancel
+        </c-button-wrapper>
+
+        <!-- Save only on add view -->
+        <template if:true={isAddView}>
+            <c-button-wrapper onclick={handleSave}>
+                Save
+            </c-button-wrapper>
+        </template>
+    </c-dialog-footer>
+</c-dialog>
+<template if:true={isLoading}>
+    <div class="spinner-overlay">
+        <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+    </div>
+</template>
+</template>

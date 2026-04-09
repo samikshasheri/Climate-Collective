@@ -1,0 +1,70 @@
+<template>
+    
+    <c-dialog is-open={isOpen} show-close-button={isOpen} close-on-overlay-click={isOpen} onclose={handleClose}
+        width="mdScreen">
+
+        <c-dialog-header>
+            <c-dialog-title>{modalTitle}</c-dialog-title>
+        </c-dialog-header>
+
+        <div class="modal-body">
+
+            <!-- Project Title -->
+            <div class="form-group">
+                <c-label-wrapper required="true"> Project Title</c-label-wrapper>
+                <c-input-wrapper type="text" name="title" value={formData.title} onchange={handleInputChange}  required="true"
+                    validate-on-change="true">
+                </c-input-wrapper>
+            </div>
+
+            <!-- Project Description -->
+            <div class="form-group">
+                <c-label-wrapper required="true"> Project Description</c-label-wrapper>
+                <c-textarea-wrapper name="description" value={formData.description} onchange={handleInputChange}  required="true"
+                    rows="4" validate-on-blur="true">
+                </c-textarea-wrapper>
+            </div>
+
+            <!-- Case Studies -->
+            <div class="form-group">
+                <c-label-wrapper>Case Studies</c-label-wrapper>
+                <c-input-wrapper type="file" onchange={handleFile} accept=".pdf,.docx,.xlsx,.xls,.ppt,.pptx" name="caseStudies">
+                </c-input-wrapper>
+            </div>
+
+            <!-- References -->
+            <div class="form-group">
+                <c-label-wrapper>References</c-label-wrapper>
+                <c-input-wrapper type="text" value={formData.references} data-index={index} onchange={handleInputChange}
+                    validate-on-change="true" name="references">
+                </c-input-wrapper>
+                <div class="form-group">
+                    <c-label-wrapper> Project Completed?</c-label-wrapper>
+                    <c-input-wrapper type="checkbox" input-size="checkbox" name="projectCompleted"
+                        onchange={handleInputChange} validate-on-blur="true" checked={formData.projectCompleted}>
+                    </c-input-wrapper>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <c-dialog-footer>
+            <c-button-wrapper variant="outline" onclick={closeDialog}>
+                Cancel
+            </c-button-wrapper>
+            <c-button-wrapper onclick={handleSave} disabled={isSaveDisabled}>
+                Save
+            </c-button-wrapper>
+        </c-dialog-footer>
+
+    </c-dialog>
+
+    <!-- ================= SPINNER OVERLAY (outside dialog, always on top) ================= -->
+    <template if:true={isLoading}>
+        <div class="spinner-overlay">
+            <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+        </div>
+    </template>
+
+</template>

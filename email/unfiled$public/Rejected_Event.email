@@ -1,0 +1,8 @@
+Hello Mosambi User,
+
+Your request "{!Mosambi_Events__c.Name}" has been rejected.
+
+Rejected By: {!ApprovalRequest.Process_Approver}
+Comments: {!ApprovalRequest.Comments}
+
+Please contact support for more details.

@@ -1,0 +1,133 @@
+<template>
+    <template if:true={isLoading}>
+        <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+    </template>
+    <c-dialog is-open={isDialogOpen} show-close-button={isDialogOpen} close-on-overlay-click={isDialogOpen}
+        onclose={dialogClose} width="mdScreen">
+
+        <c-dialog-header>
+            <c-dialog-title>{modalTitle}</c-dialog-title>
+        </c-dialog-header>
+
+        <form class="modal-form" onsubmit={handleSubmit}>
+
+            <!-- Climate Tech Sectors -->
+            <div class="form-group grid-full-width">
+                <c-label-wrapper required="true"> Which Climate Tech sectors do you invest in?</c-label-wrapper>
+                <c-multi-select-dropdown options={climateTechOptions} value={formData.climateTechSectors}
+                    name="climateTechSectors" onselect={handleSelect}>
+                </c-multi-select-dropdown>
+            </div>
+
+            <!-- Countries -->
+            <div class="form-group grid-full-width">
+                <c-label-wrapper>Countries of Investment</c-label-wrapper>
+                <c-multi-select-dropdown options={countryOptions} value={formData.investmentCountries}
+                    name="investmentCountries" onselect={handleSelect}>
+                </c-multi-select-dropdown>
+            </div>
+
+            <!-- Startup Lifecycle -->
+            <div class="form-group">
+                <c-label-wrapper required="true"> Where in Startup Lifecycle?</c-label-wrapper>
+                <c-custom-select options={startupLifecycleOptions} value={formData.startupLifecycle}
+                    name="startupLifecycle" onselect={handleSelect}>
+                </c-custom-select>
+            </div>
+
+            <!-- Deal Size -->
+            <div class="form-group">
+                <c-label-wrapper required="true"> Preferred Deal Size</c-label-wrapper>
+                <c-input-wrapper type="text" name="preferredDealSize" value={formData.preferredDealSize}
+                    onchange={handleInputChange} placeholder="e.g. Give a range of provide a value"
+                    validate-on-change="true" required="true" custom-validation-type="RANGE_NUMBER">
+                </c-input-wrapper>
+            </div>
+
+            <!-- Description -->
+            <div class="form-group grid-full-width">
+                <c-label-wrapper required="true"> Description of Investment Thesis</c-label-wrapper>
+                <c-textarea-wrapper name="description" value={formData.description} onchange={handleInputChange}
+                    rows="4" required validate-on-blur="true">
+                </c-textarea-wrapper>
+            </div>
+
+            <!-- Support Beyond Capital -->
+            <div class="form-group grid-full-width">
+                <c-label-wrapper>Support offered to startups beyond capital</c-label-wrapper>
+                <c-multi-select-dropdown options={supportOptions} value={formData.supportBeyondCapital}
+                    name="supportBeyondCapital" onselect={handleSelect}>
+                </c-multi-select-dropdown>
+            </div>
+
+            <!-- Other Support Beyond Capital -->
+            <template if:true={isOtherSupportBeyondCapital}>
+                <div class="form-group grid-full-width">
+                    <c-label-wrapper required="true">Specify other support beyond capital</c-label-wrapper>
+                    <c-input-wrapper type="text" name="otherSupportBeyondCapital" value={formData.otherSupportBeyondCapital}
+                        onchange={handleInputChange}
+                        placeholder="Describe the support..."
+                        validate-on-change="true"
+                        required="true">
+                    </c-input-wrapper>
+                </div>
+            </template>
+
+           <!-- Founder Type -->
+            <div class="form-group grid-full-width">
+                <c-label-wrapper>First time founder or serial entrepreneur?</c-label-wrapper>
+                <c-custom-select options={founderTypeOptions} value={formData.founderType} name="founderType"
+                    onselect={handleSelect}>
+                </c-custom-select>
+            </div>
+
+            <!-- Other Founder Type -->
+            <template if:true={isOtherFounderType}>
+                <div class="form-group grid-full-width">
+                    <c-label-wrapper required="true">Specify other types of founders</c-label-wrapper>
+                    <c-input-wrapper type="text" name="otherFounderType" value={formData.otherFounderType}
+                        onchange={handleInputChange}
+                        placeholder="Describe the founder type..."
+                        validate-on-change="true"
+                        required="true">
+                    </c-input-wrapper>
+                </div>
+            </template>
+
+            <!-- Interested in Syndicates -->
+            <div class="form-group checkbox">
+                <c-label-wrapper>Interested in participating in syndicates?</c-label-wrapper>
+                <c-input-wrapper type="checkbox" name="interestedInSyndicates" checked={formData.interestedInSyndicates}
+                    onchange={handleSelect} validate-on-change="true" input-size="checkbox">
+                </c-input-wrapper>
+            </div>
+
+            <!-- Prefer Lead Rounds -->
+            <div class="form-group checkbox">
+                <c-label-wrapper>If yes, do you prefer to lead rounds?</c-label-wrapper>
+                <c-input-wrapper type="checkbox" name="preferLeadRounds" checked={formData.preferLeadRounds}
+                    onchange={handleSelect} validate-on-change="true" input-size="checkbox" disabled={disableRounds}>
+                </c-input-wrapper>
+            </div>
+
+            <!-- Follow-on Funding -->
+            <div class="form-group checkbox">
+                <c-label-wrapper>Are you open to follow-on funding?</c-label-wrapper>
+                <c-input-wrapper type="checkbox" name="openToFollowOnFunding" checked={formData.openToFollowOnFunding}
+                    onchange={handleSelect} validate-on-change="true" input-size="checkbox">
+                </c-input-wrapper>
+            </div>
+
+        </form>
+
+        <!-- Footer -->
+        <c-dialog-footer>
+            <c-button-wrapper variant="outline" onclick={handleClose}>
+                Cancel
+            </c-button-wrapper>
+            <c-button-wrapper type="submit" onclick={handleSubmit}>
+                Save
+            </c-button-wrapper>
+        </c-dialog-footer>
+    </c-dialog>
+</template>

@@ -1,0 +1,192 @@
+@import "c/cssUtility";
+
+/* ================= LOADER FIX ================= */
+:host {
+    position: relative;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+@media (max-width: 639px) {
+    .form-grid {
+        gap: 8px;
+    }
+
+    .form-grid > div {
+        grid-column: 1/-1;
+    }
+}
+
+/* ── Step 1: Record Type Selection ──────────────────────── */
+
+.rt-body {
+    padding: 8px 0;
+}
+
+.rt-subtitle {
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+.radio-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.radio-option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: #fff;
+}
+
+.radio-option:hover {
+    border-color: #8dc63f;
+    background: #f9ffe8;
+}
+
+.radio-option-selected {
+    border-color: #8dc63f !important;
+    background: #f4ffe0 !important;
+}
+
+.radio-left {
+    display: flex;
+    align-items: center;
+}
+
+.radio-circle {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #8dc63f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.radio-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #8dc63f;
+}
+
+.radio-content {
+    flex: 1;
+}
+
+.radio-title {
+    font-weight: 700;
+    font-size: 14px;
+    margin: 0 0 2px;
+    color: #1a1a1a;
+}
+
+.radio-desc {
+    font-size: 12px;
+    color: #888;
+}
+
+/* ── Step 3: Success Screen ──────────────────────────────── */
+
+.success-box {
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.success-icon {
+    font-size: 52px;
+    margin-bottom: 12px;
+}
+
+.success-box h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #1a1a1a;
+}
+
+.success-box p {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 8px;
+}
+/* ── Dialog Footer Layout ────────────────────────────── */
+.footer-layout {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.footer-left {
+    display: flex;
+    align-items: center;
+}
+
+.footer-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+}
+
+/* ── Previous Button — matches Edit button style ─────── */
+.btn-previous {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #B2DB0D;
+    color: #1a1a1a;
+    font-size: 14px;
+    font-weight: 300;
+    padding: 6px 16px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+    line-height: 1.5;
+    transition: background-color 0.2s;
+    -webkit-font-smoothing: antialiased;
+}
+
+.btn-previous:hover {
+    background-color: #9dc400;
+}
+/* ── Dialog Title cursor fix ─────────────────────────── */
+c-dialog-title,
+.dialog-title,
+c-dialog-header {
+    cursor: default !important;
+}
+/* ── All headings cursor fix ─────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+    cursor: default;
+}
+
+.rt-subtitle {
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 16px;
+    cursor: default; /* ← ADD THIS */
+}
+.radio-option-disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+}

@@ -1,0 +1,621 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Active_Programs</fullName>
+    <active>true</active>
+    <label>Active Programs</label>
+    <picklistValues>
+        <picklist>Approval_Status__c</picklist>
+        <values>
+            <fullName>Approved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rejected</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Collaboration_Type__c</picklist>
+        <values>
+            <fullName>Implementation support</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Eligible_Partner_types__c</picklist>
+        <values>
+            <fullName>Corporate</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ESO</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Foundation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Government Agency</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Individuals</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Investor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Service Providers</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Startup</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Industry_Focus_Area__c</picklist>
+        <values>
+            <fullName>Accounting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Advertising</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Aerospace %26 Defense</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Agriculture</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Artificial Intelligence</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Asset Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Automotive</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Aviation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Banking</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Biotechnology</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Broadcasting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Carbon Markets</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cement %26 Building Materials</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Chemicals</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Circular Economy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Climate Tech</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cloud Computing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Coal Mining</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Construction</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Consulting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Consumer Electronics</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Consumer Goods</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cybersecurity</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Data %26 Analytics</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Defense %26 Homeland Security</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Diagnostics %26 Labs</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Digital Health</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>E-commerce</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>EdTech</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Education</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Electric Vehicles</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Energy Storage</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Environmental Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Events %26 Exhibitions</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>FMCG</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Fashion %26 Apparel</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>FinTech</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Financial Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Fishing %26 Aquaculture</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Food %26 Beverage</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Food Processing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Forestry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Foundations %26 Philanthropy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Gaming</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Government %26 Public Administration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Health Insurance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Healthcare Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hospitality</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hospitals %26 Clinics</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Household Products</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Information Technology</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Infrastructure Development</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Insurance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Internet Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Legal Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Logistics</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Manufacturing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Marketing Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Media %26 Entertainment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Medical Devices</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mining</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Multilateral Organizations</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Non-profits %26 NGOs</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Oil %26 Gas</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Packaged Foods</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Personal Care %26 Cosmetics</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Petrochemicals</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pharmaceuticals</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Power Generation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Private Equity</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Public Policy %26 Governance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Publishing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Railways</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Real Estate</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Recycling</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Renewable Energy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Research %26 Development</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Restaurants %26 QSR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Retail</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Robotics %26 Automation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Semiconductors</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Shipbuilding</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Shipping %26 Freight</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Smart Cities</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Software %26 SaaS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Space Technology</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sports %26 Recreation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Steel %26 Metals</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Supply Chain Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Telecommunications</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Textiles</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Training %26 Skills Development</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Transportation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Travel %26 Tourism</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Urban Development</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Utilities %28Water%2C Electricity%2C Gas%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Venture Capital</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Warehousing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Waste Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Wholesale %26 Distribution</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Program_Type__c</picklist>
+        <values>
+            <fullName>Accelerator Programs</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Advisory</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Challenge Grants</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Co-working spaces</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Community building</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Demo Days</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Events</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Fellowship Programs</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Financial readiness</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Fundraising Training</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Grant Making</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IP Support</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ideation support</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Impact Measurement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Incubator Programs</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Innovation Hubs</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lobbying</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Market Intelligence</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Marketing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Masterclasses</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mentor Connect</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Narrative shaping</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Networking sessions</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Office hours</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pilot Funding</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pilot Matchmaking</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Policy Literacy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pre-incubation support</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Prize Competitions</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Research Funding</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sandbox Environments</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Skill building</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Startup Visibility</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Subsidy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Testing support</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Toolkits</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Workshops</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

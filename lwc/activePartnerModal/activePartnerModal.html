@@ -1,0 +1,53 @@
+<template>
+    
+    <c-dialog is-open={isOpen} show-close-button={isOpen} close-on-overlay-click={isOpen} onclose={handleCancel}>
+
+        <c-dialog-header>
+            <c-dialog-title>{modalTitle}</c-dialog-title>
+        </c-dialog-header>
+
+        <form class="grid-view" onsubmit={handleSubmit}>
+
+            <!-- Partner Name -->
+            <div class="grid-full-width">
+                <c-label-wrapper required="true"> Partner Name</c-label-wrapper>
+                <c-input-wrapper type="text" name="name" value={formData.name} onchange={handleChange}
+                    validate-on-change="true">
+                </c-input-wrapper>
+            </div>
+
+            <!-- Logo URL -->
+            <div class="grid-full-width">
+                <c-label-wrapper required="true"> Logo</c-label-wrapper>
+                <c-input-wrapper type="file" name="logo" onchange={handleFile}
+                    accept=".jpg, .png, .jpeg">
+                </c-input-wrapper>
+            </div>
+
+        </form>
+
+        <c-dialog-footer>
+            <div class="button-group">
+                <c-button-wrapper variant="outline" onclick={closeDialog}>
+                    Cancel
+                </c-button-wrapper>
+
+                <c-button-wrapper onclick={handleSubmit}>
+                    <template if:true={isEdit}>
+                        Update Partner
+                    </template>
+                    <template if:false={isEdit}>
+                        Add Partner
+                    </template>
+                </c-button-wrapper>
+            </div>
+        </c-dialog-footer>
+
+    </c-dialog>
+    <!-- SPINNER OVERLAY -->
+    <template if:true={isLoading}>
+        <div class="spinner-overlay">
+            <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+        </div>
+    </template>
+</template>

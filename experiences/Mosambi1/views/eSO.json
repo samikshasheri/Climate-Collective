@@ -1,0 +1,148 @@
+{
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "componentName" : "siteforce:sldsTwoCol48Layout",
+  "dataProviders" : [ ],
+  "id" : "9e335519-12f6-486e-932f-a6447adc9e92",
+  "label" : "ESO",
+  "regions" : [ {
+    "id" : "0cbcc4a0-2adb-4626-ad98-883f5981cb48",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : { },
+      "componentName" : "c:topThreeEvents",
+      "id" : "c5e17ed8-89e7-40f6-b63e-ec504a8cf1be",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "141e395d-6abf-4b49-be11-b459f7e8a424",
+    "regionName" : "featured",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "height" : "410",
+        "recordId" : "CHBCqfQUGDovRLppODlRifINizajux1"
+      },
+      "componentName" : "forceCommunity:dashboard",
+      "id" : "8c634e33-a6e7-4f12-a5fd-1e9535f02f82",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : { },
+      "componentName" : "c:announcementBanner",
+      "id" : "d446e964-b285-4d9b-b30a-84a528e120ae",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "clientVersion" : "WebV1",
+        "deploymentName" : "Service_Messaging_Channel",
+        "hideChatButtonOnLoad" : "Default",
+        "isExpSiteAuthMode" : false,
+        "scrtUrl" : "https://climatecollectivefoundation--ccfuat.sandbox.my.salesforce-scrt.com",
+        "siteEndpoint" : "https://climatecollectivefoundation--ccfuat.sandbox.my.site.com/ESWServiceMessagingChan1764926528707"
+      },
+      "componentName" : "experience_messaging:embeddedMessaging",
+      "id" : "b7f22d34-9cb4-48e8-9a43-da16ff43f0fb",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "display" : "LEVELS_POINTS",
+        "excludeInternalUsers" : false,
+        "knowledgeLabel" : "Knows about",
+        "numberOfUsers" : 5,
+        "showContextUser" : false,
+        "showTooltip" : false,
+        "showUserRank" : false,
+        "title" : "Leaderboard",
+        "tooltipText" : "Earn points and climb to new levels when you contribute in the experience!"
+      },
+      "componentName" : "forceCommunity:reputationLeaderboard42",
+      "id" : "d713f5f6-fd25-43f2-85bf-74ad6114720d",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "24212cec-48c7-4e62-b14f-65384ad0f85b",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : { },
+      "componentName" : "c:accountProfile",
+      "id" : "b8b48993-3b8e-4a3c-8690-5b1193fd3520",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : { },
+      "componentName" : "c:topThreeEvents",
+      "id" : "25feaea7-6707-4ea6-abc6-454b3110d1ad",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "buttonLabel" : "Give",
+        "userBadgesTitle" : "Recognition Badges",
+        "userId" : "{!recordId}"
+      },
+      "componentName" : "forceCommunity:userRecognitions",
+      "id" : "cccafe5e-1b68-49bb-8250-057c99a141cc",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "ccfaf995-0d1e-461f-8c38-968b7aac8c2a",
+    "regionName" : "sidebar",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "clientVersion" : "WebV1",
+        "deploymentName" : "Service_Deployment",
+        "hideChatButtonOnLoad" : "Default",
+        "isExpSiteAuthMode" : false,
+        "scrtUrl" : "https://climatecollectivefoundation--ccfuat.sandbox.my.salesforce-scrt.com",
+        "siteEndpoint" : "https://climatecollectivefoundation.my.site.com/ESWServiceDeployment1774350183544"
+      },
+      "componentName" : "experience_messaging:embeddedMessaging",
+      "id" : "65839f5a-5bc0-447c-a693-e2bbea361293",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "b13c13e3-51c4-4da1-969d-25f8e16ef09c",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Home"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "17051d9b-91e8-447b-9f3c-f587aaf98106",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "046bef7d-418d-4749-93e6-4232e56213e9",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  }, {
+    "id" : "ec5c9612-0f8b-4175-bfd9-b248cfa78286",
+    "regionName" : "sidebarAlt",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Home",
+  "type" : "view",
+  "viewType" : "home"
+}

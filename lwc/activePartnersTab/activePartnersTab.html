@@ -1,0 +1,85 @@
+<template>
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header-row">
+            <h3 class="title">Active Partners</h3>
+            <template if:true={isSelf}>
+                <c-button-wrapper onclick={openCreateModal}>
+                    <span class="icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            stroke="currentColor" class="icon-svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                        </svg>
+                    </span>
+                    Add Active Partner
+                </c-button-wrapper>
+            </template>
+        </div>
+
+        <!-- Empty State -->
+        <!-- <template if:true={isEmpty}> 
+            <c-card>
+                <div slot="content" class="empty-state">
+                    No active partners added yet.
+                </div>
+            </c-card>
+        </template>-->
+
+        <!-- Partners Grid -->
+        <!-- <template if:false={isEmpty}> -->
+            <template if:true={hasPartners}>
+            <div class="grid">
+                <template for:each={partners} for:item="partner">
+                    <div key={partner.id}>
+
+                        <c-card>
+                            <div slot="header" class="partner-card-header">
+                                <template if:true={isSelf}>
+                                    <div class="actions">
+                                        <c-button-wrapper data-id={partner.id} onclick={handleEdit}>
+                                            Edit
+                                        </c-button-wrapper>
+                                    </div>
+                                </template>
+                            </div>
+                            <div slot="content" class="partner-card">
+
+                                <div class="partner-info">
+                                    <c-avatar image-url={partner.logo} name={partner.name} variant="partner-width" image-variant = 'conatin'>
+                                    </c-avatar>
+                                    <div class="partner-name">
+                                        {partner.name}
+                                    </div>
+                                </div>
+
+                            </div>
+                        </c-card>
+                    </div>
+                </template>
+            </div>
+            <template if:true={hasMore}>
+                <div class="view-more-btn">
+                    <c-button-wrapper onclick={loadMore}>
+                        View More
+                    </c-button-wrapper>
+                </div>
+            </template>
+        </template>
+
+        <!-- Empty State -->
+        <template if:true={showEmptyState}>
+            <c-card>
+                <div slot="content" class="empty-state">
+                    No active partners added yet.
+                </div>
+            </c-card>
+        </template>
+
+        <!-- Modal -->
+        <c-active-partner-modal is-open={isModalOpen} record-id={userId} initial-partner={selectedPartner}
+            onsave={handleSave} onclose={handleCloseModal}>
+        </c-active-partner-modal>
+
+    </div>
+</template>

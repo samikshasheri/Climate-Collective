@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "d601ec84-b841-44d7-8e5c-c4f92cf8fb85",
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "configurationTags" : [ ],
+  "devName" : "Omniscript",
+  "id" : "253b0241-2aff-49c5-9dc3-34790a067833",
+  "label" : "__MISSING LABEL__ Flexipage_service_view-omniscript_title not found! Please add it to the correct section in sites.xml",
+  "pageAccess" : "UseParent",
+  "routeType" : "omniscript",
+  "type" : "route",
+  "urlPrefix" : "omniscript"
+}

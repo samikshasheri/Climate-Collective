@@ -1,0 +1,109 @@
+{
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "9080d086-7bda-46e9-a850-982a0263b27f",
+  "label" : "Feed",
+  "regions" : [ {
+    "id" : "3c14883c-2645-4133-8e79-f7f1b1e97485",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "channel" : "CustomChannel1",
+        "title" : ""
+      },
+      "componentName" : "forceCommunity:recommendations",
+      "id" : "65a478ea-d478-455f-81d5-565be8099e21",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "0b954b44-0755-45ad-8ffd-3e6d54602633",
+    "regionName" : "sidebar",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "context" : "GLOBAL",
+        "recordId" : "{!recordId}",
+        "width" : "MEDIUM"
+      },
+      "componentName" : "forceCommunity:feedPublisher",
+      "id" : "fcbef52b-5e93-4a54-ae92-e8b5a904fe94",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "richTextValue" : "<p><strong style=\"color: rgb(178, 178, 0); font-size: 12px;\">Note: File uploads are limited to a maximum size of 500MB.</strong></p>"
+      },
+      "componentName" : "forceCommunity:richTextInline",
+      "id" : "dce60fec-3b72-4f8c-9b75-20014f170adf",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "canChangeSorting" : true,
+        "defaultFilter" : "",
+        "defaultSortOrderHomeFeed" : "Relevance",
+        "defaultSortOrderTopicsFeed" : "Relevance",
+        "feedDesign" : "DEFAULT",
+        "hasFeedSearch" : true,
+        "subjectId" : "",
+        "type" : "News"
+      },
+      "componentName" : "forceCommunity:forceCommunityFeed",
+      "id" : "b6d3e253-cce3-456b-a333-ff19217bdd39",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "c6a3d645-5860-4aa6-b216-a5d6e75cf44b",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "c74b7742-1a23-40cf-a62f-1fc0250a27fe",
+    "regionName" : "sidebarAlt",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "clientVersion" : "WebV1",
+        "deploymentName" : "Service_Deployment",
+        "hideChatButtonOnLoad" : "Default",
+        "isExpSiteAuthMode" : false,
+        "scrtUrl" : "https://climatecollectivefoundation.my.salesforce-scrt.com",
+        "siteEndpoint" : "https://climatecollectivefoundation.my.site.com/ESWServiceDeployment1774350183544"
+      },
+      "componentName" : "experience_messaging:embeddedMessaging",
+      "id" : "2e43b0a4-e534-4893-bc39-29ae77e773a7",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "4ab87881-6470-42d9-8eab-4bcf903b9d78",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "feed"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "7c2330ab-e762-4553-8275-789fe2286c0a",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "e8b2e560-ac0c-410e-98b9-2b684378bcac",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-feed"
+}

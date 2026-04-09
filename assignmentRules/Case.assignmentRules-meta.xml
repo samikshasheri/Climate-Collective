@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AssignmentRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <assignmentRule>
+        <fullName>Default Case Assignment Rule</fullName>
+        <active>true</active>
+        <ruleEntry>
+            <assignedTo>Mosambi_Queue</assignedTo>
+            <assignedToType>Queue</assignedToType>
+            <criteriaItems>
+                <field>Case.Guest_User__c</field>
+                <operation>equals</operation>
+                <value>False</value>
+            </criteriaItems>
+            <template>unfiled$public/Case_Assignment</template>
+        </ruleEntry>
+        <ruleEntry>
+            <assignedTo>Guest_Cases</assignedTo>
+            <assignedToType>Queue</assignedToType>
+            <criteriaItems>
+                <field>Case.Guest_User__c</field>
+                <operation>equals</operation>
+                <value>True</value>
+            </criteriaItems>
+            <template>unfiled$public/Case_Assignment_Guest</template>
+        </ruleEntry>
+    </assignmentRule>
+</AssignmentRules>

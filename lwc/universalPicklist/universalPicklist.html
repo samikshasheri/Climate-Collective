@@ -1,0 +1,69 @@
+<template>
+    <div class="slds-form-element custom-picklist">
+        <label class="slds-form-element__label">
+            <template if:true={required}>
+                <abbr class="slds-required" title="required">*</abbr>
+            </template>
+            {label}
+        </label>
+
+        <div class="slds-combobox_container" tabindex="0" role="combobox" aria-expanded={open} aria-haspopup="listbox"
+            onclick={handleContainerClick} onkeydown={handleKey} aria-disabled={disabled}>
+            <div class={triggerClass}>
+                <span class="slds-truncate {valueClass}">
+                    {displayValue}
+                </span>
+                <span class="icon">
+                    <lightning-icon icon-name="utility:down" size="x-small"></lightning-icon>
+                </span>
+            </div>
+
+            <template if:true={open}>
+
+                <ul class={listboxClass} role="listbox">
+
+                    <!-- SEARCH -->
+                    <li class="search-wrapper" onclick={stopPropagation}>
+                        <input type="text" class="search-input" placeholder="Search..." value={searchKey}
+                            oninput={handleSearchInput} />
+                    </li>
+
+                    <!-- OPTIONS -->
+                    <template for:each={filteredOptions} for:item="opt" for:index="index">
+                        <li key={opt.value} data-value={opt.value} class={opt.className}
+                            ontouchstart={handleOptionTouch} onclick={handleOptionClick}>
+                            <div class="slds-listbox__option slds-media">
+                                <span class="slds-media__body">{opt.label}</span>
+                            </div>
+                        </li>
+                    </template>
+
+                    <!-- NO RESULTS -->
+                    <template if:true={noResults}>
+                        <li class="no-results">
+                            No results found
+                        </li>
+                    </template>
+
+                </ul>
+
+            </template>
+        </div>
+
+
+        <!-- External dependency error -->
+        <template if:true={externalError}>
+            <div class="slds-form-element__help">
+                {externalError}
+            </div>
+        </template>
+
+        <!-- Normal required error -->
+        <template if:true={showError}>
+            <div class="slds-form-element__help">
+                {errorMessage}
+            </div>
+        </template>
+
+    </div>
+</template>

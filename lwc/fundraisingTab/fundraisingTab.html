@@ -1,0 +1,417 @@
+<template>
+    <div class="space-y-6">
+        <!-- Header with Add Fundraising Button -->
+        <div class="header">
+            <h3 class="title">Fundraising Information</h3>
+            <template if:true={isSelf}>
+                <div class="toggle-and-add">
+                    <div class="toggle-wrapper">
+                        <lightning-input type="toggle" label="Fundraising Entries" message-toggle-active="ON"
+                            message-toggle-inactive="OFF" checked={isChecked} onchange={handleToggle}>
+                        </lightning-input>
+                    </div>
+                    <c-button-wrapper onclick={openModal}>
+                        <lightning-icon icon-name="utility:add" size="xx-small"></lightning-icon>
+                        Add Fundraising
+                    </c-button-wrapper>
+                </div>
+            </template>
+        </div>
+
+        <!-- No Fundraising -->
+        <template if:false={hasFundraising}>
+            <c-card class="p-8 text-center">
+                <p class="text-muted-foreground" slot="content">No fundraising data added yet.</p>
+            </c-card>
+        </template>
+
+        <!-- Fundraising Grid -->
+        <template if:true={hasFundraising}>
+            <template for:each={fundraising} for:item="fund">
+                <div key={fund.id}>
+                    <c-card>
+                        <template if:true={isSelf}>
+                            <div slot="header" class="card-header">
+                                <c-button-wrapper data-id={fund.id} onclick={openEditModal}>Edit</c-button-wrapper>
+                                <span class="record-type-tag">{fund.recordTypeLabel}</span>
+                            </div>
+                        </template>
+                        <template if:false={isSelf}>
+                            <div slot="header" class="card-header">
+                                <span class="record-type-tag">{fund.recordTypeLabel}</span>
+                            </div>
+                        </template>
+
+                        <!-- ── PREVIOUS FUNDING fields ── -->
+                        <template if:true={fund.isPreviousFunding}>
+                            <div class="grid-view" slot="content">
+                                <div class="p-4">
+                                    <p class="label">Data As On</p>
+                                    <p class="value">{fund.dataAsOnFormatted}</p>
+                                </div>
+                                <div class="p-4">
+                                    <p class="label">Name of Investor/Org</p>
+                                    <p class="value">{fund.nameOfInvestorOrg}</p>
+                                </div>
+                                <div class="p-4">
+                                    <p class="label">Type of Fund</p>
+                                    <p class="value">{fund.typeOfFundLabel}</p>
+                                </div>
+                                <div class="p-4">
+                                    <p class="label">Amount of Funds</p>
+                                    <p class="value">{fund.amountOfFunds}</p>
+                                </div>
+                                <div class="p-4">
+                                    <p class="label">Valuation</p>
+                                    <template if:true={fund.valuation}>
+                                        <p class="value">{fund.valuation}</p>
+                                    </template>
+                                    <template if:false={fund.valuation}>
+                                        <p class="value">—</p>
+                                    </template>
+                                </div>
+                            </div>
+                        </template>
+
+                        <!-- ── CURRENT FUNDING fields ── -->
+                        <template if:true={fund.isCurrentFunding}>
+                            <div class="grid-view" slot="content">
+                                <div class="p-4">
+                                    <p class="label">Amount of Funds</p>
+                                    <p class="value">{fund.amountOfFunds}</p>
+                                </div>
+                                <div class="p-4">
+                                    <p class="label">Data As On</p>
+                                    <p class="value">{fund.dataAsOnFormatted}</p>
+                                </div>
+                                <div class="p-4">
+                                    <p class="label">Name of Investor/Org</p>
+                                    <p class="value">{fund.nameOfInvestorOrg}</p>
+                                </div>
+                                <div class="p-4">
+                                    <p class="label">Type of Fund</p>
+                                    <p class="value">{fund.typeOfFundLabel}</p>
+                                </div>
+                                <div class="p-4">
+                                    <p class="label">Round</p>
+                                    <template if:true={fund.round}>
+                                        <p class="value">{fund.round}</p>
+                                    </template>
+                                    <template if:false={fund.round}>
+                                        <p class="value">—</p>
+                                    </template>
+                                </div>
+                                <div class="p-4">
+                                    <p class="label">Fundraising Deck</p>
+                                    <template if:true={fund.fundraisingDeck}>
+                                        <a href={fund.fundraisingDeck} target="_blank"
+                                            class="value">{fund.fundraisingDeckName}</a>
+                                    </template>
+                                    <template if:false={fund.fundraisingDeck}>
+                                        <p class="value">—</p>
+                                    </template>
+                                </div>
+                                <div class="p-4">
+                                    <p class="label">Cap Table</p>
+                                    <template if:true={fund.capTable}>
+                                        <a href={fund.capTable} target="_blank" class="value">{fund.capTableName}</a>
+                                    </template>
+                                    <template if:false={fund.capTable}>
+                                        <p class="value">—</p>
+                                    </template>
+                                </div>
+                                <div class="p-4">
+                                    <p class="label">Debt Table</p>
+                                    <template if:true={fund.debtTable}>
+                                        <a href={fund.debtTable} target="_blank" class="value">{fund.debtTableName}</a>
+                                    </template>
+                                    <template if:false={fund.debtTable}>
+                                        <p class="value">—</p>
+                                    </template>
+                                </div>
+                                <div class="p-4">
+                                    <p class="label">Financial Projections</p>
+                                    <template if:true={fund.financialProjections}>
+                                        <a href={fund.financialProjections} target="_blank"
+                                            class="value">{fund.financialProjectionsName}</a>
+                                    </template>
+                                    <template if:false={fund.financialProjections}>
+                                        <p class="value">—</p>
+                                    </template>
+                                </div>
+                                <div class="p-4">
+                                    <p class="label">Due Diligence Docs</p>
+                                    <template if:true={fund.dueDiligenceDocs}>
+                                        <a href={fund.dueDiligenceDocs} target="_blank"
+                                            class="value">{fund.dueDiligenceDocsName}</a>
+                                    </template>
+                                    <template if:false={fund.dueDiligenceDocs}>
+                                        <p class="value">—</p>
+                                    </template>
+                                </div>
+                                <div class="p-4">
+                                    <p class="label">Founders</p>
+                                    <template if:true={fund.founders}>
+                                        <a href={fund.founders} target="_blank" class="value">{fund.foundersName}</a>
+                                    </template>
+                                    <template if:false={fund.founders}>
+                                        <p class="value">—</p>
+                                    </template>
+                                </div>
+                                <div class="p-4">
+                                    <p class="label">Financials</p>
+                                    <template if:true={fund.financials}>
+                                        <a href={fund.financials} target="_blank"
+                                            class="value">{fund.financialsName}</a>
+                                    </template>
+                                    <template if:false={fund.financials}>
+                                        <p class="value">—</p>
+                                    </template>
+                                </div>
+                                <div class="p-4">
+                                    <p class="label">Company</p>
+                                    <template if:true={fund.company}>
+                                        <a href={fund.company} target="_blank" class="value">{fund.companyName}</a>
+                                    </template>
+                                    <template if:false={fund.company}>
+                                        <p class="value">—</p>
+                                    </template>
+                                </div>
+                            </div>
+                        </template>
+
+                        <!-- View All Footer -->
+                        <div class="view-all" slot="footer">
+                            <button type="button" data-id={fund.id} onclick={handleViewAll}>View Details</button>
+                        </div>
+                    </c-card>
+                </div>
+            </template>
+            <template if:true={hasMore}>
+                <div class="view-more-btn">
+                    <c-button-wrapper onclick={loadMore}>
+                        View More
+                    </c-button-wrapper>
+                </div>
+            </template>
+        </template>
+
+        <!-- View All Dialog -->
+        <template if:true={viewFundraising}>
+            <c-dialog is-open={showViewAll} show-close-button={showViewAll} close-on-overlay-click={showViewAll}
+                onclose={handleCloseViewAll}>
+                <c-dialog-header>
+                    <c-dialog-title>Fundraising Details</c-dialog-title>
+                </c-dialog-header>
+                <div class="view-dialog-body">
+
+                    <!-- ── PREVIOUS FUNDING View Details ── -->
+                    <template if:true={viewFundraising.isPreviousFunding}>
+                        <div class="view-section">
+                            <div class="view-grid">
+                                <div class="view-field">
+                                    <p class="label">Data As On</p>
+                                    <template if:true={viewFundraising.dataAsOnFormatted}>
+                                        <p class="value">{viewFundraising.dataAsOnFormatted}</p>
+                                    </template>
+                                    <template if:false={viewFundraising.dataAsOnFormatted}>
+                                        <p class="value">—</p>
+                                    </template>
+                                </div>
+                                <div class="view-field">
+                                    <p class="label">Name of Investor/Org</p>
+                                    <template if:true={viewFundraising.nameOfInvestorOrg}>
+                                        <p class="value">{viewFundraising.nameOfInvestorOrg}</p>
+                                    </template>
+                                    <template if:false={viewFundraising.nameOfInvestorOrg}>
+                                        <p class="value">—</p>
+                                    </template>
+                                </div>
+                                <div class="view-field">
+                                    <p class="label">Type of Fund</p>
+                                    <template if:true={viewFundraising.typeOfFund}>
+                                        <template for:each={viewFundraising.typeOfFund} for:item="type">
+                                            <p key={type} class="value">• {type}</p>
+                                        </template>
+                                    </template>
+                                    <template if:false={viewFundraising.typeOfFund}>
+                                        <p class="value">—</p>
+                                    </template>
+                                </div>
+                                <div class="view-field">
+                                    <p class="label">Amount of Funds</p>
+                                    <template if:true={viewFundraising.amountOfFunds}>
+                                        <p class="value">{viewFundraising.amountOfFunds}</p>
+                                    </template>
+                                    <template if:false={viewFundraising.amountOfFunds}>
+                                        <p class="value">—</p>
+                                    </template>
+                                </div>
+                                <div class="view-field">
+                                    <p class="label">Valuation</p>
+                                    <template if:true={viewFundraising.valuation}>
+                                        <p class="value">{viewFundraising.valuation}</p>
+                                    </template>
+                                    <template if:false={viewFundraising.valuation}>
+                                        <p class="value">—</p>
+                                    </template>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+
+                    <!-- ── CURRENT FUNDING View Details ── -->
+                    <template if:true={viewFundraising.isCurrentFunding}>
+                        <div class="view-section">
+                            <div class="view-grid">
+                                <div class="view-field">
+                                    <p class="label">Amount of Funds</p>
+                                    <template if:true={viewFundraising.amountOfFunds}>
+                                        <p class="value">{viewFundraising.amountOfFunds}</p>
+                                    </template>
+                                    <template if:false={viewFundraising.amountOfFunds}>
+                                        <p class="value">—</p>
+                                    </template>
+                                </div>
+                                <div class="view-field">
+                                    <p class="label">Data As On</p>
+                                    <template if:true={viewFundraising.dataAsOnFormatted}>
+                                        <p class="value">{viewFundraising.dataAsOnFormatted}</p>
+                                    </template>
+                                    <template if:false={viewFundraising.dataAsOnFormatted}>
+                                        <p class="value">—</p>
+                                    </template>
+                                </div>
+                                <div class="view-field">
+                                    <p class="label">Name of Investor/Org</p>
+                                    <template if:true={viewFundraising.nameOfInvestorOrg}>
+                                        <p class="value">{viewFundraising.nameOfInvestorOrg}</p>
+                                    </template>
+                                    <template if:false={viewFundraising.nameOfInvestorOrg}>
+                                        <p class="value">—</p>
+                                    </template>
+                                </div>
+                                <div class="view-field">
+                                    <p class="label">Type of Fund</p>
+                                    <template if:true={viewFundraising.typeOfFund}>
+                                        <template for:each={viewFundraising.typeOfFund} for:item="type">
+                                            <p key={type} class="value">• {type}</p>
+                                        </template>
+                                    </template>
+                                    <template if:false={viewFundraising.typeOfFund}>
+                                        <p class="value">—</p>
+                                    </template>
+                                </div>
+                                <div class="view-field">
+                                    <p class="label">Round</p>
+                                    <template if:true={viewFundraising.round}>
+                                        <p class="value">{viewFundraising.round}</p>
+                                    </template>
+                                    <template if:false={viewFundraising.round}>
+                                        <p class="value">—</p>
+                                    </template>
+                                </div>
+                                <div class="view-field">
+                                    <p class="label">Fundraising Deck</p>
+                                    <template if:true={viewFundraising.fundraisingDeck}>
+                                        <a href={viewFundraising.fundraisingDeck} target="_blank"
+                                            class="value view-link">{viewFundraising.fundraisingDeckName}</a>
+                                    </template>
+                                    <template if:false={viewFundraising.fundraisingDeck}>
+                                        <p class="value">—</p>
+                                    </template>
+                                </div>
+                                <div class="view-field">
+                                    <p class="label">Cap Table</p>
+                                    <template if:true={viewFundraising.capTable}>
+                                        <a href={viewFundraising.capTable} target="_blank"
+                                            class="value view-link">{viewFundraising.capTableName}</a>
+                                    </template>
+                                    <template if:false={viewFundraising.capTable}>
+                                        <p class="value">—</p>
+                                    </template>
+                                </div>
+                                <div class="view-field">
+                                    <p class="label">Debt Table</p>
+                                    <template if:true={viewFundraising.debtTable}>
+                                        <a href={viewFundraising.debtTable} target="_blank"
+                                            class="value view-link">{viewFundraising.debtTableName}</a>
+                                    </template>
+                                    <template if:false={viewFundraising.debtTable}>
+                                        <p class="value">—</p>
+                                    </template>
+                                </div>
+                                <div class="view-field">
+                                    <p class="label">Financial Projections</p>
+                                    <template if:true={viewFundraising.financialProjections}>
+                                        <a href={viewFundraising.financialProjections} target="_blank"
+                                            class="value view-link">{viewFundraising.financialProjectionsName}</a>
+                                    </template>
+                                    <template if:false={viewFundraising.financialProjections}>
+                                        <p class="value">—</p>
+                                    </template>
+                                </div>
+                                <div class="view-field">
+                                    <p class="label">Due Diligence Docs</p>
+                                    <template if:true={viewFundraising.dueDiligenceDocs}>
+                                        <a href={viewFundraising.dueDiligenceDocs} target="_blank"
+                                            class="value view-link">{viewFundraising.dueDiligenceDocsName}</a>
+                                    </template>
+                                    <template if:false={viewFundraising.dueDiligenceDocs}>
+                                        <p class="value">—</p>
+                                    </template>
+                                </div>
+                                <div class="view-field">
+                                    <p class="label">Founders</p>
+                                    <template if:true={viewFundraising.founders}>
+                                        <a href={viewFundraising.founders} target="_blank"
+                                            class="value view-link">{viewFundraising.foundersName}</a>
+                                    </template>
+                                    <template if:false={viewFundraising.founders}>
+                                        <p class="value">—</p>
+                                    </template>
+                                </div>
+                                <div class="view-field">
+                                    <p class="label">Financials</p>
+                                    <template if:true={viewFundraising.financials}>
+                                        <a href={viewFundraising.financials} target="_blank"
+                                            class="value view-link">{viewFundraising.financialsName}</a>
+                                    </template>
+                                    <template if:false={viewFundraising.financials}>
+                                        <p class="value">—</p>
+                                    </template>
+                                </div>
+                                <div class="view-field">
+                                    <p class="label">Company</p>
+                                    <template if:true={viewFundraising.company}>
+                                        <a href={viewFundraising.company} target="_blank"
+                                            class="value view-link">{viewFundraising.companyName}</a>
+                                    </template>
+                                    <template if:false={viewFundraising.company}>
+                                        <p class="value">—</p>
+                                    </template>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+
+                </div>
+            </c-dialog>
+        </template>
+
+    </div>
+
+    <!-- Fundraising Modal -->
+    <template if:true={isModalOpen}>
+        <c-fundraising-modal is-open={isModalOpen} onclose={closeModal} onsave={handleSave} record-id={recordId}
+            initial-fundraising={selectedFundraising} is-edit={isEdit} is-active-fundraising={isChecked}
+            existing-dates={existingFundraisingDates}>
+        </c-fundraising-modal>
+    </template>
+
+    <template if:true={isLoading}>
+        <div class="spinner-overlay">
+            <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+        </div>
+    </template>
+</template>

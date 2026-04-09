@@ -1,0 +1,12 @@
+{
+  "activeViewId" : null,
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "configurationTags" : [ ],
+  "devName" : "feed__c",
+  "id" : "8a71da7e-6bed-4a00-9f42-9bf9b2297886",
+  "label" : "Feed",
+  "pageAccess" : "UseParent",
+  "routeType" : "custom-feed",
+  "type" : "route",
+  "urlPrefix" : "feed"
+}

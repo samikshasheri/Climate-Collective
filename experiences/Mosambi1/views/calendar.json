@@ -1,0 +1,68 @@
+{
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "componentName" : "siteforce:dynamicLayout",
+  "dataProviders" : [ ],
+  "id" : "32713852-c8b9-4b2c-8dad-db9e2e6dee61",
+  "label" : "calendar",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "background" : "background: rgba(0,0,0,0)",
+        "backgroundOverlay" : "rgba(0,0,0,0.5)",
+        "contentAreaWidth" : 100,
+        "sectionConfig" : {
+          "UUID" : "9015e519-f88c-418e-af9d-c8b2b8cfbf8b",
+          "columns" : [ {
+            "UUID" : "f5bd71ce-86df-49e7-9387-e1b199379346",
+            "columnKey" : "1",
+            "columnName" : "Column 1",
+            "columnWidth" : "12",
+            "seedComponents" : [ ]
+          } ]
+        },
+        "sectionHeight" : 300
+      },
+      "componentName" : "forceCommunity:section",
+      "id" : "9015e519-f88c-418e-af9d-c8b2b8cfbf8b",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : { },
+          "componentName" : "c:availabilityCalendar",
+          "id" : "811d9d57-2a1e-44de-9b36-5821cd8e4348",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "f5bd71ce-86df-49e7-9387-e1b199379346",
+        "regionLabel" : "Column 1",
+        "regionName" : "1",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "2bb94e24-3aef-41be-8032-3e0151cbd84e",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "calendar"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "a1eea690-fd26-4cbb-b27d-d1e7e4533a9c",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "4965652f-79e1-4694-873b-6ef294a45e8e",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-calendar"
+}

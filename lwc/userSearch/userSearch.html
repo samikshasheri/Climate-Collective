@@ -1,0 +1,143 @@
+<template>
+    <div>
+        <c-button-wrapper onclick={handleManageModal}>Manage Access</c-button-wrapper>
+    </div>
+    <c-dialog is-open={isOpen} show-close-button={isOpen} close-on-overlay-click={isOpen} onclose={handleClose}>
+        <c-dialog-header>
+            <c-dialog-title>Manage Access</c-dialog-title>
+        </c-dialog-header>
+
+        <!-- TABS CARD -->
+        <div class="tabs-card">
+            <div class="tabs-nav-wrapper">
+                <div class="tabs-list-container" data-id="tabsContainer">
+                    <div class="tabs-list">
+                        <template for:each={tabs} for:item="tab">
+                            <button type="button" key={tab.value} data-value={tab.value} class={tab.className}
+                                onclick={handleTabClick}>
+                                {tab.label}
+                            </button>
+                        </template>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tabs-content">
+                <template if:true={isSearchUsersTab}>
+                    <div class="grid-width-full">
+                        <div class="selected-container">
+                            <template if:true={hasSelectedUsers}>
+                                <template for:each={selectedUsers} for:item="user">
+                                    <div key={user.id} class="badge">
+                                        <div class="avatar">
+                                            <template if:true={user.avatarUrl}>
+                                                <img src={user.avatarUrl} alt={user.name} />
+                                            </template>
+                                            <template if:false={user.avatarUrl}>
+                                                <span>{user.initial}</span>
+                                            </template>
+                                        </div>
+                                        <div class="user-info">
+                                            <span class="username">@{user.username}</span>
+                                            <span class="name">{user.name}</span>
+                                        </div>
+                                        <button class="remove-btn" data-id={user.id} onclick={handleRemove}>
+                                            ✕
+                                        </button>
+                                    </div>
+                                </template>
+                            </template>
+                            <template if:false={hasSelectedUsers}>
+                                <span class="placeholder">No users selected</span>
+                            </template>
+                        </div>
+
+                        <!-- Search Input -->
+                        <div class="search-trigger">
+                            <lightning-icon icon-name="utility:search" size="small"></lightning-icon>
+                            <input type="text" placeholder="Type a name or username..." value={query}
+                                onfocus={toggleDropdown} oninput={handleSearchChange} onkeydown={handleKeyDown} />
+                        </div>
+
+                        <!-- Dropdown -->
+                        <template if:true={open}>
+                            <div class="dropdown">
+                                <template if:true={loading}>
+                                    <div class="status">Searching...</div>
+                                </template>
+                                <template if:true={showEmpty}>
+                                    <div class="status">No users found.</div>
+                                </template>
+                                <template for:each={users} for:item="user">
+                                    <div key={user.id} class="dropdown-item" data-id={user.id} onclick={handleSelect}>
+                                        <div class="avatar small">
+                                            <template if:true={user.avatarUrl}>
+                                                <img src={user.avatarUrl} alt={user.name} />
+                                            </template>
+                                            <template if:false={user.avatarUrl}>
+                                                <span>{user.initial}</span>
+                                            </template>
+                                        </div>
+                                        <div class="user-details">
+                                            <span class="name">{user.name}</span>
+                                            <span class="username">@{user.username}</span>
+                                        </div>
+                                        <template if:true={user.isSelected}>
+                                            <lightning-icon icon-name="utility:check" size="x-small"
+                                                class="check-icon"></lightning-icon>
+                                        </template>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+                <template if:true={isAuthorizedUsersTab}>
+                    <div class="user-list-container">
+                        <template for:each={visibleUsers} for:item="user">
+                            <div key={user.id} class="user-card" data-id={user.id}>
+                                <div class="permitted-user-info">
+                                    <div>
+                                        <c-avatar name={user.name} image-url={user.avatarUrl}></c-avatar>
+                                    </div>
+                                    <div class="user-details">
+                                        <span class="user-name">{user.name}</span>
+                                        <span class="user-email">{user.username}</span>
+                                    </div>
+                                </div>
+                                <button class="remove-btn" data-id={user.id} onclick={handleRemove}
+                                    aria-label="Remove user" title="Remove user">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                        stroke-linejoin="round" class="x-icon" aria-hidden="true">
+                                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                                    </svg>
+                                </button>
+                            </div>
+                        </template>
+
+                        <template if:false={hasUsers}>
+                            <div class="empty-state">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="1.5" class="empty-icon">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                                <p class="empty-text">No users to display</p>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+
+            </div>
+        </div>
+
+        <c-dialog-footer>
+            <c-button-wrapper onclick={closeDialog} variant="outline">Cancel</c-button-wrapper>
+            <c-button-wrapper onclick={handleSave}>Save</c-button-wrapper>
+        </c-dialog-footer>
+    </c-dialog>
+</template>

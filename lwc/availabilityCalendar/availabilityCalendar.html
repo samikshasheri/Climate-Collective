@@ -1,0 +1,369 @@
+<template>
+<div class="cal-shell">
+
+    <div class="cal-header">
+        <div class="cal-title">
+            <lightning-icon icon-name="standard:event" size="small" class="header-icon"></lightning-icon>
+            <template if:false={isViewMode}>
+                <span>My Calendar</span>
+            </template>
+            <template if:true={isViewMode}>
+                <span>Viewing {targetUserName}'s Calendar</span>
+            </template>
+            <span class="live-badge" title="Live data from Salesforce">
+                <span class="live-dot"></span>LIVE
+            </span>
+        </div>
+        <div class="cal-nav">
+            <lightning-button-icon icon-name="utility:chevronleft" variant="border-filled" size="small"
+                alternative-text="Previous month" class="nav-icon-btn" onclick={prevMonth}>
+            </lightning-button-icon>
+            <span class="cal-month-label">{currentMonthLabel}</span>
+            <lightning-button-icon icon-name="utility:chevronright" variant="border-filled" size="small"
+                alternative-text="Next month" class="nav-icon-btn" onclick={nextMonth}>
+            </lightning-button-icon>
+            <lightning-button-icon icon-name="utility:refresh" variant="border-filled" size="small"
+                alternative-text="Refresh" class="nav-icon-btn" onclick={handleManualRefresh}>
+            </lightning-button-icon>
+        </div>
+    </div>
+
+    <!-- View mode info banner — only shown when browsing another org's calendar -->
+    <template if:true={isViewMode}>
+        <div class="view-mode-banner tz-banner">
+            <lightning-icon icon-name="utility:info" size="xx-small" class="view-mode-icon"></lightning-icon>
+            <span>{viewModeBanner}</span>
+        </div>
+    </template>
+
+    <template if:true={wireError}>
+        <div class="error-banner">
+            <lightning-icon icon-name="utility:error" size="x-small"></lightning-icon>
+            <span>{wireError}</span>
+            <button class="error-close" onclick={dismissError}>✕</button>
+        </div>
+    </template>
+
+    <!-- Skeleton loader -->
+    <template if:true={isLoading}>
+        <div class="skeleton-wrap">
+            <div class="skeleton-dow-row">
+                <template for:each={skeletonDays} for:item="s">
+                    <div key={s} class="skeleton-dow"></div>
+                </template>
+            </div>
+            <template for:each={skeletonWeeks} for:item="w">
+                <div key={w.id} class="skeleton-week">
+                    <template for:each={w.cells} for:item="c">
+                        <div key={c} class="skeleton-cell">
+                            <div class="skeleton-num"></div>
+                            <div class="skeleton-pill"></div>
+                        </div>
+                    </template>
+                </div>
+            </template>
+        </div>
+    </template>
+
+    <!-- Calendar grid -->
+    <template if:false={isLoading}>
+        <div class="cal-body">
+            <div class="dow-row">
+                <template for:each={dayOfWeekLabels} for:item="d">
+                    <div key={d} class="dow-cell">{d}</div>
+                </template>
+            </div>
+            <div class="weeks-grid">
+                <template for:each={calendarWeeks} for:item="week">
+                    <div key={week.id} class="week-row">
+                        <template for:each={week.days} for:item="day">
+                            <div key={day.id} class={day.cellClass} data-date={day.dateStr} onclick={handleDayClick}
+                                role="button" tabindex="0" aria-label={day.ariaLabel}>
+                                <span class="day-number">{day.dayNum}</span>
+                                <template if:true={day.hasEvents}>
+                                    <span class="evt-count-badge">{day.totalCount}</span>
+                                </template>
+                                <div class="day-pills">
+                                    <template for:each={day.visibleEvents} for:item="evt">
+                                        <div key={evt.id} class={evt.pillClass} title={evt.title} data-id={evt.id}
+                                            data-date={day.dateStr} onclick={handlePillClick}>
+                                            <span class="pill-time">{evt.startTime}</span>
+                                            <span class="pill-title">{evt.shortTitle}</span>
+                                        </div>
+                                    </template>
+                                    <template if:true={day.hasMore}>
+                                        <div class="pill-more">{day.moreLabel}</div>
+                                    </template>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </template>
+
+    <!-- Day detail panel -->
+    <template if:true={selectedDay}>
+        <div class="day-panel">
+            <div class="panel-header">
+                <div class="panel-date-info">
+                    <span class="panel-weekday">{selectedDayWeekday}</span>
+                    <span class="panel-full-date">{selectedDayFull}</span>
+                </div>
+                <div class="panel-actions">
+                    <c-button-wrapper onclick={handleActionButton}>{actionLabel}</c-button-wrapper>
+                    <lightning-button-icon icon-name="utility:close" variant="bare" size="small"
+                        alternative-text="Close panel" onclick={closePanel}>
+                    </lightning-button-icon>
+                </div>
+            </div>
+
+            <!-- Availability bar -->
+            <div class="avail-section">
+                <div class="avail-header">
+                    <span class="avail-label">AVAILABILITY (24H)</span>
+                    <span class="avail-summary">{availabilitySummary}</span>
+                </div>
+                <div class="avail-track">
+                    <div class="avail-slot free" style="left:0;width:100%"></div>
+                    <template for:each={busySlots} for:item="slot">
+                        <div key={slot.id} class="avail-slot busy" style={slot.style} title={slot.tooltip}></div>
+                    </template>
+                    <div class="avail-markers">
+                        <template for:each={hourMarkers} for:item="m">
+                            <div key={m.label} class="avail-marker" style={m.style}></div>
+                        </template>
+                    </div>
+                </div>
+                <div class="avail-time-labels">
+                    <template for:each={hourMarkers} for:item="m">
+                        <span key={m.label}>{m.label}</span>
+                    </template>
+                </div>
+            </div>
+
+            <!-- Event list for selected day -->
+            <div class="event-list">
+                <template if:true={selectedDayHasEvents}>
+                    <template for:each={selectedDayEvents} for:item="evt">
+                        <div key={evt.id} class="evt-card">
+                            <div class={evt.barClass}></div>
+                            <div class="evt-card-body">
+                                <div class="evt-card-top">
+                                    <span class="evt-card-title">{evt.title}</span>
+                                    <template if:true={evt.isOwner}>
+                                        <span class="owner-badge">Owner</span>
+                                    </template>
+                                    <template if:true={evt.isInvited}>
+                                        <span class="invited-badge">Invited</span>
+                                    </template>
+                                </div>
+                                <div class="evt-card-time">
+                                    <lightning-icon icon-name="utility:clock" size="xx-small"
+                                        class="time-icon"></lightning-icon>
+                                    {evt.timeRange}
+                                    <template if:true={evt.isAllDay}>
+                                        <span class="allday-badge">All Day</span>
+                                    </template>
+                                </div>
+                                <template if:true={evt.hasAttendees}>
+                                    <div class="evt-attendees-row">
+                                        <lightning-icon icon-name="utility:people" size="xx-small"
+                                            class="attendees-icon"></lightning-icon>
+                                        <div class="attendee-chips">
+                                            <template for:each={evt.attendees} for:item="att">
+                                                <span key={att.id} class="attendee-chip" title={att.email}>
+                                                    <img src={att.photoUrl} alt={att.name}
+                                                        class="attendee-chip-img" />
+                                                    {att.name}
+                                                </span>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </template>
+                                <template if:true={evt.description}>
+                                    <div class="evt-card-desc">{evt.description}</div>
+                                </template>
+                            </div>
+                            <template if:true={evt.canEdit}>
+                                <lightning-button-icon icon-name="utility:edit" variant="border-filled" size="small"
+                                    alternative-text="Edit event" data-id={evt.id} class="edit-btn"
+                                    onclick={handleEditClick}>
+                                </lightning-button-icon>
+                            </template>
+                        </div>
+                    </template>
+                </template>
+                <template if:false={selectedDayHasEvents}>
+                    <div class="no-events">
+                        <div class="no-events-icon">✓</div>
+                        <div class="no-events-text">
+                            <template if:true={isViewMode}>
+                                Completely free — great time to book!
+                            </template>
+                            <template if:false={isViewMode}>
+                                Completely free today
+                            </template>
+                        </div>
+                        <div class="no-events-sub">
+                            <template if:true={isViewMode}>
+                                Click "📅 Book Intro" above to schedule a meeting.
+                            </template>
+                            <template if:false={isViewMode}>
+                                Click "＋ New Event" to add something
+                            </template>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </template>
+
+    <!-- Create / Edit / Book Intro modal -->
+    <template if:true={showModal}>
+        <c-dialog is-open={showModal} show-close-button={showModal} close-on-overlay-click={showModal}
+            onclose={closeModal}>
+            <c-dialog-header>
+                <c-dialog-title>
+                    {modalTitle}
+                </c-dialog-title>
+            </c-dialog-header>
+
+            <div>
+                <div class="grid-view">
+
+                    <div class="grid-full-width">
+                        <c-label-wrapper required="true">Subject</c-label-wrapper>
+                        <c-input-wrapper type="text" name="subject" value={newEvt.subject}
+                            placeholder="e.g. Client Call" onchange={handleFieldChange}
+                            validate-on-change="true"></c-input-wrapper>
+                    </div>
+                    <div>
+                        <c-label-wrapper required="true">Start Date</c-label-wrapper>
+                        <c-input-wrapper type="date" name="startDate" value={newEvt.startDate} min={minStartDate}
+                            onchange={handleFieldChange} validate-on-change="true"></c-input-wrapper>
+                    </div>
+                    <div>
+                        <c-label-wrapper required="true">Start Time</c-label-wrapper>
+                        <c-input-wrapper type="time" name="startTime" value={newEvt.startTime} min={minStartTime}
+                            onchange={handleFieldChange} validate-on-change="true"></c-input-wrapper>
+                    </div>
+
+                    <div>
+                        <c-label-wrapper required="true">End Date</c-label-wrapper>
+                        <c-input-wrapper type="date" name="endDate" value={newEvt.endDate} min={minEndDate}
+                            onchange={handleFieldChange} validate-on-change="true"></c-input-wrapper>
+                    </div>
+                    <div>
+                        <c-label-wrapper required="true">End Time</c-label-wrapper>
+                        <c-input-wrapper type="time" name="endTime" value={newEvt.endTime} min={minEndTime}
+                            onchange={handleFieldChange} validate-on-change="true"></c-input-wrapper>
+                    </div>
+
+                    <div class="grid-full-width">
+                        <c-label-wrapper>Description</c-label-wrapper>
+                        <c-textarea-wrapper value={newEvt.description} placeholder="Optional notes…"
+                            max-length="1000" onchange={handleFieldChange}
+                            validate-on-blur="true"></c-textarea-wrapper>
+                    </div>
+
+                    <div class="attendees-section grid-full-width">
+                        <div class="attendees-label">
+                            <span class="required-star">*</span> Attendees
+                        </div>
+                        <div class="att-tabs">
+                            <button class="att-tab att-tab--active">People</button>
+                        </div>
+                        <div class="att-search-wrap">
+                            <lightning-icon icon-name="utility:search" size="x-small"
+                                class="att-search-icon"></lightning-icon>
+                            <input type="text" class="att-search-input" placeholder="Search People..."
+                                value={attendeeSearch} oninput={handleAttendeeSearch} />
+                            <template if:true={isSearching}>
+                                <div class="att-search-spinner"></div>
+                            </template>
+                        </div>
+                        <template if:true={showSearchResults}>
+                            <div class="att-dropdown">
+                                <template if:true={searchResults.length}>
+                                    <template for:each={searchResults} for:item="user">
+                                        <div key={user.id} class="att-dropdown-item" data-id={user.id}
+                                            data-name={user.name} data-email={user.email} data-photo={user.photoUrl}
+                                            onclick={handleAddAttendee}>
+                                            <img src={user.photoUrl} alt={user.name} class="att-avatar" />
+                                            <div class="att-info">
+                                                <div class="att-name">{user.name}</div>
+                                                <div class="att-email">{user.email}</div>
+                                            </div>
+                                            <span class="att-add-icon">＋</span>
+                                        </div>
+                                    </template>
+                                </template>
+                                <template if:false={searchResults.length}>
+                                    <div class="att-no-results">No users found</div>
+                                </template>
+                            </div>
+                        </template>
+                        <template if:true={selectedAttendees.length}>
+                            <div class="selected-attendees">
+                                <template for:each={selectedAttendees} for:item="att">
+                                    <div key={att.id} class="selected-att-chip">
+                                        <img src={att.photoUrl} alt={att.name} class="chip-avatar" />
+                                        <span class="chip-name">{att.name}</span>
+                                        <template if:true={att.isPreSelected}>
+                                            <span class="chip-locked" title="Required attendee">🔒</span>
+                                        </template>
+                                        <template if:false={att.isPreSelected}>
+                                            <button class="chip-remove" data-id={att.id}
+                                                onclick={handleRemoveAttendee}>✕</button>
+                                        </template>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- Conflict warning — hard block, no "save anyway" -->
+                <template if:true={conflictWarning}>
+                    <div class="conflict-warning conflict-warning--blocked">
+                        <lightning-icon icon-name="utility:error" size="x-small"></lightning-icon>
+                        <div class="conflict-warning-body">
+                            <span class="conflict-warning-title">
+                                Cannot Save — Scheduling Conflict
+                            </span>
+                            <span>{conflictWarning}</span>
+                            <span class="conflict-hint">
+                                Please select a different date or time to continue.
+                            </span>
+                        </div>
+                    </div>
+                </template>
+
+                <template if:true={modalError}>
+                    <div class="modal-error-msg">
+                        <lightning-icon icon-name="utility:error" size="x-small"></lightning-icon>
+                        {modalError}
+                    </div>
+                </template>
+            </div>
+
+            <!-- Footer: save disabled when conflict exists or saving in progress -->
+            <c-dialog-footer>
+                <c-button-wrapper variant="outline" onclick={closeDialog}>Cancel</c-button-wrapper>
+                <c-button-wrapper disabled={isSaveBlocked} onclick={handleSaveEvent}>Save</c-button-wrapper>
+            </c-dialog-footer>
+        </c-dialog>
+    </template>
+    <!-- Toast — position:fixed pins it to the browser viewport top-center,
+         always visible regardless of scroll position -->
+    <template if:true={toast.visible}>
+        <div class={toast.cssClass}>
+            <lightning-icon icon-name={toast.icon} size="x-small" class="toast-icon"></lightning-icon>
+            <span>{toast.message}</span>
+        </div>
+    </template>
+
+</div>
+</template>

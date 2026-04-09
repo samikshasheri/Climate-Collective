@@ -1,0 +1,13 @@
+{
+  "componentVariants" : [ {
+    "id" : "d66c86f5-c7af-4b97-9131-73477f934e78",
+    "propertyOverrides" : {
+      "isVisible" : true
+    },
+    "targetId" : "3a8ce3cb-655e-42c3-a8fe-59a30631a903",
+    "type" : "componentVariant"
+  } ],
+  "developerName" : "Top_Articles_Trending_Articles_by_Topic_Component",
+  "id" : "60817c23-1646-477b-a946-c2ea4dd3532d",
+  "type" : "experienceVariation"
+}

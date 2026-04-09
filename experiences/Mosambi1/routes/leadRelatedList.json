@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "968ceade-4245-41e1-9847-580f0b6cb61e",
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "configurationTags" : [ ],
+  "devName" : "Lead_Related_List__c",
+  "id" : "88250a1e-18f4-4c52-a431-52a83884a93a",
+  "label" : "Lead Related List",
+  "routeType" : "relatedlist-00Q",
+  "type" : "route",
+  "urlPrefix" : "lead"
+}

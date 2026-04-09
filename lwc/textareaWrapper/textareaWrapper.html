@@ -1,0 +1,26 @@
+<template>
+    <div class="textarea-container">
+        <!-- Textarea Element -->
+        <textarea
+            class={computedClass}
+            placeholder={placeholder}
+            rows={rows}
+            disabled={disabled}
+            maxlength={maxLength}
+            oninput={handleChange}
+            onblur={handleBlur}
+            onfocus={handleFocus}
+            name={name}
+            required={required}>{value}</textarea>
+            <template if:true={maxLength}>
+                <p>{remaining} characters remaining</p>
+            </template>
+
+        <!-- Error Message Display -->
+        <template if:true={showError}>
+            <div class="error-message" role="alert">
+                <span class="error-text">{errorMessage}</span>
+            </div>
+        </template>
+    </div>
+</template>

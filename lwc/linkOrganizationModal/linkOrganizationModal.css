@@ -1,0 +1,190 @@
+@import "c/cssUtility";
+
+/* ================= LOADER FIX ================= */
+:host {
+    position: relative;
+}
+
+/* Overlay wrapper that sits over the entire screen */
+.spinner-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.15);
+    pointer-events: all;
+}
+
+/* Reset the spinner itself — let the overlay handle positioning */
+.spinner-overlay lightning-spinner {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
+    width: auto !important;
+    height: auto !important;
+    contain: none !important;
+}
+
+.modal-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    box-sizing: border-box;
+    overflow: visible;
+}
+
+.company-list {
+    max-height: 16rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 8px;
+}
+
+.company-item {
+    width: 100%;
+    text-align: left;
+    padding: 0.75rem;
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+    background-color: hsl(var(--card));
+    cursor: pointer;
+    transition: background-color 0.2s;
+    box-sizing: border-box;
+}
+
+.company-item:hover {
+    background-color: hsl(var(--accent));
+}
+
+.company-name {
+    font-weight: 500;
+    font-size: 0.875rem;
+    color: hsl(var(--card-foreground));
+}
+
+.company-desc {
+    font-size: 0.75rem;
+    color: hsl(var(--muted-foreground));
+}
+
+.no-results {
+    text-align: center;
+    padding: 1rem 0;
+    font-size: 0.875rem;
+    color: hsl(var(--muted-foreground));
+}
+
+.selected-company {
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+    padding: 1rem;
+    background-color: hsl(var(--accent));
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/*.company-desc {
+    margin: 0;
+}*/
+
+.small-text {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: hsl(var(--card-foreground));
+}
+
+.large-text {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-top: 0.5rem;
+    white-space: normal;
+    word-break: break-word;
+    overflow-wrap: break-word;
+}
+
+.small-text-muted {
+    font-size: 0.75rem;
+    color: hsl(var(--muted-foreground));
+    white-space: normal;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    overflow: visible;
+    display: block;
+    max-width: 100%;
+    line-height: 1.5;
+}
+
+.m-2 {
+    margin: 0.5rem 0;
+}
+
+.footer-btn {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    width: 100%;
+    box-sizing: border-box;
+    padding-bottom: 3px;
+}
+
+.team {
+    width: 100%;
+}
+
+.team > div {
+    margin: 12px 0;
+}
+
+.link-btn {
+    display: inline-block;
+}
+
+@media screen and (max-width:640px) {
+
+    .team {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-btn {
+        flex-direction: column-reverse;
+        width: 100%;
+    }
+
+    c-button-wrapper {
+        width: 100%;
+        display: block;
+    }
+
+    .selected-company {
+        padding: 0.875rem;
+    }
+
+    .modal-content {
+        gap: 0.75rem;
+    }
+
+    .large-text {
+        font-size: 1rem;
+    }
+
+    .small-text-muted {
+        font-size: 0.75rem;
+    }
+
+    c-button-wrapper {
+        width: 100%;
+    }
+    
+}

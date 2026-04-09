@@ -1,0 +1,61 @@
+{
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "4a4a2c6f-0f98-450c-925b-ec7c9184804e",
+  "label" : "Events",
+  "regions" : [ {
+    "id" : "d89e9d3b-43fa-4692-8dda-58baf68fca4d",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : { },
+      "componentName" : "c:mosambiEvents",
+      "id" : "2c432f1a-dba9-4503-9152-810e74e1b160",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "8fe148d9-9297-44f9-9f0a-75883db2081b",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "clientVersion" : "WebV1",
+        "deploymentName" : "Service_Deployment",
+        "hideChatButtonOnLoad" : "Default",
+        "isExpSiteAuthMode" : false,
+        "scrtUrl" : "https://climatecollectivefoundation.my.salesforce-scrt.com",
+        "siteEndpoint" : "https://climatecollectivefoundation.my.site.com/ESWServiceDeployment1774350183544"
+      },
+      "componentName" : "experience_messaging:embeddedMessaging",
+      "id" : "2b12112b-1571-4b81-8a6c-f6483925e486",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "5227359b-1a71-4254-8aba-d4958ea9bdaf",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Events"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "30e38bee-6582-4ce8-854e-49f83d0d5ccb",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "11ec92ee-5fe7-41ff-9757-92a19999a3b4",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Home",
+  "type" : "view",
+  "viewType" : "custom-events"
+}

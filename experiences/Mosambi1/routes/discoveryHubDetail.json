@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "8d38ef68-cf15-4624-ab35-4b87da74f1cf",
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "configurationTags" : [ ],
+  "devName" : "Discovery_Hub_Detail__c",
+  "id" : "8becd3f0-7036-444d-8418-a52988796fb8",
+  "label" : "Discovery Hub Detail",
+  "objectApiName" : "Discovery_Hub__c",
+  "routeType" : "detail-a0L",
+  "type" : "route",
+  "urlPrefix" : "discovery-hub"
+}

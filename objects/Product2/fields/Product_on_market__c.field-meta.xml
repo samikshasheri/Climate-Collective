@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_on_market__c</fullName>
+    <defaultValue>false</defaultValue>
+    <label>Is the product live on the market</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

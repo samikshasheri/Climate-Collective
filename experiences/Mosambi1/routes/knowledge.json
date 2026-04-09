@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "7a8f86b8-8159-4218-a025-dfeaae3f20c7",
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "configurationTags" : [ ],
+  "devName" : "Knowledge__c",
+  "id" : "f62b6c18-95d7-49fa-be02-521176c1bd2b",
+  "label" : "Knowledge",
+  "pageAccess" : "Public",
+  "routeType" : "custom-knowledge",
+  "type" : "route",
+  "urlPrefix" : "knowledge"
+}

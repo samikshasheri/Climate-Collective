@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Startup</fullName>
+        <default>false</default>
+        <label>Startup</label>
+    </customValue>
+    <customValue>
+        <fullName>Individuals</fullName>
+        <default>false</default>
+        <label>Individuals</label>
+    </customValue>
+    <customValue>
+        <fullName>Foundation</fullName>
+        <default>false</default>
+        <label>Foundation</label>
+    </customValue>
+    <customValue>
+        <fullName>Investor</fullName>
+        <default>false</default>
+        <label>Investor</label>
+    </customValue>
+    <customValue>
+        <fullName>Government Agency</fullName>
+        <default>false</default>
+        <label>Government Agency</label>
+    </customValue>
+    <customValue>
+        <fullName>Corporate</fullName>
+        <default>false</default>
+        <label>Corporate</label>
+    </customValue>
+    <customValue>
+        <fullName>Service Providers</fullName>
+        <default>false</default>
+        <label>Service Providers</label>
+    </customValue>
+    <customValue>
+        <fullName>ESO</fullName>
+        <default>false</default>
+        <label>ESO</label>
+    </customValue>
+    <description>Global Picklist Values for Community User</description>
+    <masterLabel>Community Identity</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

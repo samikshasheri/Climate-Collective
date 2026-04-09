@@ -1,0 +1,441 @@
+/* =========================
+   MOSAMBI Brand Tokens
+   ========================= */
+:host {
+  --mosambi-green-light: #B2DB0D;
+  --mosambi-green-dark: #CCC50A;
+  --mosambi-accent-teal: #16464C;
+  --mosambi-surface: #F9FFF3;
+  --mosambi-border-subtle: #E5F4BC;
+  --mosambi-text-main: #16464C;
+  --mosambi-text-muted: #4A5F61;
+
+  font-family: "Montserrat", "Salesforce Sans", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* =========================
+   Join container
+   ========================= */
+.join-container {
+  background: linear-gradient(to bottom, #ffffff, #eef1c0);
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+  border: 1px solid var(--mosambi-border-subtle);
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.04);
+}
+
+.header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.header h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--mosambi-text-main);
+}
+
+.subtext {
+  color: var(--mosambi-text-muted);
+  margin-bottom: 1rem;
+}
+
+/* =========================
+   Role buttons
+   ========================= */
+.role-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 500px;
+  margin: 35px auto;
+  flex-wrap: nowrap;
+}
+
+.role-btn {
+  flex: 1;
+  max-width: 220px;
+  border: 1px solid #afb1ae;
+  background: #ffffff;
+  border-radius: 2rem;
+  padding: 0.6rem 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--mosambi-text-main);
+  transition: background 0.2s ease, transform 0.2s ease,
+    box-shadow 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.role-btn:hover {
+  background: rgba(178, 219, 13, 0.12);
+  transform: translateY(-1px);
+}
+
+.role-btn.selected {
+  background: linear-gradient(
+    135deg,
+    var(--mosambi-green-light),
+    var(--mosambi-accent-teal)
+  );
+  color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(22, 70, 76, 0.25);
+}
+
+.lucide-sparkles {
+  color: var(--mosambi-green-light);
+}
+
+.role-icon {
+  --slds-c-icon-color-foreground: var(--mosambi-accent-teal);
+}
+
+/* =========================
+   Primary CTA
+   ========================= */
+.register-btn {
+  background: linear-gradient(
+    90deg,
+    var(--mosambi-green-light),
+    var(--mosambi-accent-teal)
+  );
+  border: none;
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 2rem;
+  padding: 0.6rem 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(22, 70, 76, 0.25);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.register-btn:hover {
+  opacity: 0.95;
+  transform: translateY(-1px);
+}
+
+/* =========================
+   Modal Backdrop -  CRITICAL iOS FIX
+   ========================= */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 9000;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+/* =========================
+   Modal Container
+   ========================= */
+.modal {
+  position: fixed;
+  z-index: 9010;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(820px, 94vw);
+  max-height: 90vh;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+/* =========================
+   Modal Header (FIXED)
+   ========================= */
+.modal__header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 0.85rem 1.2rem;
+  border-bottom: 1px solid var(--mosambi-border-subtle);
+  background: linear-gradient(to bottom, #ffffff, #f9fff3);
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+
+.modal__title {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--mosambi-text-main);
+  text-align: left;
+}
+
+.modal__close {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 6px;
+  padding: 0.35rem;
+  line-height: 0;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.modal__close:hover {
+  background: rgba(178, 219, 13, 0.15);
+}
+
+/* =========================
+   Modal Body
+   ========================= */
+.modal__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.9rem 1.2rem 0.6rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Scrollbar */
+.modal__body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.modal__body::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 4px;
+}
+
+/* =========================
+   Modal Footer (FIXED)
+   ========================= */
+.modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0.75rem 1.2rem;
+  border-top: 1px solid var(--mosambi-border-subtle);
+  background: #ffffff;
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+}
+
+/* =========================
+   Form Styling
+   ========================= */
+.modal .slds-form-element__label {
+  color: var(--mosambi-text-main) !important;
+  font-weight: 600;
+}
+
+.modal .slds-grid .slds-col {
+  margin-bottom: 0.75rem;
+}
+.modal-form {
+  font-weight: 700;
+}
+
+.modal :is(lightning-input, lightning-combobox) {
+  --slds-c-input-spacing-horizontal: 0.6rem;
+  --slds-c-input-spacing-vertical: 0.5rem;
+  --slds-c-input-radius-border: 6px;
+}
+
+.slds-form-element__help {
+  margin-top: 0.25rem;
+}
+
+.modal lightning-combobox {
+  position: relative;
+  z-index: auto;
+}
+
+/* Combobox dropdown scroll */
+.slds-listbox.slds-listbox_vertical {
+  max-height: 220px !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Fix dropdown backdrop/overlay issues on mobile */
+.slds-dropdown {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.slds-dropdown-trigger {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.slds-combobox__input {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.slds-dueling-list__column {
+  justify-content: center !important;
+}
+
+/* =========================
+   Custom Toast Styles
+   ========================= */
+.custom-toast-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 10000;
+  animation: slideIn 0.3s ease-out;
+  pointer-events: auto;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(400px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.custom-toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 300px;
+  max-width: 500px;
+  padding: 16px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  background: white;
+  border-left: 4px solid;
+  pointer-events: auto;
+}
+
+.toast-success {
+  border-left-color: #31ab46;
+}
+
+.toast-error {
+  border-left-color: #ea001e;
+}
+
+.toast-warning {
+  border-left-color: #ffb75d;
+}
+
+.toast-info {
+  border-left-color: #00a8e8;
+}
+
+.toast-icon {
+  font-size: 20px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.toast-success .toast-icon {
+  color: #31ab46;
+}
+
+.toast-error .toast-icon {
+  color: #ea001e;
+}
+
+.toast-warning .toast-icon {
+  color: #ffb75d;
+}
+
+.toast-info .toast-icon {
+  color: #00a8e8;
+}
+
+.toast-content {
+  flex: 1;
+}
+
+.toast-title {
+  font-weight: 600;
+  font-size: 14px;
+  margin: 0 0 4px 0;
+  color: #181818;
+}
+
+.toast-message {
+  font-size: 13px;
+  margin: 0;
+  color: #3e3e3c;
+  line-height: 1.4;
+}
+
+.toast-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  color: #706e6b;
+  padding: 0;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.toast-close:hover {
+  color: #181818;
+}
+
+/* =========================
+   Responsive
+   ========================= */
+@media (max-width: 768px) {
+  .custom-toast-container {
+    right: 10px;
+    left: 10px;
+    top: 10px;
+  }
+
+  .custom-toast {
+    min-width: auto;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal {
+    max-height: 82vh;
+  }
+
+  .role-buttons {
+    flex-direction: column;
+  }
+
+  .role-btn {
+    max-width: 100%;
+    width: 100%;
+  }
+}
+
+.dependent-error {
+    color: #ea001e;
+    font-size: 0.75rem;
+    margin-top: 0.25rem;
+}

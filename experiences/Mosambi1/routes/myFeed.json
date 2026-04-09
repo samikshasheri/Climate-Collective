@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "b46e0415-db04-4115-817a-d5087d60a3b6",
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "configurationTags" : [ ],
+  "devName" : "UserFeed__c",
+  "id" : "16422e82-f798-4f5f-8435-fdf25784900d",
+  "label" : "My Feed",
+  "pageAccess" : "UseParent",
+  "routeType" : "custom-userfeed",
+  "type" : "route",
+  "urlPrefix" : "myfeed"
+}

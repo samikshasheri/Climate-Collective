@@ -1,0 +1,171 @@
+@import "c/cssUtility";
+
+.header {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 16px;
+}
+
+.finance-container {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    cursor: default;
+}
+
+.label {
+    cursor: default;
+}
+
+.value {
+    cursor: default;
+}
+
+.button-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+@media (max-width: 576px) {
+    .title {
+        text-align: center;
+    }
+}
+
+svg {
+    width: 20px;
+}
+
+c-button-wrapper {
+    width: 100%;
+}
+
+.text-muted-foreground {
+    color: black;
+    text-align: left;
+    font-weight: 500;
+}
+
+.view-more-btn {
+    margin: 0 auto;
+}
+
+.view-all button {
+    color: #b2db0d;
+    font-size: 13px;
+    background-color: transparent;
+    outline: none;
+    border: none;
+    padding: 4px;
+    text-decoration: underline;
+    margin-left: 21px;
+}
+
+.view-all button:hover {
+    text-decoration: underline;
+    color: #9dc400;
+    cursor: pointer;
+}
+
+.flex-card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* ── View All Dialog ───────────────────────────────────── */
+
+.view-dialog-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 0 1.25rem 1.25rem;
+    background-color: #F5F4EF;
+    font-family: 'Montserrat';
+}
+
+.view-dialog-body .label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #6B7B3A;
+    cursor: default;
+    font-family: 'Montserrat';
+}
+
+.view-dialog-body .value {
+    font-size: 13px;
+    margin-top: 4px;
+    color: #0f172a;
+    overflow-wrap: anywhere;
+    cursor: default;
+    font-family: 'Montserrat';
+}
+
+.view-section {
+    padding: 1rem 0;
+}
+
+.view-section:first-child {
+    padding-top: 0.25rem;
+}
+
+.view-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.85rem 1.5rem;
+}
+
+.view-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.view-field-full {
+    grid-column: 1 / -1;
+}
+
+.view-link {
+    color: var(--color-primary, #b2db0d);
+    font-size: 0.8125rem;
+    word-break: break-all;
+    text-decoration: none;
+}
+
+.view-link:hover {
+    text-decoration: underline;
+}
+
+.hyper-link{
+    text-decoration: underline;
+    cursor: pointer !important;
+}
+
+@media (max-width: 480px) {
+    .view-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .view-field-full {
+        grid-column: 1;
+    }
+}
+
+@media (min-width: 768px) {
+    .header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    c-button-wrapper {
+        width: auto;
+    }
+}

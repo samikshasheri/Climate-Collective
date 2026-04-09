@@ -1,0 +1,74 @@
+{
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "componentName" : "siteforce:sldsTwoCol66Layout",
+  "dataProviders" : [ ],
+  "id" : "dcc6052e-dbca-492f-bdef-a8b5593bb03e",
+  "label" : "Private group detail",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "headerLabel" : "Announcement",
+        "recordId" : "{!recordId}"
+      },
+      "componentName" : "forceCommunity:groupAnnouncement",
+      "id" : "2a2d52fa-976b-4bf7-b460-63cd3f0e1112",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "72a0f60f-0038-44cd-8af6-53fb33ed75d2",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "recordId" : "{!recordId}"
+      },
+      "componentName" : "forceCommunity:groupHeadline",
+      "id" : "2cbc0599-0d22-4db5-b826-e3c7f3eda854",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "eb1d1978-e7b9-4b6f-8254-5a2546433d8b",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "3bce7ee8-6c20-4cca-a338-dfb2871009ec",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "{!Record._Object}: {!Record._Title}"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "4ab3d956-2bb9-4416-bf6f-683d8a2d9e35",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "7026f692-68fc-445e-bad1-4c7c900aa634",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "headerLabel" : "Group Details",
+        "recordId" : "{!recordId}"
+      },
+      "componentName" : "forceCommunity:groupDetail",
+      "id" : "0ff86821-8861-4e36-bf5c-214554528b2f",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "6dea0393-2732-4587-897f-8a85578197b9",
+    "regionName" : "sidebar",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "detail-0F9"
+}

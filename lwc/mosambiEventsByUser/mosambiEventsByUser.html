@@ -1,0 +1,176 @@
+<template>
+    <div class="events-container">
+        <!-- Header -->
+        <div class="events-header">
+            <h1 class="header-title">Upcoming Events</h1>
+            <!-- Only show List Event button if viewing own profile -->
+            <template if:true={showListEventButton}>
+                <c-button-wrapper onclick={openEventForm}>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    List Your Event
+                </c-button-wrapper>
+            </template>
+        </div>
+
+        <!-- Loading State -->
+        <template if:true={isLoading}>
+            <div class="loading-container">
+                <div class="spinner"></div>
+                <p class="loading-text">Loading events...</p>
+            </div>
+        </template>
+
+        <!-- Error State -->
+        <template if:true={error}>
+            <div class="error-container">
+                <svg class="error-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <p class="error-text">Error loading events. Please try again later.</p>
+            </div>
+        </template>
+
+        <!-- Events List -->
+        <template if:true={hasEvents}>
+            <div class="events-list">
+                <template for:each={visibleEvents} for:item="event">
+                    <div key={event.Id} class="event-card" data-id={event.Id}>
+                            <div class="card-content">
+                                <!-- Image Section -->
+                                <div class="image-section">
+                                    <img src={event.imageUrl} alt={event.Name} class="event-image" />
+                                    <!-- Approval Status Badge -->
+                                    <template if:true={event.approvalStatusBadge}>
+                                        <div class={event.approvalStatusBadge.class}>
+                                            {event.approvalStatusBadge.label}
+                                        </div>
+                                    </template>
+                                </div>
+
+                                <!-- Details Section -->
+                                <div class="details-section">
+                                    <!-- Badges at Top -->
+                                    <div class="badges-container">
+                                        <template if:true={event.eventFormatBadges}>
+                                            <template for:each={event.eventFormatBadges} for:item="badge">
+                                                <span key={badge} class="badge badge-primary">{badge}</span>
+                                            </template>
+                                        </template>
+                                        <template if:true={event.Participation_Type__c}>
+                                            <span class="badge badge-primary">{event.Participation_Type__c}</span>
+                                        </template>
+                                    </div>
+
+                                    <!-- Event Title -->
+                                    <h2 class="event-title">{event.Name}</h2>
+
+                                    <!-- Event Type -->
+                                    <template if:true={event.eventType}>
+                                        <p class="event-type">
+                                            <span>Event Type:</span> {event.eventType}
+                                        </p>
+                                    </template>
+
+                                    <!-- Description -->
+                                    <template if:true={event.Description__c}>
+                                        <p class="event-description">{event.Description__c}</p>
+                                    </template>
+
+                                    <!-- Footer with Date and Actions -->
+                                    <div class="event-footer">
+
+                                        <!-- ROW 1 : Event Date -->
+                                        <div class="footer-row footer-row-date">
+                                            <div class="date-info">
+                                                <svg class="date-icon" fill="none" stroke="currentColor"
+                                                    viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                        d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z">
+                                                    </path>
+                                                </svg>
+                                                <span class="date-label">Event Date:</span>
+                                                <span class="date-value">{event.formattedDate}</span>
+                                            </div>
+                                        </div>
+
+                                        <!-- ROW 2 : View Details + Register -->
+                                        <div class="footer-row footer-row-actions-primary">
+                                            <button class="btn-view-more" data-id={event.Id} onclick={openEventRecord}>
+                                                View Details
+                                            </button>
+
+                                            <template if:true={event.Link_to_Registration_form__c}>
+                                                <a href="javascript:void(0);" class="btn-register"
+                                                    data-url={event.Link_to_Registration_form__c}
+                                                    onclick={handleRegisterClick}>
+                                                    Register
+                                                    <svg class="btn-icon" fill="none" stroke="currentColor"
+                                                        viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                                            d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                                                    </svg>
+                                                </a>
+                                            </template>
+                                        </div>
+
+                                        <!-- ROW 3 : Edit + Delete -->
+                                        <div class="footer-row footer-row-actions-secondary">
+                                            <template if:true={event.canEdit}>
+                                                <button class="btn-action btn-edit" data-id={event.Id}
+                                                    onclick={handleEdit}>
+                                                    Edit
+                                                </button>
+                                            </template>
+
+                                            <template if:true={event.canDelete}>
+                                                <button class="btn-action btn-delete" data-id={event.Id}
+                                                    data-name={event.Name} onclick={handleDelete}>
+                                                    Delete
+                                                </button>
+                                            </template>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        <!-- </c-card> -->
+                    </div>
+                </template>
+            </div>
+
+            <!-- View More Button -->
+            <template if:true={showViewMore}>
+                <div class="view-more-container">
+                    <button class="view-more-btn" onclick={handleViewMore}>
+                        View More Events
+                    </button>
+                </div>
+            </template>
+        </template>
+
+        <!-- Empty State -->
+        <template if:false={initialLoading}>
+        <template if:false={hasEvents}>
+            <template if:false={isLoading}>
+                <c-card class="empty-state">
+                    <div slot="content">
+                        <p class="empty-text">No Events added yet.</p>
+                    </div>
+                </c-card>
+            </template>
+        </template>
+        </template>
+
+        <!-- Event Form Modal - Only show if viewing own profile -->
+        <template if:true={showListEventButton}>
+            <c-mosambi-event-form is-model-open={isEventFormOpen} record-id={editEventId} oncloseevent={closeEventForm}
+                oneventcreated={handleEventCreated}>
+            </c-mosambi-event-form>
+        </template>
+    </div>
+</template>

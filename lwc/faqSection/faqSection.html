@@ -1,0 +1,54 @@
+<template>
+    <div class="faq-section">
+
+        <!-- HEADER -->
+        <div class="header">
+            <h2 class="faq-title">
+                <span class="gradient-heading">FAQ's</span><br />
+                <span class="subtitle">for our Platform</span>
+            </h2>
+
+            <p class="subheading">
+                Lorem ipsum dolor sit amet consectetur.<br />
+                Egestas laoreet lacus nis.
+            </p>
+        </div>
+
+        <div class="content-wrapper">
+
+            <!-- LEFT : FAQ LIST -->
+            <div class="faq-list">
+                <template for:each={faqListProcessed} for:item="faq">
+                    <div key={faq.id} data-id={faq.id} class={faq.cardClass} onclick={toggleFAQ}>
+                        <div class="faq-row">
+                            <!-- Chevron -->
+                            <svg class={faq.chevronClass} width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+
+                            <p class="question">{faq.question}</p>
+                        </div>
+
+                        <template if:true={faq.open}>
+                            <p class="answer">{faq.answer}</p>
+                        </template>
+                    </div>
+                </template>
+            </div>
+
+            <!-- RIGHT : IMAGE WITH BACKGROUND -->
+            <div class="right-visual">
+                <div class="image-bg">
+                    <img
+                        src={imageUrl}
+                        alt="Platform Preview"
+                        class="platform-image"
+                    />
+                </div>
+            </div>
+
+        </div>
+    </div>
+</template>

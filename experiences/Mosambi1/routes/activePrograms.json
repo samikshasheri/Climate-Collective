@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "9fe9c152-0b4c-4abe-9ec4-8002fddec87b",
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "configurationTags" : [ ],
+  "devName" : "active_programs__c",
+  "id" : "7e899c61-a869-47d9-9668-3ac9b6477ab9",
+  "label" : "Active Programs",
+  "pageAccess" : "UseParent",
+  "routeType" : "custom-active-programs",
+  "type" : "route",
+  "urlPrefix" : "active-programs"
+}

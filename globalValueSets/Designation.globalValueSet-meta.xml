@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Chief Executive Officer</fullName>
+        <default>false</default>
+        <label>Chief Executive Officer</label>
+    </customValue>
+    <customValue>
+        <fullName>Chief Operating Officer</fullName>
+        <default>false</default>
+        <label>Chief Operating Officer</label>
+    </customValue>
+    <customValue>
+        <fullName>Chief Financial Officer</fullName>
+        <default>false</default>
+        <label>Chief Financial Officer</label>
+    </customValue>
+    <customValue>
+        <fullName>Chief Technology Officer</fullName>
+        <default>false</default>
+        <label>Chief Technology Officer</label>
+    </customValue>
+    <customValue>
+        <fullName>Chief People Officer</fullName>
+        <default>false</default>
+        <label>Chief People Officer</label>
+    </customValue>
+    <customValue>
+        <fullName>Board Of Directors</fullName>
+        <default>false</default>
+        <label>Board Of Directors</label>
+    </customValue>
+    <customValue>
+        <fullName>Company Advisor</fullName>
+        <default>false</default>
+        <label>Company Advisor</label>
+    </customValue>
+    <masterLabel>Designation</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

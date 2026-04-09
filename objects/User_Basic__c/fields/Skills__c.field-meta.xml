@@ -1,0 +1,526 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Skills__c</fullName>
+    <label>Skills</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Climate Data Analytics</fullName>
+                <default>false</default>
+                <label>Climate Data Analytics</label>
+            </value>
+            <value>
+                <fullName>Data analysis</fullName>
+                <default>false</default>
+                <label>Data analysis</label>
+            </value>
+            <value>
+                <fullName>Data visualization</fullName>
+                <default>false</default>
+                <label>Data visualization</label>
+            </value>
+            <value>
+                <fullName>Statistical modeling</fullName>
+                <default>false</default>
+                <label>Statistical modeling</label>
+            </value>
+            <value>
+                <fullName>Machine learning</fullName>
+                <default>false</default>
+                <label>Machine learning</label>
+            </value>
+            <value>
+                <fullName>Artificial intelligence</fullName>
+                <default>false</default>
+                <label>Artificial intelligence</label>
+            </value>
+            <value>
+                <fullName>Programming (Python)</fullName>
+                <default>false</default>
+                <label>Programming (Python)</label>
+            </value>
+            <value>
+                <fullName>Programming (SQL)</fullName>
+                <default>false</default>
+                <label>Programming (SQL)</label>
+            </value>
+            <value>
+                <fullName>Programming (JavaScript)</fullName>
+                <default>false</default>
+                <label>Programming (JavaScript)</label>
+            </value>
+            <value>
+                <fullName>Software architecture</fullName>
+                <default>false</default>
+                <label>Software architecture</label>
+            </value>
+            <value>
+                <fullName>Cloud computing (AWS/Azure/GCP)</fullName>
+                <default>false</default>
+                <label>Cloud computing (AWS/Azure/GCP)</label>
+            </value>
+            <value>
+                <fullName>DevOps</fullName>
+                <default>false</default>
+                <label>DevOps</label>
+            </value>
+            <value>
+                <fullName>Cybersecurity</fullName>
+                <default>false</default>
+                <label>Cybersecurity</label>
+            </value>
+            <value>
+                <fullName>Database management</fullName>
+                <default>false</default>
+                <label>Database management</label>
+            </value>
+            <value>
+                <fullName>API development</fullName>
+                <default>false</default>
+                <label>API development</label>
+            </value>
+            <value>
+                <fullName>System integration</fullName>
+                <default>false</default>
+                <label>System integration</label>
+            </value>
+            <value>
+                <fullName>Product management</fullName>
+                <default>false</default>
+                <label>Product management</label>
+            </value>
+            <value>
+                <fullName>UI/UX design</fullName>
+                <default>false</default>
+                <label>UI/UX design</label>
+            </value>
+            <value>
+                <fullName>Digital marketing</fullName>
+                <default>false</default>
+                <label>Digital marketing</label>
+            </value>
+            <value>
+                <fullName>Search engine optimization (SEO)</fullName>
+                <default>false</default>
+                <label>Search engine optimization (SEO)</label>
+            </value>
+            <value>
+                <fullName>Performance marketing</fullName>
+                <default>false</default>
+                <label>Performance marketing</label>
+            </value>
+            <value>
+                <fullName>Financial modeling</fullName>
+                <default>false</default>
+                <label>Financial modeling</label>
+            </value>
+            <value>
+                <fullName>Accounting</fullName>
+                <default>false</default>
+                <label>Accounting</label>
+            </value>
+            <value>
+                <fullName>Corporate finance</fullName>
+                <default>false</default>
+                <label>Corporate finance</label>
+            </value>
+            <value>
+                <fullName>Valuation analysis</fullName>
+                <default>false</default>
+                <label>Valuation analysis</label>
+            </value>
+            <value>
+                <fullName>Risk management</fullName>
+                <default>false</default>
+                <label>Risk management</label>
+            </value>
+            <value>
+                <fullName>Supply chain management</fullName>
+                <default>false</default>
+                <label>Supply chain management</label>
+            </value>
+            <value>
+                <fullName>Operations management</fullName>
+                <default>false</default>
+                <label>Operations management</label>
+            </value>
+            <value>
+                <fullName>Project management</fullName>
+                <default>false</default>
+                <label>Project management</label>
+            </value>
+            <value>
+                <fullName>Agile &amp; Scrum</fullName>
+                <default>false</default>
+                <label>Agile &amp; Scrum</label>
+            </value>
+            <value>
+                <fullName>Quality assurance &amp; testing</fullName>
+                <default>false</default>
+                <label>Quality assurance &amp; testing</label>
+            </value>
+            <value>
+                <fullName>Data engineering</fullName>
+                <default>false</default>
+                <label>Data engineering</label>
+            </value>
+            <value>
+                <fullName>Big data analytics</fullName>
+                <default>false</default>
+                <label>Big data analytics</label>
+            </value>
+            <value>
+                <fullName>Blockchain fundamentals</fullName>
+                <default>false</default>
+                <label>Blockchain fundamentals</label>
+            </value>
+            <value>
+                <fullName>Internet of Things (IoT)</fullName>
+                <default>false</default>
+                <label>Internet of Things (IoT)</label>
+            </value>
+            <value>
+                <fullName>Automation &amp; RPA</fullName>
+                <default>false</default>
+                <label>Automation &amp; RPA</label>
+            </value>
+            <value>
+                <fullName>CRM tools (Salesforce, HubSpot)</fullName>
+                <default>false</default>
+                <label>CRM tools (Salesforce, HubSpot)</label>
+            </value>
+            <value>
+                <fullName>ERP systems (SAP, Oracle)</fullName>
+                <default>false</default>
+                <label>ERP systems (SAP, Oracle)</label>
+            </value>
+            <value>
+                <fullName>Business intelligence tools (Power BI, Tableau)</fullName>
+                <default>false</default>
+                <label>Business intelligence tools (Power BI, Tableau)</label>
+            </value>
+            <value>
+                <fullName>Market research</fullName>
+                <default>false</default>
+                <label>Market research</label>
+            </value>
+            <value>
+                <fullName>Competitive analysis</fullName>
+                <default>false</default>
+                <label>Competitive analysis</label>
+            </value>
+            <value>
+                <fullName>Legal &amp; regulatory compliance</fullName>
+                <default>false</default>
+                <label>Legal &amp; regulatory compliance</label>
+            </value>
+            <value>
+                <fullName>ESG &amp; sustainability analysis</fullName>
+                <default>false</default>
+                <label>ESG &amp; sustainability analysis</label>
+            </value>
+            <value>
+                <fullName>Climate &amp; carbon accounting</fullName>
+                <default>false</default>
+                <label>Climate &amp; carbon accounting</label>
+            </value>
+            <value>
+                <fullName>Energy systems knowledge</fullName>
+                <default>false</default>
+                <label>Energy systems knowledge</label>
+            </value>
+            <value>
+                <fullName>Manufacturing processes</fullName>
+                <default>false</default>
+                <label>Manufacturing processes</label>
+            </value>
+            <value>
+                <fullName>Hardware engineering basics</fullName>
+                <default>false</default>
+                <label>Hardware engineering basics</label>
+            </value>
+            <value>
+                <fullName>GIS &amp; geospatial analysis</fullName>
+                <default>false</default>
+                <label>GIS &amp; geospatial analysis</label>
+            </value>
+            <value>
+                <fullName>Technical writing</fullName>
+                <default>false</default>
+                <label>Technical writing</label>
+            </value>
+            <value>
+                <fullName>Sales operations &amp; forecasting</fullName>
+                <default>false</default>
+                <label>Sales operations &amp; forecasting</label>
+            </value>
+            <value>
+                <fullName>Procurement &amp; vendor management</fullName>
+                <default>false</default>
+                <label>Procurement &amp; vendor management</label>
+            </value>
+            <value>
+                <fullName>Communication (verbal)</fullName>
+                <default>false</default>
+                <label>Communication (verbal)</label>
+            </value>
+            <value>
+                <fullName>Communication (written)</fullName>
+                <default>false</default>
+                <label>Communication (written)</label>
+            </value>
+            <value>
+                <fullName>Active listening</fullName>
+                <default>false</default>
+                <label>Active listening</label>
+            </value>
+            <value>
+                <fullName>Critical thinking</fullName>
+                <default>false</default>
+                <label>Critical thinking</label>
+            </value>
+            <value>
+                <fullName>Problem solving</fullName>
+                <default>false</default>
+                <label>Problem solving</label>
+            </value>
+            <value>
+                <fullName>Decision making</fullName>
+                <default>false</default>
+                <label>Decision making</label>
+            </value>
+            <value>
+                <fullName>Strategic thinking</fullName>
+                <default>false</default>
+                <label>Strategic thinking</label>
+            </value>
+            <value>
+                <fullName>Creativity</fullName>
+                <default>false</default>
+                <label>Creativity</label>
+            </value>
+            <value>
+                <fullName>Adaptability</fullName>
+                <default>false</default>
+                <label>Adaptability</label>
+            </value>
+            <value>
+                <fullName>Emotional intelligence</fullName>
+                <default>false</default>
+                <label>Emotional intelligence</label>
+            </value>
+            <value>
+                <fullName>Empathy</fullName>
+                <default>false</default>
+                <label>Empathy</label>
+            </value>
+            <value>
+                <fullName>Collaboration</fullName>
+                <default>false</default>
+                <label>Collaboration</label>
+            </value>
+            <value>
+                <fullName>Teamwork</fullName>
+                <default>false</default>
+                <label>Teamwork</label>
+            </value>
+            <value>
+                <fullName>Leadership</fullName>
+                <default>false</default>
+                <label>Leadership</label>
+            </value>
+            <value>
+                <fullName>People management</fullName>
+                <default>false</default>
+                <label>People management</label>
+            </value>
+            <value>
+                <fullName>Conflict resolution</fullName>
+                <default>false</default>
+                <label>Conflict resolution</label>
+            </value>
+            <value>
+                <fullName>Negotiation</fullName>
+                <default>false</default>
+                <label>Negotiation</label>
+            </value>
+            <value>
+                <fullName>Influence &amp; persuasion</fullName>
+                <default>false</default>
+                <label>Influence &amp; persuasion</label>
+            </value>
+            <value>
+                <fullName>Stakeholder management</fullName>
+                <default>false</default>
+                <label>Stakeholder management</label>
+            </value>
+            <value>
+                <fullName>Time management</fullName>
+                <default>false</default>
+                <label>Time management</label>
+            </value>
+            <value>
+                <fullName>Prioritization</fullName>
+                <default>false</default>
+                <label>Prioritization</label>
+            </value>
+            <value>
+                <fullName>Accountability</fullName>
+                <default>false</default>
+                <label>Accountability</label>
+            </value>
+            <value>
+                <fullName>Ownership mindset</fullName>
+                <default>false</default>
+                <label>Ownership mindset</label>
+            </value>
+            <value>
+                <fullName>Resilience</fullName>
+                <default>false</default>
+                <label>Resilience</label>
+            </value>
+            <value>
+                <fullName>Stress management</fullName>
+                <default>false</default>
+                <label>Stress management</label>
+            </value>
+            <value>
+                <fullName>Microsoft Excel</fullName>
+                <default>false</default>
+                <label>Microsoft Excel</label>
+            </value>
+            <value>
+                <fullName>Google Sheets</fullName>
+                <default>false</default>
+                <label>Google Sheets</label>
+            </value>
+            <value>
+                <fullName>Power BI</fullName>
+                <default>false</default>
+                <label>Power BI</label>
+            </value>
+            <value>
+                <fullName>Tableau</fullName>
+                <default>false</default>
+                <label>Tableau</label>
+            </value>
+            <value>
+                <fullName>SQL</fullName>
+                <default>false</default>
+                <label>SQL</label>
+            </value>
+            <value>
+                <fullName>Bubble</fullName>
+                <default>false</default>
+                <label>Bubble</label>
+            </value>
+            <value>
+                <fullName>Webflow</fullName>
+                <default>false</default>
+                <label>Webflow</label>
+            </value>
+            <value>
+                <fullName>Airtable</fullName>
+                <default>false</default>
+                <label>Airtable</label>
+            </value>
+            <value>
+                <fullName>Zapier</fullName>
+                <default>false</default>
+                <label>Zapier</label>
+            </value>
+            <value>
+                <fullName>Make</fullName>
+                <default>false</default>
+                <label>Make</label>
+            </value>
+            <value>
+                <fullName>Notion</fullName>
+                <default>false</default>
+                <label>Notion</label>
+            </value>
+            <value>
+                <fullName>Jira</fullName>
+                <default>false</default>
+                <label>Jira</label>
+            </value>
+            <value>
+                <fullName>Confluence</fullName>
+                <default>false</default>
+                <label>Confluence</label>
+            </value>
+            <value>
+                <fullName>Asana</fullName>
+                <default>false</default>
+                <label>Asana</label>
+            </value>
+            <value>
+                <fullName>Trello</fullName>
+                <default>false</default>
+                <label>Trello</label>
+            </value>
+            <value>
+                <fullName>Figma</fullName>
+                <default>false</default>
+                <label>Figma</label>
+            </value>
+            <value>
+                <fullName>Canva</fullName>
+                <default>false</default>
+                <label>Canva</label>
+            </value>
+            <value>
+                <fullName>Adobe Photoshop</fullName>
+                <default>false</default>
+                <label>Adobe Photoshop</label>
+            </value>
+            <value>
+                <fullName>Adobe Illustrator</fullName>
+                <default>false</default>
+                <label>Adobe Illustrator</label>
+            </value>
+            <value>
+                <fullName>Miro</fullName>
+                <default>false</default>
+                <label>Miro</label>
+            </value>
+            <value>
+                <fullName>Salesforce</fullName>
+                <default>false</default>
+                <label>Salesforce</label>
+            </value>
+            <value>
+                <fullName>HubSpot</fullName>
+                <default>false</default>
+                <label>HubSpot</label>
+            </value>
+            <value>
+                <fullName>Google Analytics</fullName>
+                <default>false</default>
+                <label>Google Analytics</label>
+            </value>
+            <value>
+                <fullName>Mixpanel</fullName>
+                <default>false</default>
+                <label>Mixpanel</label>
+            </value>
+            <value>
+                <fullName>QuickBooks</fullName>
+                <default>false</default>
+                <label>QuickBooks</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

@@ -1,0 +1,40 @@
+<template>
+    <div class="card">
+        <div class="user-profile" onclick={handleCardClick}>
+            <!-- Background image -->
+            <div class="background">
+                <template if:true={bannerUrl}>
+                    <img src={bannerUrl} alt="Background" />
+                </template>
+
+                <div class="profile-pic">
+                    <template if:true={photoUrl}>
+                        <img src={photoUrl} alt="Profile Picture" />
+                    </template>
+                    <template if:false={photoUrl}>
+                        <c-avatar name={name} image-url={photoUrl} variant="large"></c-avatar>
+                    </template>
+                </div>
+            </div>
+
+            <!-- User info -->
+            <div class="user-info">
+                <h2 class="name">{name}</h2>
+                <p class="role">{role}</p>
+            </div>
+        </div>
+        <div class="follower-following">
+            <!-- Followers & Following -->
+            <div class="stats">
+                <div class="stat">
+                    <p class="label">Followers</p>
+                    <p class="value">{followers}</p>
+                </div>
+                <div class="stat">
+                    <p class="label">Following</p>
+                    <p class="value">{following}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

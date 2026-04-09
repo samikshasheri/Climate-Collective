@@ -1,0 +1,85 @@
+{
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "componentName" : "siteforce:dynamicLayout",
+  "dataProviders" : [ ],
+  "id" : "cd1d9326-d264-4783-b7d3-0509c80806ed",
+  "label" : "Contact Us",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "background" : "background: rgba(0,0,0,0)",
+        "backgroundOverlay" : "rgba(0,0,0,0.5)",
+        "contentAreaWidth" : 100,
+        "sectionConfig" : {
+          "UUID" : "620bb2a4-c077-4154-8a73-11ccb1adc119",
+          "columns" : [ {
+            "UUID" : "04be6f5b-6473-4e4a-9d89-71b5a4bdbebf",
+            "columnKey" : "1",
+            "columnName" : "Column 1",
+            "columnWidth" : "12",
+            "seedComponents" : [ ]
+          } ]
+        },
+        "sectionHeight" : 300
+      },
+      "componentName" : "forceCommunity:section",
+      "id" : "620bb2a4-c077-4154-8a73-11ccb1adc119",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : {
+            "attachFiles" : true,
+            "authenticatedActionName" : "Community_Users_Case",
+            "confirmationMessageDescription" : "You'll hear back from us soon.",
+            "confirmationMessageTitle" : "Your request was submitted successfully.",
+            "deflectionCategoryGroupName" : "{!DataCategoryGroupName}",
+            "deflectionNotHelpful" : "Didn't find what you're looking for?",
+            "deflectionNumberOfArticles" : 6,
+            "deflectionParentCategory" : "{!TopLevelCategory}",
+            "deflectionSubHeader" : "Check out these articles...",
+            "deflectionTitle" : "Need Answers Fast?",
+            "hasDeflection" : false,
+            "headerTitle" : "Create a Case",
+            "isReCaptchaEnabled" : false,
+            "reCaptchaPrivateKey" : "",
+            "reCaptchaPublicKey" : "",
+            "unauthenticatedActionName" : ""
+          },
+          "componentName" : "selfService:caseCreate",
+          "id" : "63d8f47c-baba-442c-9dfa-638def6b6e8c",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "04be6f5b-6473-4e4a-9d89-71b5a4bdbebf",
+        "regionLabel" : "Column 1",
+        "regionName" : "1",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "fa7a4fde-a7ac-4895-9f9e-db2ce55603ba",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Contact Us"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "78c3bd74-1a86-487e-aaa1-ab3db32a76cf",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "ea08be04-1a0d-45c2-97d1-190eac977ff7",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-contact-us"
+}

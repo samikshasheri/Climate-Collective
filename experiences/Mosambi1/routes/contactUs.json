@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "cd1d9326-d264-4783-b7d3-0509c80806ed",
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "configurationTags" : [ ],
+  "devName" : "contactus__c",
+  "id" : "3245ff1a-88b7-4fdc-ac6c-eb4a7eef5525",
+  "label" : "Contact Us",
+  "pageAccess" : "UseParent",
+  "routeType" : "custom-contact-us",
+  "type" : "route",
+  "urlPrefix" : "contact-us"
+}

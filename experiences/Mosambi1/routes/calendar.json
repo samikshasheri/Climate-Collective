@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "32713852-c8b9-4b2c-8dad-db9e2e6dee61",
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "configurationTags" : [ ],
+  "devName" : "calendar__c",
+  "id" : "d46bc6f4-eaf8-4d62-b67f-487aa5b92c54",
+  "label" : "calendar",
+  "pageAccess" : "UseParent",
+  "routeType" : "custom-calendar",
+  "type" : "route",
+  "urlPrefix" : "calendar"
+}

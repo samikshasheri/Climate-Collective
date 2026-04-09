@@ -1,0 +1,478 @@
+{
+  "activeBrandingSetId" : "8b2b5e86-0348-4678-9093-e71c4e4cca86",
+  "customCSS" : "/*@font-face {\nfont-family: 'Poppins-Regular';\nsrc: url('/climatecollective/s/sfsites/c/resource/Poppins_Custom_Fonts/Poppins-Regular.ttf');\n}\n\n@font-face {\nfont-family: 'Montserrat-Regular';\nsrc: url('/climatecollective/s/sfsites/c/resources/Montserrat/Montserrat-Regular.woff2');\n}\n\nbody, h1, h2, h3, h4, h5, h6, p, a, span, div, strong, input {\nfont-family: 'Montserrat-Regular', sans-serif !important;\n}\n\n.test-id__field-label, .uiOutputText {\nfont-family: 'Montserrat-Regular' !important;\n}*/\n\n/* Signup page*/\n/*.cCenterPanel {\nwidth: 100% !important;\nmax-width: 800px !important;\n}*/\n/* jeevans code */\n\n/* Mosambi Focus Style */\n\n.modal input:focus,\n.modal textarea:focus,\n.modal select:focus,\n.modal .slds-input:focus,\n.modal .slds-combobox__input:focus {\n\n    border-color: #B2DB0D !important; /* mosambi green light */\n    box-shadow: 0 0 0 3px rgba(178, 219, 13, 0.25) !important;\n    outline: none !important;\n}\n\n.comm-leaderboard__user-name {\n    font-size: 14px !important;\n}\n.comm-leaderboard__level-name {\n    font-size: 12px !important;\n}\n\n.footer-bottom .footer-address .registrations {\n    display: none !important;\n}\n.footer-top .logo-nav .logo{\n    height: 52px;\n    width: 260px;\n}\n/*.test-id__field-label {\n    font-size: 16px !important;\n}*/\n/* Acceleration Program Detail \nspan.test-id__field-value.slds-form-element__static.slds-grow.word-break-ie11.is-read-only {\n    font-size: 16px !important;\n    color: #494d14 !important;\n    font-family: 'Montserrat-Regular' !important;\n}*/\n.isHeroUnderHeader-false .isPageWidthFixed-true .siteforceContentArea .contentRegion .ui-widget .forceCommunityRecordHomeTabs .recordHomePrimaryContent .forceCommunityRecordDetail .detail-panel-root .base-record-form-header-container .record-body-container .record-layout-container .forcegenerated-record-layout2 .test-id__section .test-id__section-content .slds-form{\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;\n    padding: 12px !important;\n    border-radius: 14px !important;\n    background-color: #f3f3f0 !important;\n}\n\n.forceCommunityFeedPublisher .uiTabBar .tabHeader {\n    font-size: 16px !important;\n}\n\n/*.uiOutputText {\n    font-weight: 500 !important;\n    font-size: 13px !important;\n}*/\n.isHeroUnderHeader-false .forceSkipLink .isPageWidthFixed-true .siteforceContentArea .contentRegion .ui-widget .forceCommunityRelatedList .forceRelatedListDesktop .test-listViewManager{\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16) !important;\n\n}\n/* Article Detail Page */\n.isHeroUnderHeader-false .isPageWidthFixed-true .siteforceSldsOneColLayout .comm-content-header .ui-widget .article-column .summary{\n    display: none !important;\n}\n/*\n.isHeroUnderHeader-false .isPageWidthFixed-true .siteforceContentArea .comm-content-header .ui-widget .article-column .content .forceRecordLayout .test-id__section .test-id__section-content .slds-form_stacked .cols-1 .forcePageBlockItemView .slds-form-element_readonly .slds-form-element__control .test-id__field-value .uiOutputText{\ndisplay: none !important;\n} */\n\n.isHeroUnderHeader-false .isPageWidthFixed-true .siteforceSldsOneColLayout .contentRegion .ui-widget .forceCommunityRecordHomeTabs{\n    display: flex !important;\n    justify-content: center !important;\n}\n.isHeroUnderHeader-false .isPageWidthFixed-true .siteforceSldsTwoCol84Layout .comm-content-header .ui-widget .article-column .summary{\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;\n    padding: 12px !important;\n    border-radius: 14px !important;\n    background-color: #f3f3f0 !important;\n}\n\n.sidebarCards.overflowHidden .forceCommunityUserProfileStats {\n    border: none !important;\n    border-radius: none !important;\n}\n\n.slds-card.slds-card_boundary.slds-card_related-list-fix {\n    border: none !important;\n}\n/*Commenting this class as its not showing border in group page*/\n/*.slds-button_icon-border-filled, .slds-button--icon-border-filled, .slds-button_icon-border, .slds-button--icon-border {\nborder: none !important;\nborder-color: white !important;\n}*/\n\n.forceRelatedListCardDesktop.headerBottomBorder .slds-page-header {\n    border: none !important;\n    background-color: white !important;\n}\n\nbutton.slds-button.slds-button_neutral.comm-user-profile-menu__login-button{\n    border-color: rgba(240, 240, 240, 0) !important;\n    border-radius: 14px !important;\n    position: relative !important;\n    right: 20px !important;\n}\n\n.forceCommunityUserRecordHome .userHeaderDetail,  .slds-scope.forceCommunityUserProfileStats, .uiTabset--task .tabs__nav, .uiTabset--task .tabs__content{\n    border: none !important;\n    border-radius: none !important;\n}\n\n.slds-scope.forceCommunityUserProfileStats .slds-border_top,.slds-scope.forceCommunityUserProfileStats .slds-border--top {\n    border: none !important;\n}\n\n.slds-form-element_readonly {\n    border-bottom: none !important;\n    cursor: default;\n}\n\n.forceCommunityUserProfileBody .cProfileViewBody, .forceCommunityUserProfileBody .cUserStatsCon .forceCommunityUserProfileStats, .forceCommunityUserProfileBody .cUserKnowledgeableAboutCon .forceCommunityUserProfileKnowledgeableAbout {\n    border: none !important;\n    border-radius: none !important;\n}\n\n.forceCommunityFeedPublisher .oneActionsComposer .uiTabBar .tabs__nav {\n    border-bottom: none !important;\n}\n.uiTabset--task .tabs__item>a {\n    border-right: none !important;\n}\n\n/*.dummyButtonCallToAction.uiButton {\njustify-content: flex-start !important;\nborder: none !important;\n}*/\n\n.slds-grid.slds-page-header.forceRelatedListCardHeader {\n    background-color: white !important;\n}\n\n.slds-feed__item-comments{\n    border: none !important;\n}\n\n/*.slds-combobox__input.slds-input_faux.fix-slds-input_faux.slds-combobox__input-value, \n.slds-form-element__control.slds-grow.slds-input-has-icon.slds-input-has-icon_left-right>input{\nborder: none !important;\n}*/\n\n.uiTabset--default .tabs__nav {\n    border-bottom: none !important;\n}\n\n.userProfileTabs.uiTabset--base.uiTabset--default.uiTabset{\n    width: 750px;\n    margin: 0 auto;\n}\n\n.slds-card.slds-card_boundary.forceCommunityUserRecognitions {\n    border: none!important;\n}\n\n.LOADED.forceContentFileDroppableZone.forceContentRelatedListPreviewFileList {\n    border-bottom: none !important;\n}\n\n.slds-scope.forceCommunityUserProfileStats {\n    background-color: white;\n}\n\n/*.forceCommunityTabLayout .slds-tabs_default__nav .slds-tabs_default__item:after {\nbackground-color: #7735e9 !important;\n}\n\n.slds-tabs_default__item.slds-active:after, .slds-tabs_default__item.slds-is-active:after, .slds-tabs--default__item.slds-active:after, .slds-tabs--default__item.slds-is-active:after {\nheight: 2px !important;\n}*/\n\n.slds-tabs_default__nav {\n    border-bottom-width: 1px;\n    border-bottom-color: #e2e4e9;\n}\n\n.slds-col--padded.slds-size--12-of-12.slds-medium-size--4-of-12.slds-large-size--4-of-12.comm-layout-column {\n    margin-top: 65px;\n}\n\n.slds-tabs_default__link, .slds-tabs--default__link {\n    color: #6B7280 !important;\n    font-weight: 500 !important;\n}\n\n.js-tab.slds-tabs_default__content.slds-show {\n    margin-top: 25px;\n}\n\n.slds-tabs_default.js-tabset.forceCommunityTabLayout {\n    padding-right: 24px;\n}\n\n.slds-breadcrumb.slds-list_horizontal.slds-wrap .slds-breadcrumb__item.slds-line-height_reset.slds-line-height--reset a[title=\"People\"] {\n    display: none;\n}\n\n.slds-breadcrumb.slds-list_horizontal.slds-wrap .slds-breadcrumb__item.slds-line-height_reset.slds-line-height--reset a[title] {\n    padding-left: 0!important;\n}\n\n.slds-breadcrumb.slds-list_horizontal.slds-wrap .slds-breadcrumb__item.slds-line-height_reset.slds-line-height--reset::before {\n    display: none;\n}\n\n/*for leaderboard in user profile*/\n.comm-leaderboard__level-name {\n    margin-left: 5px !important;\n}\n\n@media only screen and (min-width: 768px) {\n    .slds-col--padded {\n        padding-right: 0px !important;\n        padding-left: 0px !important;\n    }\n    .forceCommunityThemeHeaderCompact,\n    .forceCommunityThemeNav,\n    .websterHomeHeader,\n    .websterInnerHeader {\n        position: sticky !important;\n        top: 0 !important;\n        z-index: 9999 !important;\n    }\n    /*.forceCommunityThemeNav.navMenuType-expanded .visible-links .mainNavItem .linkBtn.comm-navigation__top-level-item-link--active {\n    border-bottom: none; \n    transition: color 0.3s ease;\n}\n\n    .forceCommunityThemeNav.websterHomeHeader .visible-links .mainNavItem .linkBtn {\n    text-shadow: none !important; \n    text-decoration: none;\n\n}\n\n    .forceCommunityThemeNav.navMenuType-expanded .visible-links .mainNavItem .linkBtn.comm-navigation__top-level-item-link--active:hover {\n    color: #31BCE6;\n} */\n\n    .forceCommunityThemeNav.websterHomeHeader \n    .visible-links \n    .mainNavItem \n    .linkBtn {\n        text-shadow: none !important;\n        text-decoration: none;\n        color: rgb(58, 76, 79); /* normal text color */\n    }\n\n    /* Hover state for nav menu text */\n    .forceCommunityThemeNav.websterHomeHeader \n    .visible-links \n    .mainNavItem \n    .linkBtn:hover {\n        color: rgb(21, 22, 20); /* hover text color */\n    }\n\n    /* Active item hover (optional – keeps consistency) */\n    .forceCommunityThemeNav.navMenuType-expanded \n    .visible-links \n    .mainNavItem \n    .linkBtn.comm-navigation__top-level-item-link--active:hover {\n        color: rgb(21, 22, 20);\n    }\n    .comm-content-header.comm-layout-column {\n        overflow: hidden;\n    } \n\n    /*.forceChatterScroller .resizeCaptureFrameWrapper {\n    width: 500px;\n    margin: auto;\n}*/\n}\n/*Hide urlname*/\n\n/* jeevans code */\n\n\n/*.comm-navigation__top-level-item a.linkBtn:hover {\nbackground-color: #2DABD1 !important;\ncolor:#2DABD1 !important; \nborder-radius: 4px;\ntransition: background-color 0.3s ease;\n}\n.comm-navigation__top-level-item-link.linkBtn:hover {\nbackground-color: #2DABD1 !important;\nborder-radius: 4px;\ntransition: background-color 0.3s ease;\n}*/\n/*\n@media only screen and (min-width: 48em) {\n.forceCommunityThemeNav.websterInnerHeader .mainNavItem a.linkBtn:hover,\n.forceCommunityThemeNav.websterInnerHeader .mainNavItem .linkBtn:hover,\n.forceCommunityThemeNav.websterInnerHeader .visible-links .mainNavItem a.linkBtn:hover,\n.forceCommunityThemeNav.websterInnerHeader .visible-links .mainNavItem .linkBtn:hover,\n.comm-navigation__top-level-item a.linkBtn:hover,\n.comm-navigation__top-level-item-link.linkBtn:hover {\nbackground-color: transparent !important; \ncolor: #2DABD1 !important; \ntext-shadow: none !important; \nborder-radius: 4px;\ntransition: color 0.3s ease;\n}\n}*/\n\n/* Home page navigation links ##working */\n.websterHomeHeader.commThemeCmp.comm-navigation.themeNavContainer.navMenuType-expanded.alignPanel-left.forceCommunityThemeNav.doneRendering\n.mainNavItem .linkBtn {\n    /*font-weight: bold !important;\n    color: White !important;\n    text-shadow: none !important;*/\n} \n\n/* Hover state #### working*/\n.websterInnerHeader.commThemeCmp.comm-navigation.themeNavContainer.navMenuType-expanded.alignPanel-left.forceCommunityThemeNav.doneRendering\n.mainNavItem .linkBtn {\n    /*font-weight: bold !important;\n    color: #000000 !important; */\n    text-shadow: none !important;\n}\n.websterInnerHeader.commThemeCmp.comm-navigation.themeNavContainer.navMenuType-expanded.alignPanel-left.forceCommunityThemeNav.doneRendering\n.mainNavItem .linkBtn:hover{\n    /*color: #2DABD1 !important; \n    background: transparent !important;*/\n    text-shadow: none !important;\n}\n.websterHomeHeader.commThemeCmp.comm-navigation.themeNavContainer.navMenuType-expanded.alignPanel-left.forceCommunityThemeNav.doneRendering\n.mainNavItem .linkBtn:hover {\n    /*color: #2DABD1 !important; \n    background: transparent !important;*/\n    text-shadow: none !important;\n}\n/* Move the themeUtils icons to the left # not sure\n.forceCommunityThemeHeaderCompact .themeUtils {\nmargin-left: 0 !important;\npadding-left: 0 !important;\ntext-align: left !important;\njustify-content: flex-start !important;\ndisplay: flex !important;\n}*/\n/* Make the login and signup inline */\n\n@media only screen and (min-width: 48em) {\n    .forceCommunityThemeNav.websterInnerHeader .mainNavItem .linkBtn,\n    .forceCommunityThemeNav.websterInnerHeader .visible-links .mainNavItem .linkBtn,\n    .forceCommunityThemeNav.websterInnerHeader .mainNavItem .linkBtn:link,\n    .forceCommunityThemeNav.websterInnerHeader .mainNavItem .linkBtn:visited,\n    .forceCommunityThemeNav.websterInnerHeader .mainNavItem .linkBtn:hover,\n    .forceCommunityThemeNav.websterInnerHeader .mainNavItem .linkBtn:active,\n    .forceCommunityThemeNav.websterInnerHeader .mainNavItem .comm-navigation__top-level-item-link--active {\n        /* or your desired color */\n        text-shadow: none !important; /* remove shadow */\n    }\n}\n\n.forceCommunityThemeHeaderCompact .themeUtils {\n    padding-left: 0 !important;\n    padding-right: 60px !important;\n}\n\n/* Apply to both home and inner page headers */\n/* Paste this into Experience Builder → Theme → Edit CSS */\n@media screen and (min-width: 1440px) {\n    /* make the buttons inline and vertically aligned */\n    .comm-user-profile-menu__login-button,\n    .signin-button {\n        display: inline-block !important;\n        vertical-align: middle !important;\n        white-space: nowrap !important;\n        margin: 0 6px !important; /* small gap */\n    }\n\n    /* try to force common header containers to behave as one line (override builder layout) */\n    .comm-user-profile-menu,\n    .comm-user-profile,\n    .siteforceTemplate,    /* fallback common selectors */\n    .siteforceTemplate .comm-user-profile-menu,\n    .siteforceSection,     /* fallback */\n    .lwc-4djvulgfm8v {     /* your LWC host auto-class — replace if different */\n        display: flex !important;\n        align-items: center !important;\n        gap: 6px !important;\n        flex-wrap: nowrap !important;\n        justify-content: flex-end !important;\n    }\n\n    /* If your sign-up lives in a separate container pushed to the far right,\n    nudge it left (adjust -value as needed). This is a small hack but often works. */\n    .signin-button {\n        position: relative !important;\n        left: -18px !important; /* reduce separation — tweak value (e.g. -10px..-40px) */\n    }\n\n    /* ensure the LWC host doesn't become a full-width block */\n    .lwc-4djvulgfm8v {\n        display: inline-flex !important;\n        align-items: center !important;\n        margin-left: 0 !important;\n    }\n}\n.comm-page-custom-feed .forceChatterFeedItem .comment--threadedCommunity{\n    background: none !important;\n}\n\n\n/*@media only screen and (min-width: 48em) {\nhtml body.forceCommunityThemeLayout .forceCommunityThemeNav.websterInnerHeader .visible-links .mainNavItem .linkBtn,\nhtml body.forceCommunityThemeLayout .forceCommunityThemeNav.websterInnerHeader .mainNavItem .linkBtn,\n.forceCommunityThemeNav.websterInnerHeader .mainNavItem .linkBtn.comm-navigation__top-level-item-link--active {\ncolor: black !important; \ntext-shadow: none !important;\n}\n}\n*/\n\n/* till here */\n/*@media only screen and (min-width: 48em) {\n.forceCommunityThemeNav.websterInnerHeader .mainNavItem .linkBtn {\ncolor:#000000 !important;\ntext-shadow: none !important; \n}\n}*/\n\n/*  Navigation styling*/\n.themeNav{\n    font-size :medium;\n}\n\n.forceCommunityFollow{\n    padding-left: 60px;\n\n}\n\n.follow{\n    background-color: #2563eb;\n    border-radius: 0.5rem;\n    font-weight: 600;\n    color: #ffffff;\n}\n.comm-page-home .ui-widget .forceCommunityUserRecognitions{\n    Width: 90% !important;\n}\n.comm-page-home .ui-widget  .forceCommunityReputationLeaderboard42{\n    width: 100% !important;\n}\n.comm-page-home c-top-three-events .main-container{\n    width: 90% !important;\n    margin-left: 0px !important;\n    cursor: default;\n}\n/* User Profile Page */\n.forceCommunityUserRecognitions, .forceCommunityUserProfileStats, .forceRelatedListCardDesktop, .forceCommunityFeedPublisher, .forceCommunityForceCommunityFeed, .forceCommunityReputationLeaderboard42{\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16) !important;\n    padding: 10px !important;\n    /* background-color: #fff !important; */\n    background-color: #f4f4e5;\n    border-radius: 14px !important;\n    margin-top: 1rem;\n    cursor: default;\n}\n\n.isHeaderPinned-false .isPageWidthFixed-true .siteforceSldsTwoCol84Layout .slds-large-nowrap{\n    gap: 1rem !important;\n}\n\n.newMessageBtn{\n    width: 160.79px;\n    height: 43.2px;\n    position: relative;\n    left: 211px;\n    bottom: 68px;\n    border: none;\n    border-radius: 100px !important;\n}\n\n.forceCommunityFollow{\n    right: 27px;\n}\n.forceCommunityFollow .follow{\n    border-radius: 100px !important;\n}\n\n.forceCommunityUserProfileStats{\n    height: 203px !important;\n}\n\n.forceCommunityUserProfileStats .slds-p-left--medium .slds-p-left--x-small .header-label span{\n    font-size: 18px !important;\n    font-weight: 700 !important;\n    color: rgb(30, 41, 57) !important;\n}\n.userRecognitionsTitleColor{\n    font-size: 16px !important;\n    font-weight: 700 !important;\n    color: rgb(30, 41, 57) !important;\n    cursor: pointer;\n}\n\n.comm-user-profile-menu__dropdown-ctn .slds-dropdown__list .slds-dropdown__item .menu-item{\n    color: #000 !important;\n}\n.slds-feed__item .forceChatterFeedItem .cuf-feedElement .forceChatterFeedAuxBody .cuf-auxBodyContent .slds-show_inline-block .forceChatterFeedContentAttachmentPreview .slds-file--card .slds-file__crop .uiImage img{\n    height: 360px !important;\n    width: 100% !important;\n}\n/*.forceCommunityThemeHeaderCompact .themeUtils .themeUtil.themeNotifications button svg, .forceCommunityThemeHeaderCompact .search-triggerButton svg{\n    fill: #fff !important;\n}*/\n\n/*tickes css*/\n\ninput.slds-combobox__input.slds-input_faux.fix-slds-input_faux.slds-combobox__input-value,\n.slds-form-element__control.slds-grow.slds-input-has-icon.slds-input-has-icon_left-right > input {\n    background-color: #eceff3 !important;\n    border-radius: 20px !important;\n    padding-left: 2rem !important;\n    font-size: 0.9rem !important;\n    box-shadow: none !important;\n}\n\n.slds-form-element__control.slds-grow.slds-input-has-icon.slds-input-has-icon_left-right > input:focus {\n    outline: none !important;\n    box-shadow: 0 0 0 1px #b2db0b !important;\n    background-color: #fff !important;\n}\n/* URL Name \n.isHeroUnderHeader-false .isPageWidthFixed-true .siteforceSldsTwoCol84Layout .slds-wrap .slds-size--12-of-12 .ui-widget .article-column .content .forcePageBlock .test-id__section .test-id__section-content .slds-form_stacked .cols-2{\ndisplay: none !important;\n}\n\n.isHeroUnderHeader-false .isPageWidthFixed-true .siteforceSldsTwoCol84Layout .comm-content-header .ui-widget .slds-text-longform .content .forceRecordLayout .test-id__section .test-id__section-content .slds-form_stacked .cols-2 .forcePageBlockItemView .slds-form-element_readonly .test-id__field-label-container .test-id__field-label{\ndisplay: none !important;\n}\n\n.isHeroUnderHeader-false .isPageWidthFixed-true .siteforceSldsTwoCol84Layout .comm-content-header .ui-widget .slds-text-longform .content .forceRecordLayout .test-id__section .test-id__section-content .slds-form_stacked .cols-2 .forcePageBlockItemView .slds-form-element_readonly .itemBody .test-id__field-value .uiOutputText{\ndisplay: none !important;\n}\n\n.slds-form-element slds-form-element_readonly slds-grow slds-hint-parent override--slds-form-element{\ndisplay: none !important;\n} */\n\n/* User profile page stylings */\n.isHeroUnderHeader-false .isPageWidthFixed-true .siteforceSldsTwoCol84SidebarFeaturedLayout .slds-grid{\n    gap: 2rem !important;\n}\n/*Hide view orginal post button */\n.sharedFeedItemBottomBar {\n    display: none !important;\n}\n/*bolder, highlight the redord detail page labels*/\nspan.test-id__field-label {\n    font-weight: bold;\n}\n/*lightning-formatted-text {\ncolor: #504b4b;\n}*/\n/*\na {\ncolor: #a4c620;\n}*/\n/* css for Group pagelayout*/\n.article .slds-card .slds-card_boundary .slds-card_related-list-fix .headerBottomBorder .forceRelatedListCardDesktop {\n    margin: 20px 0px;\n}\n.forceCommunityFeedPublisher\n{\n    margin-bottom: 15px;\n    margin-top: 24px;\n}\n/*service provider heading*/\n.slds-col--padded.contentRegion.comm-layout-column {\n    font-family: var(--lwc-fontFamily, Montserrat);\n}\n/*removing margin-bottom line for files in group*/\n.slds-card__body_inner.forceContentFileDroppableZone.forceContentRelatedListPreviewFileList {\n    border-bottom: none !important;\n}\n.forceCommunityGroupAnnouncement {\n    text-align: center;\n}\n.slds-popover_tooltip .slds-popover__body{\n    color: #fff !important;\n}\n/* Group Details Section Hide */\n/*.forceChatterOutputDescription .gxmorelink a.uiOutputURL {\n    display: none !important;\n}*/\n/* Hide only Group Email field row in Group Details */\ndiv[data-target-selection-name=\"sfdc:RecordField.CollaborationGroup.GroupEmail\"] {\n    display: none !important;\n}\n\n.isHeroUnderHeader-false .isPageWidthFixed-true .siteforceSldsOneColLayout .comm-layout-column .ui-widget .forceCommunityGroupRecordHomeTabs .detailRelatedList .forceChatterGroupDetailCard,\n.isHeroUnderHeader-false .isPageWidthFixed-true .siteforceSldsOneColLayout .comm-layout-column .ui-widget .forceCommunityGroupRecordHomeTabs .groupTabsPanel .forceHighlightsPanel .forceCommunityGroupHighlightStencilNapili {\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16) !important;\n    border-radius: 14px !important;\n    border: none !important;\n}\n.isHeroUnderHeader-false .isPageWidthFixed-true .siteforceSldsOneColLayout .comm-layout-column .ui-widget .forceCommunityGroupRecordHomeTabs{\n    padding: 0 10px;\n}\n/*css for top three events*/\n.isHeroUnderHeader-false .isPageWidthFixed-true .siteforceSldsTwoCol84SidebarFeaturedLayout .slds-grid {\n    margin-right: 2rem !important;\n    gap: 2rem;\n}\n.forceChatterPublisherVisibility .publisherVisibilityLabel {\n    margin-right: 4px !important;\n}\n.forceRecordLayout .slds-th__action.slds-truncate {\n    font-size: 13px !important;\n}\n.uiTabset--task .tabs__item>a  {\n    border: none !important;\n}\n.forceChatterFileSize.fileSize.fileSizeUnits {\n    font-size: 13px !important;\n}\n@media screen and (min-width: 0px) {\n    .forceCommunityThemeHeaderCompact .themeUtils {\n        padding-right: 0Px !important\n    }\n    .content-col{\n        padding: 0px 10px 0px 10px;\n    }\n    .content-wrapper .right-visual .image-bg{\n        max-width: 85%!important;\n    }\n}\n@media screen and (max-width: 586px){\n    .join-container .role-buttons{\n        flex-wrap: wrap !important;\n    }\n    button.slds-button.slds-button_neutral.comm-user-profile-menu__login-button {\n        right: -1px !important;\n    }\n    .climate-leaders-container.search-container.search-input{\n        padding: 10px !important;\n    } \n    .uiInput--lookup .lookup__item>a{\n        height: 19.5px !important;\n    }\n    .userProfileAndSettingsContainer .navItems {\n        padding-top: 12px;\n    }\n    .back-btn button {\n        font-size: 10px !important;\n        position: absolute;\n        top: 45px;\n    }\n    .comm-page-home {\n        padding: 0px 10px !important;\n    }\n    .comm-page-home .ui-widget .forceCommunityUserRecognitions {\n        width: 100% !important;\n    }\n    .comm-page-home .ui-widget .forceCommunityReputationLeaderboard42 {\n        width: 100% !important;\n    }\n    .comm-page-home c-top-three-events .main-container {\n        width: 100% !important;\n    }\n    .comm-page-detail-0F9 {\n        padding: 0px 10px !important;\n    }\n    .comm-page-detail-0F9 .forceCommunityRelatedRecords .forceRelatedListContainer .forceRelatedListCardDesktop {\n        margin-bottom: 15px !important;\n    }\n}\n@media screen and (min-width: 798px){\n    .content-col{\n        padding: 0px 20px 0px 0px;\n    }\n    .feeds-sorter-trigger.slds-combobox_container.slds-input_faux.slds-truncate{\n        font-size: 12px\n    }\n    .feeds-sorter-trigger label.slds-form-element__label{\n        white-space: nowrap;\n    }\n    .feeds-sorter-trigger{\n        display: flex;\n        align-items: center;\n        flex-direction: row;\n        justify-content: center;\n    }\n    .forceChatterGroupCreationWizard.scrollContainer{\n        height: 737px !important;\n    }\n    .comm-page-detail-00O {\n        padding: 0px 20px;\n    }\n    .comm-page-relatedlist-005 {\n        padding: 0px 20px;\n    }\n    .comm-page-detail-a0J {\n        padding: 0px 20px;\n    }\n\n}\n.forceCommunityFeedPublisher .oneActionsRibbon li>a {\n    background-color: unset !important;\n}\n@media screen and (max-width: 900px){\n    .comm-page-home , .comm-page-detail-005{\n        padding: 0px 20px;\n    }\n    .resizeCaptureFrameWrapper .forceChatterSearchInFeed .searchInFeedInput input{\n        color: #164f5d !important;\n        width: 115px !important;\n    }\n    .resizeCaptureFrameWrapper .feeds-sorter-trigger button {\n        padding-left: 0px !important;\n    }\n    .resizeCaptureFrameWrapper .feeds-sorter-trigger .slds-combobox_container{\n        width: 120px !important;\n    }\n}\n@media screen and (min-width: 1200px) {\n    .slds-feed__item .forceChatterFeedItem .cuf-feedElement .forceChatterFeedAuxBody .cuf-auxBodyContent .slds-show_inline-block .forceChatterFeedContentAttachmentPreview .slds-file--card{\n        width: 640px !important;\n    }\n    .uiVirtualDataTable{\n        width: 100% !important;\n    }\n}\n\n@media screen and (max-width: 480px){\n    .forceChatterFeedInner .sort-filter-header{\n        margin-bottom: 0.5rem !important;\n    }\n}\n\n@media (max-width: 639px) {\n    .modal lightning-combobox {\n        width: 100%;\n        display: block;\n    }\n    .modal .slds-combobox_container {\n        position: relative;\n    }\n    .modal .slds-dropdown {\n        left: 0 !important;\n        right: 0 !important;\n        margin-top: 2px;\n        width: 100% !important;\n        min-width: 100% !important;\n    }\n\n}\n\n/*Dhana*/\n@media (max-width: 768px){\n    .slds-dueling-list__column{\n        justify-content: center;\n    }\n}\n\n@media (max-width: 480px){\n    .slds-dueling-list__column{\n        justify-content: center;\n    }\n    .forceMobileOverlay input.input,\n    .forceMobileOverlay textarea.textarea,\n    .forceMobileOverlay select.select,\n    .uiInput input,\n    .uiInputTextArea textarea,\n    .uiInputSelect select {\n        font-size: 16px !important;\n        -webkit-text-size-adjust: 100% !important;\n    }\n    .savecancelbuttoncontainer{\n        display:flex;\n    }\n}\n\n/*for hiding filter on dashboard*/\nbutton.report-action-toggleFilter.filtersButton {\n    display: none !important;\n}\n\n/*login form align items*/\n.salesforceIdentityLoginForm2 .inputContainer{\n    align-items: center;\n    display: flex;\n}\n\n/* Target OOTB Login Inputs */\n@media screen and (min-width:587px) {\n    .salesforceIdentityLoginForm2 input.input {\n        width: 320px !important;\n    }\n}\n\n@media screen and (max-width : 586px) {\n    .salesforceIdentityLoginForm2 input.input {\n        width: 260px !important;\n    }\n}\n\n/*changes for Upcoming Events section loads before Investor Dashboard on iPhone and iPad*/\n/* Mobile + iPad only */\n@media (max-width: 1024px) {\n\n    /* Scope ONLY to Investor Home page */\n    .comm-page-custom-investor-home .comm-layout-column {\n        display: flex;\n        flex-direction: column;\n    }\n\n    /* Investor Dashboard column */\n    .comm-page-custom-investor-home \n    .comm-layout-column.has-widgets {\n        order: 1;\n    }\n\n    /* Upcoming Events column */\n    .comm-page-custom-investor-home \n    .comm-layout-column:not(.has-widgets) {\n        order: 2;\n    }\n}\n\n.action-bar-action-toggleFilter.reportAction.report-action-toggleFilter.filtersButton.slds-button.slds-button_icon-border {\n    display: none !important;\n}\n\n.actionBarButtonGroup .filtersButton[aria-pressed] {\n    display: none !important;\n}\n\nbutton.action-bar-action-toggleFilter.report-action-toggleFilter.filtersButton {\n    display: none !important;\n}\n\n.actionBarButtonGroup {\n    border: 3px solid red !important;\n}\n@media (max-width: 480px){\n    .salesforceIdentityLoginBody2 .cCenterPanel .siteforceSldsOneColLayout .contentRegion .salesforceIdentityLoginForm2 .inverseTextColor{\n        font-size: 13px !important;\n    }\n}\n\n/*Event detail page title alignment*/\n@media (max-width: 768px) {\n\n    /* Remove default paragraph spacing */\n    .comm-page-detail-a0f.siteforceContentArea .ui-widget .forceCommunityRichTextInline .uiOutputRichText p {\n        margin: 0 !important;\n        padding: 0 !important;\n        line-height: 1.2 !important;\n        text-align: center !important;\n    }\n\n    /* Prevent nbsp blocks from increasing height */\n   .comm-page-detail-a0f .siteforceContentArea .ui-widget .forceCommunityRichTextInline .uiOutputRichText p strong,\n   .comm-page-detail-a0f .siteforceContentArea .ui-widget .forceCommunityRichTextInline .uiOutputRichText p span {\n        line-height: 0 !important;\n        font-size: 0 !important;\n    }\n\n    /* Restore proper style ONLY for actual title */\n    .comm-page-detail-a0f .siteforceContentArea .ui-widget .forceCommunityRichTextInline .uiOutputRichText p strong:last-child {\n        font-size: 22px !important;\n        line-height: normal !important;\n        display: block;\n        text-align: center !important;\n    }\n    .comm-page-detail-0F9 .slds-large-nowrap {\n        display: flex;\n        flex-direction: row-reverse;\n        gap: 12px !important;\n    }\n    .comm-page-detail-0F9{\n        padding: 0px 20px !important;\n    }\n    .forceCommunityGroupDetail .slds-card__body .groupDependentFieldEnabled .test-id__record-layout-container .forceRecordLayout .forcePageBlockSection .slds-section__content .slds-form_stacked .cols-2{\n        flex-direction: column !important;\n    }\n}\n/* group detail page */\ndiv[data-target-selection-name=\"sfdc:RecordField.CollaborationGroup.GroupEmail\"] {\n    display: none !important;\n}\n\n/*div[data-target-selection-name=\"sfdc:RecordField.CollaborationGroup.CollaborationType\"] {\n    display: none !important;\n}*/\n\n/*@media screen and (min-width: 992px) {\n.comm-page-detail-0F9 .slds-large-nowrap {\ngap: 2rem !important;\n}\n}*/\n/* reply button in messages*/\n.replyContainer .bottomBar .cuf-submit {\n    margin-bottom: 22px !important;\n}\n/* Home page*/\n/*.comm-page-home .siteforceContentArea .slds-large-nowrap {\ngap: 2rem !important;\n}*/\n.comm-page-home .siteforceContentArea .slds-large-nowrap .slds-large-size--4-of-12 {\n    margin-top: 0px !important;\n}\n/*group-detail component aignment*/\n/* Align Information section under Description */\n.forceCommunityGroupDetail \n.forcePageBlockItemView.full {\n    padding-left: 0 !important;\n    margin-left: 0 !important;\n}\n\n/* Remove unwanted internal grid spacing */\n.forceCommunityGroupDetail \n.slds-has-flexi-truncate {\n    padding-left: 0 !important;\n}\n\n/*new style*/\n.forceCommunityGroupDetail \n.slds-col.slds-grid.slds-has-flexi-truncate.full {\n    padding-left: 0 !important;\n    margin-left: 0 !important;\n    display: block;\n}\n\n\n\n.forceCommunityGroupDetail .slds-card__body  {\n    padding: 0px 15px;\n}\n\n/*Group detail card styling*/\n.forceChatterGroupDetailCard {\n    margin: 0;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16) !important;\n    padding: 10px !important;\n    background-color: #fff !important;\n    border-radius: 14px !important;\n    border: none;\n}\n/*group detail box alignment*/\n.comm-page-detail-0F9 .siteforceContentArea \ndiv[data-item-id=\"50adafd6-7d1c-4875-92cf-d06ebdebbe64\"] {\n    margin-top: 1.5rem;\n}\n.comm-page-detail-0F9 .forceCommunityGroupDetail .slds-media__body{\n    margin-left: 1rem;\n}\n\n/*groupdetails in iphone and ipad*/\n@media screen and (max-width: 900px){\n    .comm-page-detail-0F9 .forceCommunityGroupDetail .forceOutputRichText p {\n        margin: 0 !important;\n        padding: 0 !important;\n        line-height: 1.5 !important;\n        text-align:left!important;\n    }\n    .comm-page-detail-0F9 .forceCommunityGroupDetail .forceOutputRichText p strong {\n        font-size: 22px !important;\n        line-height: 1.5 !important;\n        display:inline !important;\n    }\n    .isHeroUnderHeader-false .isPageWidthFixed-true .siteforceSldsOneColLayout .contentRegion .ui-widget .forceCommunityRecordHomeTabs {\n        display: block !important;\n    }\n    .comm-page-detail-a0f .siteforceThemeLayoutStarter .isPageWidthFixed-true .siteforceContentArea .contentRegion .ui-widget .forceCommunityRecordHomeTabs .recordHomePrimaryContent .forceCommunityRecordDetail .forceDetailPanelMobile .test-id__record-layout-container .forceRecordLayout .forcePageBlockSectionView .test-id__section-content .slds-form_stacked{\n        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;\n        padding: 12px !important;\n        border-radius: 14px !important;\n        background-color: #f3f3f0 !important;\n    }\n\n    .comm-page-detail-0F9 .forceCommunityGroupDetail .slds-media__body{\n    margin-left: 0;\n    }\n    /*Event detail heading and program details heading*/\n.comm-page-detail-a0c .siteforceContentArea .comm-content-header .ui-widget .forceCommunityRichText .uiOutputRichText p , \n.comm-page-detail-a0G .siteforceThemeLayoutStarter .isPageWidthFixed-true .siteforceContentArea .comm-content-header div[data-region-name=\"header\"] .ui-widget .forceCommunityRichText .uiOutputRichText p strong,\n.comm-page-article .siteforceThemeLayoutStarter .isPageWidthFixed-true .siteforceContentArea .comm-layout-column .ui-widget .forceCommunityRichTextInline .uiOutputRichText p strong,\n    .comm-page-detail-a0Y .siteforceThemeLayoutStarter .isPageWidthFixed-true .siteforceContentArea .comm-layout-column .ui-widget .forceCommunityRichTextInline .uiOutputRichText p strong{\n        font-size: 36px !important;\n        font-weight: 700;\n        text-align: center;\n        color: #84bd00;\n    }\n     /*program detail and event detail and discovery detail record details label*/\n    .comm-page-detail-a0G .recordHomePrimaryContent .record-layout-container .test-id__section .test-id__section-content .test-id__field-label,\n\t.comm-page-detail-a0f .recordHomePrimaryContent .forceCommunityRecordDetail .record-body-container .record-layout-container .test-id__section .test-id__section-content .slds-form__row .slds-form__item .test-id__field-label-container .test-id__field-label,\n    .comm-page-detail-a0Y .siteforceThemeLayoutStarter .isPageWidthFixed-true .siteforceContentArea .comm-layout-column .ui-widget .forceCommunityRecordHomeTabs .recordHomePrimaryContent .forceCommunityRecordDetail .detail-panel-root .slds-card__body slds-card__body_inner .record-body-container .record-layout-container .forcegenerated-record-layout2 .test-id__section .test-id__section-content .slds-form .slds-form__row .slds-form__item .slds-grid .slds-form-element .test-id__field-label-container span {\n        font-size: 14px !important;\n        color: #494d14 !important;\n    }\n    \n}\n\n@media screen and (min-width: 587px) and (max-width: 900px){\n    .forceCommunityGroupDetail .resize-reflow_flex-wrap .slds-media .slds-media__body .header-title-container {\n        padding-left: 20px !important;\n    }\n    .comm-page-detail-0F9 .siteforceThemeLayoutStarter .siteforceContentArea .slds-large-nowrap {\n        gap: 20px\n    }\n    .comm-page-detail-0F9 .siteforceThemeLayoutStarter .siteforceContentArea .slds-large-nowrap .slds-large-size--6-of-12 {\n        width: 49%;\n    }\n    /* group list */\n    .comm-page-list-0F9 .siteforceThemeLayoutStarter .isPageWidthFixed-true .siteforceContentArea .contentRegion .ui-widget .forceCommunityRichText .uiOutputRichText h1 b {\n        font-size: 36px !important;\n    }\n    /*Group detail page*/\n    .comm-page-detail-0F9 .siteforceThemeLayoutStarter .isPageWidthFixed-true .siteforceContentArea .comm-content-header .ui-widget .forceCommunityGroupAnnouncement .header-label {\n        font-size: 36px !important;\n    }\n}\n\n@media screen and (max-width: 586px) {\n    .comm-page-detail-0F9 .slds-large-nowrap{\n    display: flex;\n    flex-direction: column-reverse !important;\n\t}\n    .comm-page-detail-005 {\n        padding: 0px 10px !important;\n    }\n    /*Event detail heading and program details and discovery heading*/\n\t.comm-page-detail-a0f .siteforceContentArea .comm-content-header .ui-widget .forceCommunityRichText .uiOutputRichText p , \n.comm-page-detail-a0J .siteforceContentArea .comm-content-header .ui-widget .forceCommunityRichText .uiOutputRichText strong,\n.comm-page-article .siteforceThemeLayoutStarter .isPageWidthFixed-true .siteforceContentArea .comm-layout-column .ui-widget .forceCommunityRichTextInline .uiOutputRichText p strong,\n    .comm-page-detail-a0Y .siteforceThemeLayoutStarter .isPageWidthFixed-true .siteforceContentArea .comm-layout-column .ui-widget .forceCommunityRichTextInline .uiOutputRichText p strong{\n        font-size: 30px !important;\n        text-align: center;\n        color: #84bd00;\n    }\n    /* group list */\n    .comm-page-list-0F9 .siteforceThemeLayoutStarter .isPageWidthFixed-true .siteforceContentArea .contentRegion .ui-widget .forceCommunityRichText .uiOutputRichText h1 b {\n        font-size: 30px !important;\n    }\n    .comm-page-detail-0F9 .siteforceThemeLayoutStarter .isPageWidthFixed-true .siteforceContentArea .comm-content-header .ui-widget .forceCommunityGroupAnnouncement .header-label {\n        font-size: 30px !important\n    }\n}\n@media screen and (min-width: 901px){\n    .comm-page-detail-0F9 .siteforceThemeLayoutStarter .siteforceContentArea .slds-large-nowrap {\n        flex-direction: row-reverse !important;\n        gap: 28px !important;\n    }\n    .comm-page-detail-0F9 .siteforceThemeLayoutStarter .siteforceContentArea .slds-large-nowrap .slds-large-size--6-of-12 {\n        width: 49%;\n    }\n}\n\n.forceCommunityGroupHighlightStencilNapili{\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16) !important;\n    padding: 10px !important;\n    background-color: #fff !important;\n    border-radius: 14px !important;\n    border: none !important;\n}\n.salesforceIdentityLoginForm2 .inputBox{\n    width: 100% !important;\n}\n\n/*To hide link button in feed component*/\n.comm-page-home .forceCommunityFeedPublisher .forceChatterTextPostDesktop .publisherInputContainer .messageBodyWrapper .slds-rich-text-editor__toolbar_bottom ul[aria-label=\"Insert content\"] .forceQuillButtonLink{\ndisplay: none;\n}\n\n/* feed sort label */\n.forceChatterFeedInner .forceChatterScroller .resizeCaptureFrameWrapper .feedActions .feeds-sorter-trigger .slds-form-element__label {\n    font-size: 14px;\n}\n\n/* group page heading */\n.comm-page-list-0F9 .siteforceThemeLayoutStarter .isPageWidthFixed-true .siteforceContentArea .comm-layout-column div[data-region-name=\"content\"] .ui-widget .forceCommunityRichTextInline .uiOutputRichText h1 strong {\n    font-size: 48px !important;\n    color: #84bd00!important;\n    font-family: Montserrat !important;\n    font-weight: 700 !important;\n    cursor: default;\n}\n\n/*group page filter fonts*/\n.comm-page-list-0F9 .forceCommunityGroupObjectHome .test-listViewManager .forceListViewManagerHeader .firstHeaderRow .slds-breadcrumb h1 {\n    font-size: 16px;\n    cursor: default;\n}\n.comm-page-list-0F9 .forceCommunityGroupObjectHome .test-listViewManager .forceListViewManagerHeader .firstHeaderRow lst-list-view-picker .slds-page-header__name-title .slds-page-header__title {\n    font-size: 14px;\n}\n\n/* list view heading */\n.forceListViewManagerGrid .slds-th__action .slds-truncate {\n    font-size: 14px;\n    cursor: default;\n}\n\n/*group detail page heading */\n.comm-page-detail-0F9 .siteforceThemeLayoutStarter .isPageWidthFixed-true .siteforceContentArea .comm-content-header .ui-widget .forceCommunityGroupAnnouncement {\n    border: none !important;\n}\n.comm-page-detail-0F9 .siteforceThemeLayoutStarter .isPageWidthFixed-true .siteforceContentArea .comm-content-header .ui-widget .forceCommunityGroupAnnouncement .header-label {\n    font-size: 48px;\n    color: #84bd00;\n    font-weight: 700;\n    font-family: Montserrat;\n}\n.comm-page-detail-0F9 .forceActionsContainer li[data-target-selection-name=\"sfdc:StandardButton.CollaborationGroup.EditGroupNotificationSettings\"] div {\n    font-size: 14px;\n}\n.comm-page-detail-0F9 .forceActionsContainer li[data-target-selection-name=\"sfdc:StandardButton.CollaborationGroup.EditGroupNotificationSettings\"] div:hover {\n    color: #b9db0d;\n}\n.comm-page-detail-0F9 .forceChatterOutputGroupCombinedType {\n    font-size: 14px;\n}\n.comm-page-detail-0F9 .forceCommunityGroupHighlightStencilNapili .fullWidth .name .uiOutputText {\n    font-size: 16px !important;\n}\n.comm-page-detail-0F9 div[data-target-selection-name=\"sfdc:StandardButton.CollaborationGroup.LeaveGroup\"] .uiButton span[title=\"Member\"], .comm-page-detail-0F9 div[data-target-selection-name=\"sfdc:StandardButton.CollaborationGroup.LeaveGroup\"] .uiButton span[title=\"Leave Group\"] {\n    font-size: 14px;\n}\n.comm-page-detail-0F9 .groupDependentFieldEnabled .test-id__field-label {\n    font-size: 14px !important;\n}\n.forceCommunityGroupHighlightStencilNapili .forceActionsContainer lightning-base-combobox .slds-combobox__input span[class=\"slds-truncate\"] {\n    font-size: 14px;\n    color:#b2db0d;\n}\n\n/*program detail heading spacing*/\n.comm-page-detail-a0J .siteforceThemeLayoutStarter .isPageWidthFixed-true .siteforceContentArea .comm-layout-column .ui-widget:not(:last-child){\nmargin-bottom: 0px;\n}\n@media screen and (min-width: 901px) {\n        /*Event detail heading, program details heading, Discovery Detail Page heading and group detail heading*/\n.comm-page-detail-a0c .siteforceThemeLayoutStarter .isPageWidthFixed-true .siteforceContentArea .comm-content-header div[data-region-name=\"header\"] .ui-widget .forceCommunityRichTextInline .uiOutputRichText p , \n.comm-page-detail-a0G .siteforceThemeLayoutStarter .isPageWidthFixed-true .siteforceContentArea .comm-content-header div[data-region-name=\"header\"] .ui-widget .forceCommunityRichText .uiOutputRichText p strong,\n.comm-page-article .siteforceThemeLayoutStarter .isPageWidthFixed-true .siteforceContentArea .comm-content-header div[data-region-name=\"header\"] .ui-widget .forceCommunityRichTextInline .uiOutputRichText p span,\n.comm-page-detail-a0L .siteforceThemeLayoutStarter .isPageWidthFixed-true .siteforceContentArea .comm-layout-column .ui-widget .forceCommunityRichTextInline .uiOutputRichText p strong,\n.comm-page-detail-a0c .siteforceThemeLayoutStarter .isPageWidthFixed-true .siteforceContentArea .comm-layout-column .ui-widget .forceCommunityHeadline .headlineTitle .headlineTitleText .uiOutputText,\n.comm-page-detail-0F9 .siteforceThemeLayoutStarter .isPageWidthFixed-true .siteforceContentArea .comm-content-header div[data-region-name=\"header\"] .ui-widget .forceCommunityHeadline .headlineTitleText .uiOutputText\n{\n   font-weight: bolder;\n    font-size: 48px !important;\n    text-align: center;\n    color: #84bd00;\n    cursor: default;\n}\n    /*program detail , event detail and discovery details record details  label*/\n    .comm-page-detail-a0G .siteforceThemeLayoutStarter .isPageWidthFixed-true .siteforceContentArea .contentRegion div[data-region-name=\"content\"] .ui-widget .forceCommunityRecordHomeTabs .recordHomePrimaryContent .forceCommunityRecordDetail .detail-panel-root .base-record-form-header-container .record-body-container .record-layout-container .forcegenerated-record-layout2 .test-id__section .test-id__section-content .slds-form .slds-form__row .slds-size_1-of-1 .slds-form__item .label-stacked .test-id__output-root .test-id__field-label-container .test-id__field-label,\n    .comm-page-article .siteforceThemeLayoutStarter .isPageWidthFixed-true .siteforceContentArea .comm-content-header div[data-region-name=\"header\"] .ui-widget .forceCommunityRecordDetail .groupDependentFieldEnabled .test-id__record-layout-container .forceRecordLayout .test-id__section .test-id__section-content .slds-form .forcePageBlockSectionRow .forcePageBlockItemView .slds-form-element .test-id__field-label-container .test-id__field-label,\n\t.comm-page-detail-a0c .siteforceThemeLayoutStarter .isPageWidthFixed-true .siteforceContentArea .contentRegion div[data-region-name=\"content\"] .ui-widget .forceCommunityRecordHomeTabs .recordHomePrimaryContent .forceCommunityRecordDetail .detail-panel-root .base-record-form-header-container .record-body-container .record-layout-container .forcegenerated-record-layout2 .test-id__section .test-id__section-content .slds-form .slds-form__row .slds-size_1-of-1 .slds-form__item .label-stacked .test-id__output-root .test-id__field-label-container .test-id__field-label,\n    .comm-page-detail-a0L .siteforceThemeLayoutStarter .isPageWidthFixed-true .siteforceContentArea .contentRegion div[data-region-name=\"content\"] .ui-widget .forceCommunityRecordHomeTabs .recordHomePrimaryContent .forceCommunityRecordDetail .detail-panel-root .base-record-form-header-container .record-body-container .record-layout-container .forcegenerated-record-layout2 .test-id__section .test-id__section-content .slds-form .slds-form__row .slds-size_1-of-1 .slds-form__item .label-stacked .test-id__output-root .test-id__field-label-container .test-id__field-label {\n        font-size: 14px !important;\n        color: #494d14 !important;\n        cursor: default;\n    }\n}\n\n.comm-page-detail-a0f .siteforceContentArea .contentRegion .ui-widget .forceCommunityRichText .uiOutputRichText span {\n    display: none !important;\n}\n\nc-input-wrapper .input-container .slds-form-element{\n    margin-top: -15px;\n}\n\n/*Hide link button in feed page*/\n.comm-page-custom-feed .siteforceThemeLayoutStarter .isPageWidthFixed-true .siteforceContentArea .comm-layout-column .ui-widget .forceCommunityFeedPublisher .forceActionsContainer .uiTab .forcePublisherQuickActionCollapser .forceChatterTextPostDesktop .forceChatterPublisherPresentationDesktop .activeState .scrollable .MEDIUM .publisherInputContainer .forceChatterPublisherInput .forceChatterMessageBodyInput .messageBodyWrapper .forceChatterMessageBodyInputRichTextEditor .slds-has-focus .slds-rich-text-editor__toolbar_bottom .slds-button-group-list .forceQuillButtonLink{\n    display:none;\n}\n\n/*register page multi picklist values styling*/\n@media (max-width: 480px) {\n  .slds-dueling-list__column {\n    justify-content: center;\n  }\n\n  .slds-listbox__option-text,\n  .slds-listbox__option span,\n  .slds-media__figure ~ .slds-media__body span,\n  .slds-truncate {\n    white-space  : normal   !important;\n    overflow     : visible  !important;\n    text-overflow: unset    !important;\n    word-break   : break-word !important;\n  }\n\n  .slds-listbox__item {\n    height        : auto !important;\n    min-height    : 2rem;\n    padding-top   : 0.4rem;\n    padding-bottom: 0.4rem;\n  }\n    \n   /* Fix domain list spacing in lightning-dual-listbox */\n.slds-dueling-list .slds-listbox__option {\n    height: auto !important;\n    min-height: unset !important;\n    padding: 2px 6px !important;\n    line-height: 1.2 !important;\n}\n\n/* Allow text to wrap properly without ellipsis */\n.slds-dueling-list .slds-listbox__option-text {\n    white-space: normal !important;\n    overflow: visible !important;\n    text-overflow: unset !important;\n    word-break: break-word;\n    line-height: 1.2;\n}\n\n/* Reduce vertical spacing inside list container */\n.slds-dueling-list .slds-listbox_vertical .slds-listbox__option {\n    margin: 0 !important;\n}\n}\n\n/* Keep combobox value in a single line on mobile */\n@media (max-width: 480px) {\n    .slds-combobox__input-value,\n    .slds-combobox__form-element input {\n        white-space: nowrap !important;\n        overflow: hidden !important;\n        text-overflow: ellipsis;\n        font-size: 0.85rem;\n    }\n\n    /* Make dropdown slightly compact so text fits */\n    .slds-combobox__form-element {\n        min-height: 2rem;\n    }\n}\n\n/* Fix dropdown text wrapping on iPhone */\n@media (max-width: 480px) {\n\n  /* Make Country and State full width */\n  .modal .slds-col.slds-size_1-of-2 {\n    width: 100% !important;\n    flex: 0 0 100% !important;\n    max-width: 100% !important;\n    }\n}\n\n/* trusted heading guest user */\n.comm-page-home .comm-content-footer .ui-widget .forceCommunityRichText .uiOutputRichText h1 strong {\n    font-family: \"Montserrat\" !important;\n    font-size: 36px !important;\n    color: #4C8F25;\n}\n\n/*register form input fiels styling*/\n/*.comm-page-home .themeLayoutStarterWrapper.isPageWidthFixed-true .siteforceContentArea .comm-layout-column .ui-widget c-sign-up-page .modal .modal__body .registration-form .modal-form .slds-grid .slds-col.slds-form-element lightning-primitive-input-simple .slds-form-element__control .slds-input { \n\theight: 43px !important;\n}*/\n/*.slds-input {\n    height: 43px !important;\n}*/\n\n/*Feed page styling to distinguish between post and answers*/\n/*.comm-page-custom-feed .siteforceThemeLayoutStarter .isPageWidthFixed-true .siteforceContentArea .comm-layout-column .ui-widget .forceCommunityForceCommunityFeed .forceChatterFeed .forceChatterStyle .forceChatterFeedInner .forceChatterScroller .resizeCaptureFrameWrapper .skip-feed-wrapper .cuf-feed .slds-feed__item{\nborder: 2px solid #B2DB0D;\nborder-radius: 4px;\nmargin-top: 1rem;\n}*/\n\n/* comment background color to distinguish question and answer */\n.forceChatterFeedItem .feed__item-comments--threadedCommunity {\nbackground: rgb(241, 244, 205) !important;\n}\n/*Recognition Badge component*/\n.communitySetupUserRecognitionBadgeItem .slds-truncate .uiOutputText {\n    cursor: default;\n}\n.communitySetupUserRecognitionBadgeItem .slds-truncate div {\n    cursor: default;\n}\n\n.forceCommunityRecordListDesktop .forceListViewManagerGrid tbody [data-aura-rendered-by=\"892:0\"],\n.forceCommunityRecordListDesktop .forceListViewManagerGrid tbody [data-aura-rendered-by=\"899:0\"]\n{\n    cursor: default;\n}\n\n.forceCommunityRecordListDesktop .forceListViewManagerGrid tbody [data-aura-rendered-by=\"912:0\"] ,\n.forceCommunityRecordListDesktop .forceListViewManagerGrid tbody [data-aura-rendered-by=\"936:0\"] {\n    cursor: pointer;\n}\n/*Feed page*/\n.comm-page-custom-feed .siteforceThemeLayoutStarter .isPageWidthFixed-true .siteforceContentArea .comm-layout-column .ui-widget .forceCommunityRichTextInline .uiOutputRichText p strong{\n    cursor:default;\n}\n/* Followers page */\n.listViewTitle, .countSortedByFilteredBy {\n    cursor: default;\n}\n.forceListViewManagerHeader \nforce-list-view-manager-status-info span span:last-child {\n    cursor: default;\n}\n\n.forceCommunityRelatedList \n.emptyContentInner \n.slds-rich-text-editor__output span {\n    cursor: default;\n}\n\n.comm-page-home .siteforceThemeLayoutStarter .isPageWidthFixed-true .siteforceContentArea .comm-layout-column .ui-widget .forceCommunityRichTextInline .uiOutputRichText {\ncursor: default;\n}\n\n/*messages page*/\n/*messages heading*/\n/*title heading*/\n/*message content*/\n/*time message*/\n/*message desc*/\n\n.comm-page-messages .siteforceThemeLayoutStarter .isPageWidthFixed-true .siteforceContentArea .comm-layout-column .ui-widget .forceChatterMessages .left-box .forceChatterMessagesListView .inboxHeader .forceChatterMessagesListViewHeader .slds-col,\n.comm-page-messages .siteforceThemeLayoutStarter .isPageWidthFixed-true .siteforceContentArea .comm-layout-column .ui-widget .forceChatterMessages .right-box .forceChatterMessageDetailView .detailViewHeader .forceChatterMessageDetailViewHeader .slds-col .subjectContainer,\n.comm-page-messages .siteforceThemeLayoutStarter .isPageWidthFixed-true .siteforceContentArea .comm-layout-column .ui-widget .forceChatterMessages .right-box .forceChatterMessageDetailView .messageContent .messageThread .messages .messageHeader,\n.comm-page-messages .siteforceThemeLayoutStarter .isPageWidthFixed-true .siteforceContentArea .comm-layout-column .ui-widget .forceChatterMessages  .right-box .forceChatterMessageDetailView .messageContent .messageThread .messages .message .slds-media .slds-media__body .timestamp,\n.comm-page-messages .siteforceThemeLayoutStarter .isPageWidthFixed-true .siteforceContentArea .comm-layout-column .ui-widget .forceChatterMessages  .right-box .forceChatterMessageDetailView .messageContent .messageThread .messages .message .slds-media .slds-media__body .cuf-body .forceChatterFeedBodyText{\n    cursor: default;\n}\n/* My settings page */\n.texttitle{\n    cursor: default;\n}\n#legendEmailNotifications h3 {\n    cursor: default !important;\n}\n\n.sectionbox .username{\n   cursor: default; \n}\n.sectionbox .settingsLabel{\n   cursor: default; \n}\n\n.savecancelbuttoncontainer .mandate-wrapper{\n    cursor: default;\n}\n\n/* My settings profile */\n.forceCommunityUserProfileWithBanner \n.forceCommunityUserProfileDetail \n.userDetailHeader .profileName,\n.forceCommunityUserProfileWithBanner \n.forceCommunityUserProfileDetail \n.userDetailHeader .userBadge {\n    cursor: default !important;\n}\n\n.forceCommunityUserProfileWithBanner \n.forceCommunityUserProfileDetail \n.userDetailHeader \nh1 .profileName {\n    cursor: default !important;\n}\n\n.forceCommunityUserSettingsInternal \n.profileVisibilitySection \n.profpublicLabel {\n    cursor: default !important;\n}\n\n.forceCommunityUserSettingsInternal \n.profileVisibilitySection \n.settingsLabelVisibilityphoto {\n    cursor: default !important;\n}\n\n.forceCommunityUserSettingsInternal \n.profileVisibilitySection \n.sectionboxVisibility \n.settingsLabelVisibility {\n    cursor: default !important;\n}\n\n.forceCommunityUserSettingsInternal \n.profileVisibilitySection \n.sectionboxVisibility \n.textVisibility {\n    cursor: default !important;\n}\n\n.forceCommunityUserSettingsInternal \n.emailsection \n#legendEmailNotifications {\n    cursor: default !important;\n}\n\n/*Feed component in Group Detail Page*/\ncomm-page-detail-0F9 .siteforceThemeLayoutStarter .isPageWidthFixed-true .siteforceContentArea .comm-layout-column .slds-large-nowrap .ui-widget .forceCommunityForceCommunityFeed .forceChatterFeed .forceChatterStyle .forceChatterFeedInner .forceChatterScroller .resizeCaptureFrameWrapper .skip-feed-wrapper .cuf-feed .slds-feed__item .cuf-element{\n\n}\n\n.forceCommunityForceCommunityFeed .cuf-feedElementIterationItem:first-child .forceChatterFeedItem{\n        border: 2px solid #B2DB0D !important;\n    border-radius: 4px !important;\n    margin-top: 1rem !important;\n}\n\n.forceChatterFeedItem .comment--threadedCommunity{\n    background: unset !important;\n}\n\n\n@media (max-width: 768px){\n/*Groups list page forceCommunityGroupObjectHome */\n\n.forceCommunityGroupObjectHome .forceChatterCompoundFieldsGroupName {\n    min-width: 0 !important;\n    overflow: hidden !important;\n    flex: 1 !important;\n}\n\n.forceCommunityGroupObjectHome .forceChatterCompoundFieldsGroupName .container {\n    overflow: hidden !important;\n    min-width: 0 !important;\n    flex: 1 !important;\n    width: 100% !important;\n}\n\n.forceCommunityGroupObjectHome .forceChatterCompoundFieldsGroupName .outputLookupContainer {\n    overflow: hidden !important;\n    display: block !important;\n    min-width: 0 !important;\n    width: 100% !important;\n}\n\n.forceCommunityGroupObjectHome .forceChatterCompoundFieldsGroupName a.outputLookupLink {\n    white-space: nowrap !important;\n    overflow: hidden !important;\n    text-overflow: ellipsis !important;\n    max-width: 100% !important;\n}\n\n.forceCommunityGroupObjectHome .forceChatterCompoundFieldsGroupName .groupType {\n    white-space: nowrap !important;\n    flex-shrink: 0 !important;\n    display: block !important;\n}\n\n.forceCommunityGroupObjectHome .forceChatterCompoundFieldsGroupName.content {\n    overflow: hidden !important;\n    width: 100% !important;\n}\n}\n\n/*Group list members cursor*/\n.comm-page-list-0F .siteforceThemeLayoutStarter .isPageWidthFixed-true .siteforceContentArea .comm-layout-column div[data-region-name=\"content\"] .ui-widget .forceCommunityGroupObjectHome .forceCommunityObjectHome .safari-workaround-anchor .safari-workaround .forceListViewManagerPrimaryDisplayManager .forceListViewManagerGrid .slds-table_header-fixed_container .scroll-bidirectional .actionBarPlugin .forceInlineEditGrid .uiVirtualDataTable tbody[data-aura-rendered-by=\"204:4130;a\"] tr .cellContainer .slds-grid--align-spread span{\n    cursor: default;\n}",
+  "developerName" : "webster",
+  "id" : "178a4285-ce49-4097-9775-20861ed27df2",
+  "label" : "Webster",
+  "layouts" : {
+    "Home" : "aa7da3dd-c91c-46c2-8c8c-59ab518e77fc",
+    "Inner" : "0b07497c-3966-467f-b94d-2b2d8227d9fc",
+    "Login" : "67e68063-e9ad-44cd-acfb-91a263df38ed",
+    "ServiceNotAvailable" : "7dc49e72-d903-414a-bb33-a8a802e74a43"
+  },
+  "type" : "theme",
+  "views" : [ {
+    "componentAttributes" : { },
+    "componentName" : "salesforceIdentity:loginBody2",
+    "id" : "67e68063-e9ad-44cd-acfb-91a263df38ed",
+    "label" : "Login",
+    "regions" : [ {
+      "id" : "2fe2108c-fbe2-44a3-985b-a6f6a45bd79f",
+      "regionName" : "header",
+      "type" : "region"
+    }, {
+      "id" : "94a467fd-9842-4f44-8343-451f728222a4",
+      "regionName" : "content",
+      "type" : "region"
+    }, {
+      "id" : "aecb802b-db7e-4d0b-b293-f606982a3b52",
+      "regionName" : "footer",
+      "type" : "region"
+    } ],
+    "type" : "view"
+  }, {
+    "componentAttributes" : {
+      "fixedPageWidth" : 1440,
+      "headerBgColor" : "rgba(28, 22, 28, 0.9)",
+      "isHeaderPinned" : true,
+      "isHeroUnderHeader" : false,
+      "isPageWidthFixed" : true,
+      "showHeader" : true,
+      "showHero" : false
+    },
+    "componentName" : "siteforce:themeLayoutStarter",
+    "id" : "0b07497c-3966-467f-b94d-2b2d8227d9fc",
+    "label" : "Default",
+    "regions" : [ {
+      "components" : [ {
+        "componentAttributes" : {
+          "background" : "background: rgb(241,244,205)",
+          "backgroundOverlayColor" : "rgba(31, 29, 29, 0.5)",
+          "borderBottomColor" : "rgba(255, 255, 255, 0.5)",
+          "centerAlignLogo" : false,
+          "collapseNavMenu" : false,
+          "containHeader" : true,
+          "containHeaderWidth" : 1399,
+          "dropdownBackgroundColor" : "rgba(245, 245, 235, 0.8)",
+          "dropdownBackgroundHoverColor" : "rgba(238, 241, 192, 0.8)",
+          "dropdownBorderColor" : "rgb(167, 159, 159)",
+          "dropdownTextColor" : "rgb(8, 48, 53)",
+          "dropdownTextHoverColor" : "rgb(105, 119, 121)",
+          "headerHeight" : 20,
+          "linkActiveBorderColor" : "",
+          "linkColor" : "rgb(73, 77, 20)",
+          "linkHoverColor" : "rgb(55, 58, 14)",
+          "linkTextShadowColor" : "rgba(180, 22, 22, 0.95)",
+          "logoWidth" : 223,
+          "searchStyle" : "collapsed",
+          "showAppLauncher" : false,
+          "showNavMenuOnLeft" : true,
+          "showNotifications" : true,
+          "showProfileMenu" : true,
+          "showSearch" : false
+        },
+        "componentName" : "forceCommunity:themeHeaderCompact",
+        "id" : "0cac106a-a973-4e44-916d-a7da3386556e",
+        "regions" : [ {
+          "components" : [ {
+            "componentAttributes" : {
+              "buttonBackgroundColor" : "rgb(60, 135, 15)",
+              "buttonBackgroundHoverColor" : "rgb(76, 176, 23)",
+              "buttonBorderColor" : "rgba(240, 240, 240, 0)",
+              "buttonBorderRadius" : 8,
+              "buttonText" : "Log in",
+              "buttonTextColor" : "rgb(243, 249, 240)",
+              "buttonTextHoverColor" : "rgb(235, 239, 227)",
+              "customizableUserProfileMenuEditor" : "Default_User_Profile_Menu7",
+              "menuStyleSettings" : "{\"selectedMenuStyleSetting\":\"iconOnly\",\"selectedIconSetting\":\"userAvatar\",\"includeCompanyName\":false,\"selectedTextOrientationSetting\":\"right\"}"
+            },
+            "componentName" : "forceCommunity:customizableUserProfileMenu",
+            "id" : "73ae68e7-5879-4df1-9d81-983156db9f82",
+            "renditionMap" : { },
+            "type" : "component"
+          } ],
+          "id" : "47b66a54-abbc-4cdd-a061-c9e124071590",
+          "regionName" : "themeHeaderProfileMenu",
+          "type" : "region"
+        }, {
+          "components" : [ {
+            "componentAttributes" : {
+              "contineActionLabel" : "Ask the community",
+              "continueLabel" : "Don’t see it?",
+              "crossObjectTypeaheadApiNames" : [ {
+                "isPublic" : true,
+                "name" : "User"
+              } ],
+              "disableCrossObjectRelevance" : false,
+              "enableAutocomplete" : true,
+              "maxNumberOfResults" : 6,
+              "placeholder" : "Search...",
+              "questionResultsFirst" : false,
+              "showContinueAction" : true,
+              "showDetails" : false,
+              "showTopics" : true,
+              "signInActionLabel" : "Sign in to ask the community"
+            },
+            "componentName" : "forceCommunity:searchBox",
+            "id" : "cb8a5115-2cf7-4654-a082-68e268e862fd",
+            "renditionMap" : { },
+            "type" : "component"
+          } ],
+          "id" : "29fa48fd-06ac-4812-81f7-e8632340c428",
+          "regionName" : "search",
+          "type" : "region"
+        }, {
+          "components" : [ {
+            "componentAttributes" : {
+              "navAlignment" : "center",
+              "navItemThreshold" : 15,
+              "navigationMenuEditorRefresh" : ""
+            },
+            "componentName" : "forceCommunity:themeNav",
+            "id" : "61ec2f83-eb41-44d6-b2e9-a6753d8e6621",
+            "renditionMap" : { },
+            "type" : "component"
+          } ],
+          "id" : "7e80d397-e7b5-4550-b6e1-cf3d96df906f",
+          "regionName" : "nav",
+          "type" : "region"
+        }, {
+          "id" : "08123d06-37d1-491c-a4c5-e32fddd02f74",
+          "regionName" : "cartIcon",
+          "type" : "region"
+        } ],
+        "renditionMap" : { },
+        "type" : "component"
+      } ],
+      "id" : "bcba0936-c4ca-40be-87b1-71901ff3c951",
+      "regionName" : "themeHeader",
+      "type" : "region"
+    }, {
+      "components" : [ {
+        "componentAttributes" : {
+          "bgImage" : "background: #281f23",
+          "bgOverlayColor" : "rgba(0, 0, 0, 0.5)",
+          "captionText" : "",
+          "captionTextColor" : "#FFFFFF",
+          "captionTextShadowColor" : "rgba(0, 0, 0, 0.5)",
+          "contentAlignment" : "center",
+          "contentWidth" : 65,
+          "ctaBtnOneBgColor" : "",
+          "ctaBtnOneBgHoverColor" : "",
+          "ctaBtnOneBorderColor" : "rgba(0, 0, 0, 0)",
+          "ctaBtnOneOpenNewTab" : false,
+          "ctaBtnOneText" : "Show Me",
+          "ctaBtnOneTextColor" : "",
+          "ctaBtnOneTextHoverColor" : "",
+          "ctaBtnOneUrl" : "",
+          "ctaBtnRadius" : 25,
+          "ctaBtnTwoBgColor" : "rgba(255, 255, 255, 0)",
+          "ctaBtnTwoBgHoverColor" : "#FFFFFF",
+          "ctaBtnTwoBorderColor" : "#FFFFFF",
+          "ctaBtnTwoOpenNewTab" : false,
+          "ctaBtnTwoText" : "Learn More",
+          "ctaBtnTwoTextColor" : "#FFFFFF",
+          "ctaBtnTwoTextHoverColor" : "rgba(0, 0, 0, 0.8)",
+          "ctaBtnTwoUrl" : "",
+          "ctaShowBtnOne" : true,
+          "ctaShowBtnTwo" : true,
+          "fixedHeroWidth" : true,
+          "heroHeight" : 150,
+          "heroWidth" : 1440,
+          "showCaption" : false,
+          "showSubtitle" : false,
+          "showTitle" : true,
+          "subtitleText" : "",
+          "subtitleTextColor" : "#FFFFFF",
+          "subtitleTextShadowColor" : "rgba(0, 0, 0, 0.5)",
+          "titleText" : "What can we help you with?",
+          "titleTextColor" : "#FFFFFF",
+          "titleTextShadowColor" : "rgba(0, 0, 0, 0.5)",
+          "type" : "showSearch"
+        },
+        "componentName" : "forceCommunity:themeHeroStarter",
+        "id" : "66568f20-d6f5-4816-9a8a-c974fb12985d",
+        "regions" : [ {
+          "components" : [ {
+            "componentAttributes" : {
+              "backgroundColor" : "#FFFFFF",
+              "borderColor" : "rgba(0, 0, 0, 0)",
+              "borderRadius" : 25,
+              "borderStyle" : "outline",
+              "buttonColor" : "",
+              "buttonHoverColor" : "",
+              "crossObjectTypeaheadApiNames" : "",
+              "iconColor" : "#FFFFFF",
+              "placeholderText" : "Ask a question...",
+              "placeholderTextColor" : "rgba(0, 0, 0, 0.6)",
+              "publicDropdownBackgroundColor" : "#FFFFFF",
+              "publicDropdownBackgroundHoverColor" : "",
+              "publicDropdownBorderColor" : "#F0F0F0",
+              "publicDropdownTextColor" : "",
+              "publicDropdownTextHoverColor" : "",
+              "showInputFocusOutline" : true,
+              "showSearchButton" : true,
+              "textColor" : "rgba(0, 0, 0, 0.8)",
+              "typeaheadResultMax" : 6,
+              "useTypeahead" : true
+            },
+            "componentName" : "forceCommunity:themeSearchHero",
+            "id" : "0b8249bd-c2fe-4765-b471-0353793c53b2",
+            "renditionMap" : { },
+            "type" : "component"
+          } ],
+          "id" : "537af9dc-0ec8-4ef1-8aa8-5f1abc6aada2",
+          "regionName" : "search",
+          "type" : "region"
+        } ],
+        "renditionMap" : { },
+        "type" : "component"
+      } ],
+      "id" : "b8e49c43-9cb9-4d89-a75b-c078b944d403",
+      "regionName" : "themeHero",
+      "type" : "region"
+    }, {
+      "id" : "67edae2b-1d68-42e9-89b4-a53ac36fda64",
+      "regionName" : "themeFooter",
+      "type" : "region"
+    } ],
+    "type" : "view"
+  }, {
+    "componentAttributes" : {
+      "fixedPageWidth" : 1440,
+      "headerBgColor" : "rgba(28, 22, 28, 0.9)",
+      "isHeaderPinned" : true,
+      "isHeroUnderHeader" : false,
+      "isPageWidthFixed" : true,
+      "showHeader" : true,
+      "showHero" : false
+    },
+    "componentName" : "siteforce:themeLayoutStarter",
+    "id" : "aa7da3dd-c91c-46c2-8c8c-59ab518e77fc",
+    "label" : "Home",
+    "regions" : [ {
+      "components" : [ {
+        "componentAttributes" : {
+          "background" : "background: rgb(241,244,205)",
+          "backgroundOverlayColor" : "rgb(29, 111, 145)",
+          "borderBottomColor" : "rgba(218, 43, 43, 0)",
+          "centerAlignLogo" : false,
+          "collapseNavMenu" : false,
+          "containHeader" : true,
+          "containHeaderWidth" : 1399,
+          "dropdownBackgroundColor" : "rgb(241, 244, 205)",
+          "dropdownBackgroundHoverColor" : "rgba(238, 241, 192, 0.8)",
+          "dropdownBorderColor" : "rgb(167, 159, 159)",
+          "dropdownTextColor" : "rgb(58, 76, 79)",
+          "dropdownTextHoverColor" : "rgb(21, 22, 20)",
+          "headerHeight" : 20,
+          "linkActiveBorderColor" : "",
+          "linkColor" : "rgb(65, 69, 11)",
+          "linkHoverColor" : "rgb(65, 69, 11)",
+          "linkTextShadowColor" : "rgba(180, 22, 22, 0.95)",
+          "logoWidth" : 223,
+          "searchStyle" : "collapsed",
+          "showAppLauncher" : false,
+          "showNavMenuOnLeft" : true,
+          "showNotifications" : true,
+          "showProfileMenu" : true,
+          "showSearch" : false
+        },
+        "componentName" : "forceCommunity:themeHeaderCompact",
+        "id" : "7e1b7b0f-9fd9-4d79-b751-dcba1b7049f3",
+        "regions" : [ {
+          "components" : [ {
+            "componentAttributes" : {
+              "buttonBackgroundColor" : "rgb(58, 158, 12)",
+              "buttonBackgroundHoverColor" : "rgb(141, 195, 5)",
+              "buttonBorderColor" : "transparent",
+              "buttonBorderRadius" : 5,
+              "buttonText" : "Log in",
+              "buttonTextColor" : "#fff",
+              "buttonTextHoverColor" : "rgb(208, 209, 194)",
+              "customizableUserProfileMenuEditor" : "Default_User_Profile_Menu7",
+              "menuStyleSettings" : ""
+            },
+            "componentName" : "forceCommunity:customizableUserProfileMenu",
+            "id" : "e4d1db07-f6b9-429d-91c9-3e117b2c73fc",
+            "renditionMap" : { },
+            "type" : "component"
+          } ],
+          "id" : "9f77da4a-c6c1-4d6f-8350-d7ec863d8a87",
+          "regionName" : "themeHeaderProfileMenu",
+          "type" : "region"
+        }, {
+          "components" : [ {
+            "componentAttributes" : {
+              "contineActionLabel" : "Ask the community",
+              "continueLabel" : "Don’t see it?",
+              "crossObjectTypeaheadApiNames" : "",
+              "disableCrossObjectRelevance" : false,
+              "enableAutocomplete" : true,
+              "maxNumberOfResults" : 6,
+              "placeholder" : "Search...",
+              "questionResultsFirst" : false,
+              "showContinueAction" : true,
+              "showDetails" : false,
+              "showTopics" : true,
+              "signInActionLabel" : "Sign in to ask the community"
+            },
+            "componentName" : "forceCommunity:searchBox",
+            "id" : "b5665b63-6974-45dd-9b04-85e1f4296118",
+            "renditionMap" : { },
+            "type" : "component"
+          } ],
+          "id" : "c5a4a8e9-c9a1-4a5c-9edb-2e3b18b25e85",
+          "regionName" : "search",
+          "type" : "region"
+        }, {
+          "components" : [ {
+            "componentAttributes" : {
+              "navAlignment" : "center",
+              "navItemThreshold" : 9,
+              "navigationMenuEditorRefresh" : ""
+            },
+            "componentName" : "forceCommunity:themeNav",
+            "id" : "1329fb18-f1d9-409c-a03b-fd446e31b96e",
+            "renditionMap" : { },
+            "type" : "component"
+          } ],
+          "id" : "4fbe6af4-0849-48bc-9a2b-7b9bc06e422d",
+          "regionName" : "nav",
+          "type" : "region"
+        }, {
+          "id" : "3bc50dd3-cf85-4e2a-a704-1d41812a111d",
+          "regionName" : "cartIcon",
+          "type" : "region"
+        } ],
+        "renditionMap" : { },
+        "type" : "component"
+      } ],
+      "id" : "2eb6f0cf-6738-420c-8be2-bd97b850a259",
+      "regionName" : "themeHeader",
+      "type" : "region"
+    }, {
+      "components" : [ {
+        "componentAttributes" : {
+          "bgImage" : "background: #281f23 url(/sfsites/assets/themes/webster-background.jpg) top center /cover",
+          "bgOverlayColor" : "rgba(0, 0, 0, 0.5)",
+          "captionText" : "",
+          "captionTextColor" : "#FFFFFF",
+          "captionTextShadowColor" : "rgba(0, 0, 0, 0.5)",
+          "contentAlignment" : "center",
+          "contentWidth" : 65,
+          "ctaBtnOneBgColor" : "",
+          "ctaBtnOneBgHoverColor" : "",
+          "ctaBtnOneBorderColor" : "rgba(0, 0, 0, 0)",
+          "ctaBtnOneOpenNewTab" : false,
+          "ctaBtnOneText" : "Show Me",
+          "ctaBtnOneTextColor" : "",
+          "ctaBtnOneTextHoverColor" : "",
+          "ctaBtnOneUrl" : "",
+          "ctaBtnRadius" : 25,
+          "ctaBtnTwoBgColor" : "rgba(255, 255, 255, 0)",
+          "ctaBtnTwoBgHoverColor" : "#FFFFFF",
+          "ctaBtnTwoBorderColor" : "#FFFFFF",
+          "ctaBtnTwoOpenNewTab" : false,
+          "ctaBtnTwoText" : "Learn More",
+          "ctaBtnTwoTextColor" : "#FFFFFF",
+          "ctaBtnTwoTextHoverColor" : "rgba(0, 0, 0, 0.8)",
+          "ctaBtnTwoUrl" : "",
+          "ctaShowBtnOne" : true,
+          "ctaShowBtnTwo" : true,
+          "fixedHeroWidth" : true,
+          "heroHeight" : 150,
+          "heroWidth" : 1440,
+          "showCaption" : false,
+          "showSubtitle" : false,
+          "showTitle" : true,
+          "subtitleText" : "",
+          "subtitleTextColor" : "#FFFFFF",
+          "subtitleTextShadowColor" : "rgba(0, 0, 0, 0.5)",
+          "titleText" : "What can we help you with?",
+          "titleTextColor" : "#FFFFFF",
+          "titleTextShadowColor" : "rgba(0, 0, 0, 0.5)",
+          "type" : "showSearch"
+        },
+        "componentName" : "forceCommunity:themeHeroStarter",
+        "id" : "0000c226-c770-4754-9974-005a3249edf4",
+        "regions" : [ {
+          "components" : [ {
+            "componentAttributes" : {
+              "backgroundColor" : "#FFFFFF",
+              "borderColor" : "rgba(0, 0, 0, 0)",
+              "borderRadius" : 25,
+              "borderStyle" : "outline",
+              "buttonColor" : "",
+              "buttonHoverColor" : "",
+              "crossObjectTypeaheadApiNames" : [ {
+                "isPublic" : true,
+                "name" : "FeedItem"
+              } ],
+              "iconColor" : "#FFFFFF",
+              "placeholderText" : "Ask a question...",
+              "placeholderTextColor" : "rgba(0, 0, 0, 0.6)",
+              "publicDropdownBackgroundColor" : "#FFFFFF",
+              "publicDropdownBackgroundHoverColor" : "",
+              "publicDropdownBorderColor" : "#F0F0F0",
+              "publicDropdownTextColor" : "",
+              "publicDropdownTextHoverColor" : "",
+              "showInputFocusOutline" : true,
+              "showSearchButton" : true,
+              "textColor" : "rgba(0, 0, 0, 0.8)",
+              "typeaheadResultMax" : 6,
+              "useTypeahead" : true
+            },
+            "componentName" : "forceCommunity:themeSearchHero",
+            "id" : "bec4dfb7-2730-4c78-ab67-0b7908e65442",
+            "renditionMap" : { },
+            "type" : "component"
+          } ],
+          "id" : "d1f64c99-4f27-42fc-9feb-e416813c62f9",
+          "regionName" : "search",
+          "type" : "region"
+        } ],
+        "renditionMap" : { },
+        "type" : "component"
+      } ],
+      "id" : "c49d937d-049a-44f2-96cc-ba1641807004",
+      "regionName" : "themeHero",
+      "type" : "region"
+    }, {
+      "components" : [ {
+        "componentAttributes" : { },
+        "componentName" : "c:climateFooter",
+        "id" : "970ce803-ed4f-4be0-a280-fb8d0c61e301",
+        "renditionMap" : { },
+        "type" : "component"
+      } ],
+      "id" : "05348027-f055-4252-8235-9cdd3498d209",
+      "regionName" : "themeFooter",
+      "type" : "region"
+    } ],
+    "type" : "view"
+  }, {
+    "componentAttributes" : {
+      "fixedPageWidth" : 1440,
+      "headerBgColor" : "rgba(0, 0, 0, 0)",
+      "isHeaderPinned" : true,
+      "isHeroUnderHeader" : false,
+      "isPageWidthFixed" : true,
+      "showHeader" : true,
+      "showHero" : true
+    },
+    "componentName" : "siteforce:themeLayoutStarter",
+    "id" : "7dc49e72-d903-414a-bb33-a8a802e74a43",
+    "label" : "ServiceNotAvailable",
+    "regions" : [ {
+      "id" : "a41cd652-ab32-4524-a698-88e2cb5c054a",
+      "regionName" : "themeHeader",
+      "type" : "region"
+    }, {
+      "id" : "edf72410-c76b-4e70-9baf-f930414d6693",
+      "regionName" : "themeFooter",
+      "type" : "region"
+    } ],
+    "type" : "view"
+  } ]
+}

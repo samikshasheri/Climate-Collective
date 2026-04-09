@@ -1,0 +1,46 @@
+{
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "4102ec8a-b614-45a4-9ec3-2b3f85e18d99",
+  "label" : "organization",
+  "regions" : [ {
+    "id" : "9248f39b-783b-48fb-aeed-7ac4af816d22",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : { },
+      "componentName" : "c:organizationPage",
+      "id" : "105b73c5-018b-4dea-87ab-9a774803c9d7",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "017ad73c-9849-495c-8c69-755a8b3ba266",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "a010a475-aa24-4160-bd92-ef4ed4d3916d",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "{!Record._Object}: {!Record._Title}"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "46979580-52ab-4a3b-8aa6-16b396574e52",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "86448cfc-ab4c-46ab-aab7-66984bbf5f85",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "detail-001"
+}

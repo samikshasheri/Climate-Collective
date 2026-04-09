@@ -1,0 +1,163 @@
+<template>
+    <!-- Modal Overlay — opened by parent via @api openModal() -->
+    <template if:true={isModalOpen}>
+        <div class="modal-overlay" onclick={handleOverlayClick}>
+            <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+
+                <!-- Modal Header -->
+                <div class="modal-header">
+                    <div class="modal-title-row">
+                        <div class="modal-title-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                        </div>
+                        <h2 id="modal-title" class="modal-title">Membership Requests</h2>
+                        <span class="modal-subtitle">Pending organization approvals</span>
+                    </div>
+                    <button class="modal-close" onclick={closeModal} aria-label="Close modal">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <line x1="18" y1="6" x2="6" y2="18"/>
+                            <line x1="6" y1="6" x2="18" y2="18"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Loading State -->
+                <template if:true={isLoading}>
+                    <div class="state-container">
+                        <div class="loader-ring"></div>
+                        <p class="state-text">Loading requests...</p>
+                    </div>
+                </template>
+
+                <!-- Error State -->
+                <template if:true={hasError}>
+                    <div class="state-container error-state">
+                        <div class="error-icon">!</div>
+                        <p class="state-text">{errorMessage}</p>
+                        <button class="retry-btn" onclick={loadApprovals}>Retry</button>
+                    </div>
+                </template>
+
+                <!-- Empty State -->
+                <template if:true={isEmpty}>
+                    <div class="state-container">
+                        <div class="empty-icon">
+                            <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#B2DB0D" stroke-width="1.5">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                <polyline points="22 4 12 14.01 9 11.01"/>
+                            </svg>
+                        </div>
+                        <p class="state-text">All caught up!</p>
+                        <p class="state-subtext">No pending membership requests at this time.</p>
+                    </div>
+                </template>
+
+                <!-- Request List -->
+                <template if:true={hasRequests}>
+                    <div class="request-list">
+                        <template for:each={approvalRequests} for:item="req">
+                            <div key={req.approvalId} class="request-card" data-id={req.approvalId}>
+
+                                <!-- User Info Row -->
+                                <div class="user-row">
+                                    <a href={req.profileUrl} target="_blank" class="avatar-link" title="View profile">
+                                            <c-avatar initials={req.requesterName} image-url={req.imageUrl}></c-avatar>
+                                    </a>
+
+                                    <div class="user-details">
+                                        <a href={req.profileUrl} target="_blank" class="user-name-link">
+                                            {req.requesterName}
+                                        </a>
+                                        <template if:true={req.requesterTitle}>
+                                            <span class="user-meta">{req.requesterTitle}</span>
+                                        </template>
+                                        <template if:true={req.requesterDept}>
+                                            <span class="user-dept">{req.requesterDept}</span>
+                                        </template>
+                                        <a href={req.emailHref} class="user-email">{req.requesterEmail}</a>
+                                    </div>
+
+                                    <div class="request-date">
+                                        <span class="date-label">Requested</span>
+                                        <span class="date-value">{req.formattedDate}</span>
+                                    </div>
+                                </div>
+
+                                <!-- Comment Box -->
+                                <div class="comment-row">
+                                    <textarea
+                                        class="comment-input"
+                                        placeholder="Add a comment (optional)..."
+                                        data-id={req.approvalId}
+                                        onchange={handleCommentChange}
+                                        rows="2"
+                                    ></textarea>
+                                </div>
+
+                                <!-- Action Buttons -->
+                                <div class="action-row">
+                                    <!-- Approve Button -->
+                                    <button
+                                        class="btn-approve"
+                                        data-id={req.approvalId}
+                                        onclick={handleApprove}
+                                        disabled={req.isProcessing}>
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                        <template if:true={req.isApprovingRecord}>Processing...</template>
+                                        <template if:false={req.isApprovingRecord}>Approve</template>
+                                    </button>
+
+                                    <!-- Reject Button -->
+                                    <button
+                                        class="btn-reject"
+                                        data-id={req.approvalId}
+                                        onclick={handleReject}
+                                        disabled={req.isProcessing}>
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                            <line x1="18" y1="6" x2="6" y2="18"/>
+                                            <line x1="6" y1="6" x2="18" y2="18"/>
+                                        </svg>
+                                        <template if:true={req.isRejectingRecord}>Processing...</template>
+                                        <template if:false={req.isRejectingRecord}>Reject</template>
+                                    </button>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+
+            </div>
+        </div>
+    </template>
+
+    <!-- Toast Notification -->
+    <template if:true={showToast}>
+        <div class={toastClass}>
+            <!-- Success: lime circle with dark checkmark -->
+            <template if:true={isSuccess}>
+                <span class="toast-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0a3a3f" stroke-width="3">
+                        <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                </span>
+            </template>
+            <!-- Error: white circle with red X -->
+            <template if:false={isSuccess}>
+                <span class="toast-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#BA0517" stroke-width="3">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </span>
+            </template>
+            <span class="toast-msg">{toastMessage}</span>
+        </div>
+    </template>
+</template>

@@ -1,0 +1,111 @@
+<template>
+    <!-- Header Banner Section -->
+    <div class="banner-wrapper">
+        <h2 class="library-heading">Knowledge Library</h2>
+        <p class="library-description">
+            Your one-stop hub for expert articles, learning resources, and quick answers—search, filter, and dive into knowledge effortlessly.
+        </p>
+
+        <div class="search-Wrapper">
+            <div class="search-bar">
+                <span class="search-btn" onclick={handleSearchClick} aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18">
+                        <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"></circle>
+                        <line x1="16.65" y1="16.65" x2="22" y2="22" stroke="currentColor" stroke-width="2"></line>
+                    </svg>
+                </span>
+                <input
+                    type="text"
+                    class="custom-search-input"
+                    placeholder="Search by Articles, Categories..."
+                    value={searchKeyword}
+                    oninput={handleSearchChange}
+                />
+            </div>
+
+            <!-- CUSTOM CONTENT TYPE DROPDOWN (only for logged-in users) -->
+            <template if:true={showContentTypeFilter}>
+                <div class="filter-block">
+                    <div class="filter-heading" onclick={toggleTypeDropdown}>
+                        {selectedContentTypeLabel}
+                    </div>
+
+                    <template if:true={showTypeDropdown}>
+                        <div class="dropdown-list">
+                            <template for:each={contentTypeOptions} for:item="opt">
+                                <div 
+                                    key={opt.value}
+                                    class="dropdown-item"
+                                    data-value={opt.value}
+                                    onclick={handleTypeSelect}>
+                                    {opt.label}
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+            </template>
+
+        </div>
+    </div>
+
+    <!-- Spinner -->
+    <template if:true={isLoading}>
+        <div class="slds-align_absolute-center slds-p-around_medium">
+            <lightning-spinner size="medium" alternative-text="Loading Articles"></lightning-spinner>
+        </div>
+    </template>
+
+    <!-- Article Cards - FIXED CONDITIONAL -->
+    <template if:false={isLoading}>
+        <template if:true={hasArticles}>
+            <div class="card-grid">
+                <template for:each={pagedKnowledgeArticles} for:item="article">
+                    <div key={article.id} class="card" >
+                        <div class="card-header">
+                            <span class="article-title">{article.title}</span>
+
+                            <!-- Category Badge (only for logged-in users) -->
+                            <template if:true={showCategoryTag}>
+                                <span class="category-badge">{article.category}</span>
+                            </template>
+                        </div>
+
+                        <div class="card-body">
+                            <p class="article-summary">{article.summary}</p>
+                            <!-- <a href="javascript:void(0);" data-id={article.id} class="read-more" 
+                                onclick={handleReadMoreClick}>
+                                Read Full Article →
+                            </a>-->
+                            <a href="javascript:void(0);" data-id={article.id} data-urlname={article.urlName} class="read-more"
+                                onclick={handleReadMoreClick}>
+                                Read Full Article →
+                            </a>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+            <!-- Pagination -->
+            <template if:true={totalArticlePages}>
+                <div class="pagination">
+                    <button class="page-btn" onclick={prevArticlePage} disabled={isPrevArticleDisabled}>Previous</button>
+                    <span class="page-number">Page {currentArticlePage} of {totalArticlePages}</span>
+                    <button class="page-btn" onclick={nextArticlePage} disabled={isNextArticleDisabled}>Next</button>
+                </div>
+            </template>
+        </template>
+
+        <!-- No Results -->
+        <template if:true={noResults}>
+            <div class="slds-text-align_center slds-p-around_medium slds-text-color_weak">
+                <template if:true={searchKeyword}>
+                    No articles found for "{searchKeyword}".
+                </template>
+                <template if:false={searchKeyword}>
+                    No articles available.
+                </template>
+            </div>
+        </template>
+    </template>
+</template>

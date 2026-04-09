@@ -1,0 +1,76 @@
+{
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "19f62e73-d5e1-4cdc-ac46-be3745818229",
+  "label" : "Article Detail",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "richTextValue" : "<p style=\"text-align: center;\"><span style=\"font-size: 36px;\">Article Details</span></p>"
+      },
+      "componentName" : "forceCommunity:richTextInline",
+      "id" : "9c91bec2-02f7-43dd-92aa-ef3baed436cc",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "recordId" : "{!recordId}"
+      },
+      "componentName" : "forceCommunity:recordDetail",
+      "id" : "3c1ca065-3d03-4be0-abb1-ee244020f4d0",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "4243c716-4045-495d-af24-a1a8725ed305",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "id" : "4e53e94b-b92f-487e-a63f-cec6d8d34db4",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "bdfbc3e9-5b2f-49b3-8916-0846105885b4",
+    "regionName" : "sidebar",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "clientVersion" : "WebV1",
+        "deploymentName" : "Service_Deployment",
+        "hideChatButtonOnLoad" : "Default",
+        "isExpSiteAuthMode" : false,
+        "scrtUrl" : "https://climatecollectivefoundation.my.salesforce-scrt.com",
+        "siteEndpoint" : "https://climatecollectivefoundation.my.site.com/ESWServiceDeployment1774350183544"
+      },
+      "componentName" : "experience_messaging:embeddedMessaging",
+      "id" : "ec407aa8-c290-406f-816d-584563db12c4",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "355b7620-756e-49aa-900a-3a3c2e21a244",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "{!Record.Summary}",
+        "title" : "{!Record._Title}"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "4bdd2299-ddcd-47cb-88d4-42babbd98345",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "c4bf3aee-d019-4c65-8afd-001479a46a20",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "article"
+}

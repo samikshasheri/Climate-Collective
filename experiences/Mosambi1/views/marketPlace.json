@@ -1,0 +1,69 @@
+{
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "72682d61-608d-4c24-8493-1f32bf51fb7f",
+  "label" : "Market Place",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : { },
+      "componentName" : "c:serviceProvider",
+      "id" : "85131c28-6bdc-4f7f-a9f8-adb5bd382afe",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "b5f63fba-1c22-4cb8-9511-c70ea00ec7a0",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "id" : "16b44b87-066e-4565-a9c5-7a56b74070af",
+    "regionName" : "sidebar",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "clientVersion" : "WebV1",
+        "deploymentName" : "Service_Deployment",
+        "hideChatButtonOnLoad" : "Default",
+        "isExpSiteAuthMode" : false,
+        "scrtUrl" : "https://climatecollectivefoundation.my.salesforce-scrt.com",
+        "siteEndpoint" : "https://climatecollectivefoundation.my.site.com/ESWServiceDeployment1774350183544"
+      },
+      "componentName" : "experience_messaging:embeddedMessaging",
+      "id" : "2b3d90bc-43f4-48d8-a237-0300941b7f70",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "3c110a54-b113-49ce-ba0b-354b8ed8c7a2",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "884959ca-305a-440f-8ab2-ef31ac11cd31",
+    "regionName" : "sidebarAlt",
+    "type" : "region"
+  }, {
+    "id" : "ef361f95-fa49-4296-880b-9165a0baa377",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Market Place"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "7f37125b-545f-4389-b7ed-efc6a9484b73",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "b3db7c27-4aba-47f0-bb79-f0e25edb4fd9",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Home",
+  "type" : "view",
+  "viewType" : "custom-market-place"
+}

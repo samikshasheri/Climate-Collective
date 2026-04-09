@@ -1,0 +1,48 @@
+<template>
+    <div class="dashboard-container">
+
+        <!-- Active Members -->
+        <div class="card green" title="Total verified active community members">
+            <div class="icon">
+                <lightning-icon icon-name="utility:groups" size="small"></lightning-icon>
+            </div>
+            <div class="content">
+                <h2>{formattedActiveMembers}</h2>
+                <p>Active Members</p>
+            </div>
+        </div>
+
+        <!-- Marketplace GMV -->
+        <div class="card blue" title="Total gross merchandise volume">
+            <div class="icon">
+                <lightning-icon icon-name="utility:trending" size="small"></lightning-icon>
+            </div>
+            <div class="content">
+                <h2>{formattedGMV}</h2>
+                <p>Marketplace GMV</p>
+            </div>
+        </div>
+
+        <!-- Knowledge Items -->
+        <div class="card purple" title="Published Knowledge Articles">
+            <div class="icon">
+                <lightning-icon icon-name="utility:knowledge_base" size="small"></lightning-icon>
+            </div>
+            <div class="content">
+                <h2>{formattedKnowledgeItems}</h2>
+                <p>Knowledge Items</p>
+            </div>
+        </div>
+
+        <!-- Upcoming Events -->
+        <div class="card orange" title="Scheduled upcoming events">
+            <div class="icon">
+                <lightning-icon icon-name="utility:event" size="small"></lightning-icon>
+            </div>
+            <div class="content">
+                <h2>{formattedUpcomingEvents}</h2>
+                <p>Upcoming Events</p>
+            </div>
+        </div>
+        </div>
+</template>

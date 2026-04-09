@@ -1,0 +1,173 @@
+<template>
+    <div class="form-container">
+        <div>
+            <div class="child">
+                <!-- Investment Thesis Section -->
+                <c-label-wrapper>Description of Investment Thesis *</c-label-wrapper>
+                <c-input-wrapper type="textarea" value={formData.investmentThesis} data-field="investmentThesis"
+                    onvaluechange={handleChange}>
+                </c-input-wrapper>
+            </div>
+            <div class="child">
+                <c-label-wrapper>Where in Startup Lifecycle? *</c-label-wrapper>
+                <c-custom-select options={lifecycleOptions} value={formData.lifecycle} data-field="lifecycle"
+                    onselect={handleSelect}>
+                </c-custom-select>
+            </div>
+        </div>
+        <div>
+            <div class="child">
+                <c-label-wrapper>Which Climate Tech sectors do you invest in? (Domain 3) *</c-label-wrapper>
+                <c-custom-select options={domainOptions} value={formData.domains} data-field="domains"
+                    onvaluechange={handleMultiSelect}>
+                </c-custom-select>
+            </div>
+            <div class="child">
+                <c-label-wrapper>Country of Investment</c-label-wrapper>
+                <c-custom-select options={countryOptions} value={formData.countries} data-field="countries"
+                    onvaluechange={handleMultiSelect}>
+                </c-custom-select>
+            </div>
+        </div>
+        <div>
+            <div class="child">
+                <c-label-wrapper>Preferred Deal Size</c-label-wrapper>
+                <c-input-wrapper type="number" value={formData.dealSize} data-field="dealSize"
+                    onvaluechange={handleChange}>
+                </c-input-wrapper>
+            </div>
+            <div class="child">
+                <c-label-wrapper>Are you interested in participating in syndicates? *</c-label-wrapper>
+                <c-custom-select options={yesNoOptions} value={formData.inSyndicate} data-field="inSyndicate"
+                    onselect={handleSelect}>
+                </c-custom-select>
+            </div>
+        </div>
+        <div>
+            <template if:true={showLeadRound}>
+                <c-label-wrapper>If yes, do you prefer to lead rounds? *</c-label-wrapper>
+                <c-custom-select options={yesNoOptions} value={formData.leadRounds} data-field="leadRounds"
+                    onselect={handleSelect}>
+                </c-custom-select>
+            </template>
+            <div class="child">
+                <c-label-wrapper>First-time founder or serial entrepreneur?</c-label-wrapper>
+                <c-custom-select options={founderOptions} value={formData.founderType} data-field="founderType"
+                    onselect={handleSelect}>
+                </c-custom-select>
+            </div>
+            <!-- ADD THIS BLOCK immediately after the above div -->
+<template if:true={isOtherFounderType}>
+    <div class="child">
+        <c-label-wrapper required="true">Specify other types of founders</c-label-wrapper>
+        <c-input-wrapper type="text" value={formData.otherFounderType} data-field="otherFounderType"
+            onvaluechange={handleChange} placeholder="Describe the founder type...">
+        </c-input-wrapper>
+    </div>
+</template>
+            <div class="child">
+                <c-label-wrapper>Are you open to follow-on funding?</c-label-wrapper>
+                <c-custom-select options={yesNoOptions} value={formData.followOn} data-field="followOn"
+                    onselect={handleSelect}>
+                </c-custom-select>
+            </div>
+        </div>
+        <!-- Active Funds Section -->
+        <h3 class="section-title">Details about Active Funds *</h3>
+        <template for:each={activeFunds} for:item="fund" for:index="index">
+            <div key={fund.id} class="fund-block">
+                <div>
+                    <div class="child">
+                        <c-label-wrapper>Description of Fund *</c-label-wrapper>
+                        <c-input-wrapper type="textarea" value={fund.description} data-field="description"
+                            data-index={index} onvaluechange={handleFundChange}>
+                        </c-input-wrapper>
+                    </div>
+                    <div class="child">
+                        <c-label-wrapper>Fund Size</c-label-wrapper>
+                        <c-input-wrapper type="number" value={fund.size} data-field="size" data-index={index}
+                            onvaluechange={handleFundChange}>
+                        </c-input-wrapper>
+                    </div>
+                </div>
+                <div>
+                    <div class="child">
+                        <c-label-wrapper>Average Cheque Size</c-label-wrapper>
+                        <c-input-wrapper type="number" value={fund.avgCheque} data-field="avgCheque" data-index={index}
+                            onvaluechange={handleFundChange}>
+                        </c-input-wrapper>
+                    </div>
+                    <div class="child">
+                        <c-label-wrapper>Requirements List *</c-label-wrapper>
+                        <c-input-wrapper type="file" data-field="requirements"
+                            data-index={index} onvaluechange={handleFundFile}>
+                        </c-input-wrapper>
+                    </div>
+                </div>
+                <div>
+                    <div class="child">
+                        <c-label-wrapper>Where in Startup Lifecycle? *</c-label-wrapper>
+                        <c-custom-select options={lifecycleOptions} value={fund.lifecycle} data-field="lifecycle"
+                            data-index={index} onselect={handleFundSelect}>
+                        </c-custom-select>
+                    </div>
+                    <div class="child">
+                        <c-label-wrapper>Focus of Fund (Domain 3) *</c-label-wrapper>
+                        <c-custom-select options={domainOptions} value={fund.domains} data-field="domains"
+                            data-index={index} onvaluechange={handleFundMultiSelect}>
+                        </c-custom-select>
+                    </div>
+                </div>
+                <div>
+                    <div class="child">
+                        <c-label-wrapper>Country(ies) of Investment *</c-label-wrapper>
+                        <c-custom-select label="" options={countryOptions} value={fund.countries} data-field="countries"
+                            data-index={index} onvaluechange={handleFundMultiSelect}>
+                        </c-custom-select>
+                    </div>
+                    <div class="child">
+
+                        <c-label-wrapper>Preferred Deal Size *</c-label-wrapper>
+                        <c-input-wrapper label="" type="number" value={fund.dealSize} data-field="dealSize"
+                            data-index={index} onvaluechange={handleFundChange}>
+                        </c-input-wrapper>
+                    </div>
+                </div>
+                <div>
+                    <div class="child">
+                        <c-label-wrapper>Geography Focus</c-label-wrapper>
+                        <c-input-wrapper type="text" value={fund.geoFocus} data-field="geoFocus" data-index={index}
+                            onvaluechange={handleFundChange}>
+                        </c-input-wrapper>
+                    </div>
+                    <div class="child">
+                        <c-label-wrapper>Inviting other investors? *</c-label-wrapper>
+                        <c-custom-select options={yesNoOptions} value={fund.inviteInvestors}
+                            data-field="inviteInvestors" data-index={index} onselect={handleFundSelect}>
+                        </c-custom-select>
+                    </div>
+                </div>
+                <div>
+                    <div class="child">
+                        <c-label-wrapper>Deal Type</c-label-wrapper>
+                        <c-input-wrapper value={fund.dealType} data-field="dealType" data-index={index}
+                            onvaluechange={handleFundChange}>
+                        </c-input-wrapper>
+                    </div>
+                    <div class="child">
+
+                        <c-label-wrapper>Link for startups to apply for fund *</c-label-wrapper>
+                        <c-input-wrapper type="url" value={fund.applyLink} data-field="applyLink" data-index={index}
+                            onvaluechange={handleFundChange}>
+                        </c-input-wrapper>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <div class="actions">
+            <c-button-wrapper variant="secondary" onclick={handleBack}>Back</c-button-wrapper>
+            <c-button-wrapper variant="primary" onclick={handleAddFund}>Add More</c-button-wrapper>
+        </div>
+    </div>
+</template>

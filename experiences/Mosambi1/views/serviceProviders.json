@@ -1,0 +1,82 @@
+{
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "componentName" : "siteforce:dynamicLayout",
+  "dataProviders" : [ ],
+  "id" : "92388379-a4ca-49a4-bdbc-c12aa15c7457",
+  "label" : "Service Providers",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "background" : "background: rgba(0,0,0,0)",
+        "backgroundOverlay" : "rgba(0,0,0,0.5)",
+        "contentAreaWidth" : 100,
+        "sectionConfig" : {
+          "UUID" : "30cf64af-2f63-41ad-93e4-8a10833b90bf",
+          "columns" : [ {
+            "UUID" : "c1e73d3e-004c-4cec-87a9-e9559e5b7249",
+            "columnKey" : "1",
+            "columnName" : "Column 1",
+            "columnWidth" : "12",
+            "seedComponents" : [ ]
+          } ]
+        },
+        "sectionHeight" : 300
+      },
+      "componentName" : "forceCommunity:section",
+      "id" : "30cf64af-2f63-41ad-93e4-8a10833b90bf",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : { },
+          "componentName" : "c:discovery",
+          "id" : "6bb42adb-037c-4d3f-9963-dd1a5012f9f9",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        }, {
+          "componentAttributes" : {
+            "clientVersion" : "WebV1",
+            "deploymentName" : "Service_Deployment",
+            "hideChatButtonOnLoad" : "Default",
+            "isExpSiteAuthMode" : false,
+            "scrtUrl" : "https://climatecollectivefoundation.my.salesforce-scrt.com",
+            "siteEndpoint" : "https://climatecollectivefoundation.my.site.com/ESWServiceDeployment1774350183544"
+          },
+          "componentName" : "experience_messaging:embeddedMessaging",
+          "id" : "aa774530-927c-44ee-963e-4ad60a44ab25",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "c1e73d3e-004c-4cec-87a9-e9559e5b7249",
+        "regionLabel" : "Column 1",
+        "regionName" : "1",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "1479e773-52bb-4e48-bc13-5627ed4de83b",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Discovery Hub"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "e64d1ed8-047b-4356-9395-9867f15099af",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "56583d08-45ea-438c-a870-40946bbdb0ba",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-service-providers"
+}

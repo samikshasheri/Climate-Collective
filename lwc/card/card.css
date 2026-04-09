@@ -1,0 +1,60 @@
+@import 'c/cssUtility';
+
+:host {
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+ 
+/* === Base Card === */
+.card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    border: 1px solid #B2DB0D;
+    color: hsl(var(--card-foreground));
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* === Header === */
+.card-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem; 
+    padding: 1.5rem; 
+}
+ 
+/* === Title === */
+.card-header h3 {
+    font-size: 1.5rem; 
+    font-weight: 600; 
+    line-height: 1.25; 
+    letter-spacing: -0.015em; 
+    margin: 0;
+}
+ 
+/* === Description === */
+.card-header p {
+    font-size: 0.875rem; 
+    color: hsl(var(--muted-foreground));
+}
+ 
+/* === Content === */
+.card-content {
+    padding: 1.5rem;
+    padding-top: 0;
+}
+ 
+/* === Footer === */
+.card-footer {
+    display: flex;
+    align-items: center;
+}
+@media(max-width: 576px){
+    .card-p-0{
+        padding: 0%;
+    }
+    .card-content {
+        padding: 15px;
+    }
+}

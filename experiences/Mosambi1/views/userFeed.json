@@ -1,0 +1,55 @@
+{
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "b46e0415-db04-4115-817a-d5087d60a3b6",
+  "label" : "UserFeed",
+  "regions" : [ {
+    "id" : "a32b61cb-b4f0-495b-a940-fdc49f9b37eb",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "canChangeSorting" : true,
+        "defaultFilter" : "",
+        "defaultSortOrderHomeFeed" : "Relevance",
+        "defaultSortOrderTopicsFeed" : "Relevance",
+        "feedDesign" : "DEFAULT",
+        "hasFeedSearch" : true,
+        "subjectId" : "{!recordId}",
+        "type" : "UserProfile"
+      },
+      "componentName" : "forceCommunity:forceCommunityFeed",
+      "id" : "ed6f14a7-c105-4529-be38-a48e71e9d471",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "0c746d24-1d6e-46d3-8a23-612379cf6e41",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "81c51315-1a69-45f8-a194-426016996293",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "My Feed"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "fc475394-d69a-404f-9f19-f7d57afd81d4",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "2010deb1-da1e-4a78-a6cd-dc9173bdfd59",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-userfeed"
+}

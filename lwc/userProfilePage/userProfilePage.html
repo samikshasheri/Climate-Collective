@@ -1,0 +1,16 @@
+<template>
+    <div>
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+        </template>
+        <template if:false={isLoading}>
+            <template if:false={isOrg}>
+                <c-user-profile-details></c-user-profile-details>
+                <c-user-basic></c-user-basic>
+            </template>
+            <template if:true={isOrg}>
+                <c-organization-page></c-organization-page>
+            </template>
+        </template>
+    </div>
+</template>

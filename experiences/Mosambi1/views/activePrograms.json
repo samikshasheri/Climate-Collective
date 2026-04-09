@@ -1,0 +1,61 @@
+{
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "9fe9c152-0b4c-4abe-9ec4-8002fddec87b",
+  "label" : "Active Programs",
+  "regions" : [ {
+    "id" : "02d5c5f8-ed1d-4553-845a-f8454a66206e",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : { },
+      "componentName" : "c:activePrograms",
+      "id" : "49e798a7-ead7-4cf2-bf10-868d970d4b70",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "c3672aec-d65d-40e0-ade6-7eb642fd69ed",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "clientVersion" : "WebV1",
+        "deploymentName" : "Service_Deployment",
+        "hideChatButtonOnLoad" : "Default",
+        "isExpSiteAuthMode" : false,
+        "scrtUrl" : "https://climatecollectivefoundation.my.salesforce-scrt.com",
+        "siteEndpoint" : "https://climatecollectivefoundation.my.site.com/ESWServiceDeployment1774350183544"
+      },
+      "componentName" : "experience_messaging:embeddedMessaging",
+      "id" : "b58a2b7b-2ad6-4a3e-a163-91ac09cfa838",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "b7900366-a093-4a70-8626-12d5ed85eb5e",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Active Programs"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "32009383-aa3f-4e38-bb6a-d53bd75610c7",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "cc35ca22-09b8-45f4-b7f6-afcb4ac7722a",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-active-programs"
+}

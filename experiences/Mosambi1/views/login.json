@@ -1,0 +1,69 @@
+{
+  "appPageId" : "fef3f911-1d16-41a8-b588-c87bb1273f44",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "6fb6e3e9-1aac-4d87-b3cc-a75b58988cf8",
+  "label" : "Login",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "forgotPasswordLabel" : "Forgot your password?",
+        "forgotPasswordUrl" : "/ForgotPassword",
+        "loginButtonLabel" : "Log in",
+        "passwordLabel" : "Password",
+        "selfRegisterLabel" : "Register Now?",
+        "selfRegisterUrl" : "/SelfRegister",
+        "startUrl" : "",
+        "usernameLabel" : "Username"
+      },
+      "componentName" : "salesforceIdentity:loginForm2",
+      "id" : "c4cf82af-b06c-4c75-9a8a-f969b85d7402",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "412dc767-67f0-467f-afe0-de956c847c3b",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "Description",
+        "title" : "Login"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "fdfd454a-14ae-4086-b6fe-ac8160e9d2d2",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "b9a2c371-2655-4b95-b46e-90759e259ffd",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "richTextValue" : "<p style=\"text-align: center;\">&nbsp;<a href=\"/mosambi/s/\" rel=\"noopener noreferrer\" target=\"_self\"><img class=\"sfdcCbImage\" alt=\"\" src=\"{!contentAsset.mosambiLogo.1}\" style=\"width: 237.694px; height: 47.8194px;\"></a></p>"
+      },
+      "componentName" : "forceCommunity:richTextInline",
+      "id" : "008454a0-ca39-4425-8608-5f85b85d9416",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "fe7f2554-4bd8-47a8-86ff-88c33d9b0da1",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "id" : "edef627f-373c-4e94-9d0a-0c60728b2531",
+    "regionName" : "sidebar",
+    "type" : "region"
+  }, {
+    "id" : "cbe12cd0-fe73-48fe-b9c7-358caec2ae29",
+    "regionName" : "footer",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Login",
+  "type" : "view",
+  "viewType" : "login-home"
+}

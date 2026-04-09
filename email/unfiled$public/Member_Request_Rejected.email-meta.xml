@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <name>Member Request Rejected</name>
+    <style>none</style>
+    <subject>Your Membership Request Has Been Declined</subject>
+    <textOnly>Membership Request Declined
+
+Hi {!Member__c.User__r.Name},
+
+We regret to inform you that your membership request to the team {!Member__c.Teams__r.Name} has been declined.
+
+Reason: {!Member__c.Approval_Comment__c}
+You may reach out to our support team for clarification or future application.
+
+Contact Support</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

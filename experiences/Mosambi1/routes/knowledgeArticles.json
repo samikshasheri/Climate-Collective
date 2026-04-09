@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "a245e574-820e-48e5-bb56-29c997d116de",
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "configurationTags" : [ ],
+  "devName" : "knowledge_articles__c",
+  "id" : "f7b96738-96e6-448f-9162-d749232a5c6f",
+  "label" : "Knowledge Articles",
+  "pageAccess" : "UseParent",
+  "routeType" : "custom-knowledge-articles",
+  "type" : "route",
+  "urlPrefix" : "knowledge-articles"
+}

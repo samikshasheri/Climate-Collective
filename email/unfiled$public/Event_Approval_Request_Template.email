@@ -1,0 +1,73 @@
+<html>
+  <body style="margin:0; padding:0; background-color:#f4f6f9; font-family:Arial, Helvetica, sans-serif;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#f4f6f9; padding:20px 0;">
+      <tr>
+        <td align="center">
+          <table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="background-color:#ffffff; border-radius:8px; padding:0; border:1px solid #e0e0e0;">
+            
+            <!-- Title -->
+            <tr>
+              <td align="center" style="font-size:20px; font-weight:bold; color:#333333; padding:20px 30px 10px;">
+                Approval Request
+              </td>
+            </tr>
+            
+            <!-- Greeting -->
+            <tr>
+              <td style="font-size:15px; color:#444444; line-height:1.6; padding:0 30px 20px;">
+                Hi <b>{!ApprovalRequest.Process_Approver}</b>,<br/><br/>
+                A new approval request from the Mosambi event requires your attention.
+              </td>
+              <br/>
+              <tr>
+              <td style="font-size:15px; color:#444444; line-height:1.6; padding:0 30px 20px;">
+                     Here are the details:
+              </td>
+              </tr>
+            <!-- Details Table -->
+            <tr>
+              <td style="padding:0 30px;">
+                <table width="100%" cellspacing="0" cellpadding="8" border="0" style="font-size:14px; color:#333333; border-collapse:collapse;">
+                  <tr style="background-color:#f9fafb;">
+                    <td width="35%"><b>Requested By</b></td>
+                    <td>{!Mosambi_Events__c.OwnerFullName}</td>
+                  </tr>
+                  <tr>
+                    <td><b>Date Submitted</b></td>
+                    <td>{!Today}</td>
+                  </tr>
+                  <tr>
+                    <td><b>Event Access Requested For</b></td>
+                    <td>{!Mosambi_Events__c.Name}</td>
+                  </tr>
+                  <tr>
+                    <td><b>Event Description</b></td>
+                    <td>{!Mosambi_Events__c.Description__c}</td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <!-- CTA Button -->
+            <tr>
+              <td align="center" style="padding:30px;">
+                <a href="{!ApprovalRequest.External_URL}" 
+                   style="background-color:#004080; color:#ffffff; text-decoration:none; font-size:15px; font-weight:bold; padding:12px 24px; border-radius:6px; display:inline-block;">
+                  Review & Take Action
+                </a>
+              </td>
+            </tr>
+
+            <!-- Footer -->
+            <tr>
+              <td style="font-size:13px; color:#888888; text-align:center; padding:20px; border-top:1px solid #eeeeee; line-height:1.5;">
+                Thank you for your quick response.<br/>
+                Mosambi Approvals Team
+              </td>
+            </tr>
+
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

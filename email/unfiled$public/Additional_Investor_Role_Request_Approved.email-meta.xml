@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <name>Additional Investor Role Request Approved</name>
+    <style>none</style>
+    <subject>Your Additional Investor Role Request Has Been Approved</subject>
+    <textOnly>Dear {!Role__c.OwnerFullName},
+
+We are pleased to inform you that your request for an additional investor role has been approved.
+
+Approval Details
+
+User Name
+{!Role__c.OwnerFullName}
+New Additional Role Assigned
+{!Role__c.Community_Identity__c}
+Status
+✓ Approved
+
+You can now access the platform with the newly assigned role and proceed with the relevant activities.
+
+Best Regards,
+
+Mosambi Team</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

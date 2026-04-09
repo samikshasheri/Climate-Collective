@@ -1,0 +1,304 @@
+@import 'c/cssUtility';
+
+:host {
+    --fg: hsl(var(--foreground));
+    --muted-fg: hsl(var(--muted-foreground));
+    --card-fg: hsl(var(--card-foreground));
+    --primary: hsl(var(--primary));
+    --radius: var(--radius);
+    overflow-x: hidden;
+    position: relative;
+}
+
+c-card{
+    margin-top: 60px;
+    display: block;
+}
+
+/* general spacing helpers used in template */
+.space-y {
+    display: block;
+}
+
+.space-y>*+* {
+    margin-top: 2rem;
+}
+
+/* Header */
+.header {
+    padding-bottom: 0.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin: 0;
+    color: var(--card-fg);
+}
+
+.subtitle {
+    margin: 0.25rem 0 0 0;
+    font-size: 0.875rem;
+    color: var(--muted-fg);
+}
+
+/* Section */
+.section {
+    margin: 0;
+}
+
+.section+.section {
+    margin-top: 0.75rem;
+}
+
+.section-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 0.75rem 0;
+    color: var(--card-fg);
+}
+
+/* Grid helpers */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+
+.grid-1 {
+    grid-template-columns: 1fr;
+}
+
+.gap {
+    gap: 1.25rem;
+}
+
+.field.full-col {
+    grid-column: 1 / -1;
+}
+
+/* Label & value */
+.label {
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0 0 0.5rem 0;
+    color: var(--fg);
+}
+
+.domainfield {
+    margin-top: 12px;
+}
+.domainfield .label {
+    margin-top: 12px;
+    margin-bottom: 12px !important;
+}
+
+.value {
+    font-size: 13px;
+    color: var(--muted-fg);
+    margin: 0;
+    line-height: 1.25rem;
+    font-weight: 400;
+}
+
+.description {
+    line-height: 1.5;
+}
+
+/* Inline boolean style (for "Currently working here?" etc.) */
+.inline-boolean {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.inline-boolean .label {
+    margin: 0;
+}
+
+/* Badges container */
+.badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.badge-wrap {
+    display: inline-flex;
+    margin-bottom: 10px;
+    margin-right: 10px;
+}
+
+/* Link styling (uses primary token) */
+.link,
+.link-anchor {
+    color: var(--primary);
+    text-decoration: none;
+    font-size: 0.875rem;
+    word-break: break-all;
+}
+
+.link:hover,
+.link-anchor:hover {
+    text-decoration: underline;
+}
+
+/* Footer placeholder */
+.footer {
+    padding-top: 0.5rem;
+}
+
+.checkbox {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.text-area {
+    width: 100%;
+}
+
+.modal-form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.domainfield {
+    margin-top: 10px;
+}
+
+
+.model-form {
+    padding-right: 12px;
+}
+
+@media screen and (max-width: 767px) {
+
+    .header,
+    .header-btn {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .modal-form {
+        display: block;
+    }
+
+    .header{
+        gap: 8px;
+    }
+
+    .header-btn, c-button-wrapper, c-add-addtional-role {
+        width: 100%;
+    }
+
+    form > div {
+        display: block;
+        width: 100%;
+        margin: 10px 0;
+    }
+
+    form > div > div {
+        width: 100%;
+    }
+
+    .badges {
+        gap: 0;
+    }
+
+    .model-form {
+        padding-right: 8px;
+    }
+}
+
+/* Responsive behavior: md ~ 768px */
+@media screen and (min-width: 768px) {
+    .modal-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 40px 31px;
+    }
+    .grid-md-2 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid-md-3 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .md-col-span-2 {
+        grid-column: span 2;
+    }
+
+    .field.inline-boolean.md-col-span-2 {
+        grid-column: span 2;
+    }
+
+    form>div {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 30px;
+        width: 100%;
+        margin: 20px 0px;
+    }
+
+    form>div>div {
+        width: 50%;
+    }
+
+    form>div .text-area {
+        width: 100%;
+        gap: 10px;
+    }
+}
+
+/* Small visual polish for card content spacing */
+.content {
+    padding-top: 0.25rem;
+}
+
+/* Ensure the c-card content area uses our token for text color */
+:host ::slotted(*) {
+    color: var(--card-fg);
+}
+
+@media screen and (max-width: 480px) {
+
+    .inline-boolean {
+        margin-top: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .checkbox {
+        gap: 10px;
+        margin-top: 12px;
+    }
+
+    .field {
+        margin-bottom: 0.75rem;
+    }
+
+    .label {
+        margin-bottom: 0.4rem;
+    }
+
+    .designation-field{
+        margin-top: 1rem;
+    }
+
+    form > div > div + div {
+        margin-top: 1rem;
+    }
+}

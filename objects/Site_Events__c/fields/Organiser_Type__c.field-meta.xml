@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Organiser_Type__c</fullName>
+    <label>Organiser Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Venture Capital or Investor</fullName>
+                <default>false</default>
+                <label>Venture Capital or Investor</label>
+            </value>
+            <value>
+                <fullName>Corporate or Industry Body</fullName>
+                <default>false</default>
+                <label>Corporate or Industry Body</label>
+            </value>
+            <value>
+                <fullName>Foundation or Philanthropist</fullName>
+                <default>false</default>
+                <label>Foundation or Philanthropist</label>
+            </value>
+            <value>
+                <fullName>Development Financial Institution</fullName>
+                <default>false</default>
+                <label>Development Financial Institution</label>
+            </value>
+            <value>
+                <fullName>Government Ministry or Department or Nodal Agency</fullName>
+                <default>false</default>
+                <label>Government Ministry or Department or Nodal Agency</label>
+            </value>
+            <value>
+                <fullName>Multilateral Organization</fullName>
+                <default>false</default>
+                <label>Multilateral Organization</label>
+            </value>
+            <value>
+                <fullName>Think Tank or Research Organization</fullName>
+                <default>false</default>
+                <label>Think Tank or Research Organization</label>
+            </value>
+            <value>
+                <fullName>Startup Accelerator or Incubator or ESO</fullName>
+                <default>false</default>
+                <label>Startup Accelerator or Incubator or ESO</label>
+            </value>
+            <value>
+                <fullName>Non-Government Organization (NGO)</fullName>
+                <default>false</default>
+                <label>Non-Government Organization (NGO)</label>
+            </value>
+            <value>
+                <fullName>Academia</fullName>
+                <default>false</default>
+                <label>Academia</label>
+            </value>
+            <value>
+                <fullName>Startup</fullName>
+                <default>false</default>
+                <label>Startup</label>
+            </value>
+            <value>
+                <fullName>Media &amp; Publication</fullName>
+                <default>false</default>
+                <label>Media &amp; Publication</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

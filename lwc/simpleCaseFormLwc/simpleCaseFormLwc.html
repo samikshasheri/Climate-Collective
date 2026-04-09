@@ -1,0 +1,134 @@
+<template>
+    <div class="page-wrapper">
+
+        <!-- LEFT PANEL -->
+        <div class="left-panel">
+            <div class="left-overlay">
+                <div class="left-content">
+                    <div class="get-in-touch">Get in touch</div>
+                    <div class="sub-text">We usually respond within one business day.</div>
+
+                    <div class="contact-list">
+                        <div class="contact-row">
+                            <div class="icon">✉️</div>
+                            <div class="meta">
+                                <div class="meta-label">EMAIL</div>
+                                <div class="meta-value">
+                                    <a href={supportEmailHref} class="contact-link">
+                                        {supportEmail}
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="contact-row">
+                            <div class="icon">📞</div>
+                            <div class="meta">
+                                <div class="meta-label">PHONE</div>
+                                <div class="meta-value">{supportPhone}</div>
+                            </div>
+                        </div>
+
+                        <div class="contact-row">
+                            <div class="icon">🕒</div>
+                            <div class="meta">
+                                <div class="meta-label">HOURS</div>
+                                <div class="meta-value">Mon–Fri, 10:00–18:00 IST</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT: FORM -->
+        <div class="right-panel">
+            <div class="form-card">
+                <header class="form-header">
+                    <h1>Support Form</h1>
+                </header>
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label class="field-label">Full Name <span class="req">*</span></label>
+                        <input class={fullNameClass} type="text" value={fullName} oninput={handleFullNameChange}
+                            readonly={isFullNameReadOnly} />
+                        <template if:true={errors.fullName}>
+                            <div class="error-text">{errors.fullName}</div>
+                        </template>
+                    </div>
+
+                    <div class="field">
+                        <label class="field-label">Email <span class="req">*</span></label>
+                        <input class={emailClass} type="email" value={email} oninput={handleEmailChange}
+                            readonly={isEmailReadOnly} />
+                        <template if:true={errors.email}>
+                            <div class="error-text">{errors.email}</div>
+                        </template>
+                    </div>
+
+                    <div class="field">
+                        <label class="field-label">Phone Number <span class="req">*</span></label>
+                        <input class={phoneClass} type="tel" value={phone} oninput={handlePhoneChange}
+                            readonly={isPhoneReadOnly} />
+                        <template if:true={errors.phone}>
+                            <div class="error-text">{errors.phone}</div>
+                        </template>
+                    </div>
+
+                    <div class="field">
+                        <label class="field-label">Type <span class="req">*</span></label>
+
+                        <div class={typeDropdownClass} tabindex="0" onclick={handleDropdownClick}>
+                            <span class={typeValueClass}>
+                                {selectedTypeLabel}
+                            </span>
+                            <span class="dropdown-arrow"></span>
+                        </div>
+
+                        <template if:true={isTypeOpen}>
+                            <ul class="dropdown-list" onclick={stopPropagation}>
+                                <template for:each={typeOptions} for:item="opt">
+                                    <li key={opt.value} class="dropdown-item" onclick={selectType}
+                                        data-value={opt.value}>
+                                        {opt.label}
+                                    </li>
+                                </template>
+                            </ul>
+                        </template>
+
+                        <template if:true={errors.caseType}>
+                            <div class="error-text">{errors.caseType}</div>
+                        </template>
+                    </div>
+
+                    <div class="field full">
+                        <label class="field-label">Subject <span class="req">*</span></label>
+                        <input class={subjectClass} type="text" value={subject} oninput={handleSubjectChange} />
+                        <template if:true={errors.subject}>
+                            <div class="error-text">{errors.subject}</div>
+                        </template>
+                    </div>
+
+                    <div class="field full">
+                        <label class="field-label">Comment <span class="req">*</span></label>
+                        <textarea class={descriptionClass} value={description} oninput={handleDescriptionChange}
+                            key={descriptionKey}></textarea>
+                        <template if:true={errors.description}>
+                            <div class="error-text">{errors.description}</div>
+                        </template>
+                    </div>
+
+                    <div class="field action-col">
+                        <button class="submit-btn" onclick={handleSubmit} disabled={isSubmitting}>
+                            {buttonLabel}
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</template>

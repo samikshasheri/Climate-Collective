@@ -1,0 +1,57 @@
+<template>
+    
+    <c-dialog
+        is-open={isOpen}
+        show-close-button={isOpen}
+        close-on-overlay-click={isOpen}
+        onclose={handleClose}
+        width="mdScreen"
+    >
+        <c-dialog-header>
+            <c-dialog-title>
+                {headerTitle}
+            </c-dialog-title>
+        </c-dialog-header>
+
+        <div class="modal-body">
+
+            <div class="form-group">
+                <c-label-wrapper required="true">Rating</c-label-wrapper>
+                <c-input-wrapper
+                    type="number"
+                    name="rating"
+                    value={formData.rating}
+                    onchange={handleRatingChange}
+                    placeholder="Rating from 1 to 5"
+                    min="1"
+                    max="5"
+                ></c-input-wrapper>
+            </div>
+
+            <!-- Review Text -->
+            <div class="form-group">
+                <c-label-wrapper required="true">Review</c-label-wrapper>
+                <c-textarea-wrapper
+                    name="reviewText"
+                    value={formData.reviewText}
+                    onchange={handleReviewTextChange}
+                    placeholder="Write your review..."
+                    rows="4"
+                    disabled={isSaving}
+                ></c-textarea-wrapper>
+            </div>
+        </div>
+
+        <c-dialog-footer>
+            <c-button-wrapper variant="outline" onclick={closeDialog} disabled={isSaving}>
+                Cancel
+            </c-button-wrapper>
+            <c-button-wrapper onclick={handleSave} disabled={isSaveDisabled}>
+                Save
+            </c-button-wrapper>
+        </c-dialog-footer>
+    </c-dialog>
+    <template if:true={isLoading}>
+        <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+    </template>
+</template>

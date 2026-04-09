@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Net_worth_more_than_2_Cr__c</fullName>
+    <defaultValue>false</defaultValue>
+    <label>Networth 2Cr plus-excl.primary residence</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Checkbox</type>
+</CustomField>

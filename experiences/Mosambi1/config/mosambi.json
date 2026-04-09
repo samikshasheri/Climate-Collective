@@ -1,0 +1,16 @@
+{
+  "forgotPasswordRouteId" : "e8950f3c-421e-4ad6-a137-099cd5459288",
+  "isAvailableToGuests" : true,
+  "isFilteredComponentsView" : true,
+  "isProgressiveRenderingEnabled" : true,
+  "loginAppPageId" : "fef3f911-1d16-41a8-b588-c87bb1273f44",
+  "mainAppPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "preferredDomain" : "none",
+  "selfRegistrationRouteId" : "c0173c07-f300-484f-99f2-319e16de4811",
+  "trustedSitesForIFrame" : [ {
+    "id" : "e0732ae4-23a3-4345-8c0d-15953594980a",
+    "trustedDomainsForInlineFrames" : [ ],
+    "type" : "trustedSitesForIFrame"
+  } ],
+  "type" : "site"
+}

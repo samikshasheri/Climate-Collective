@@ -1,0 +1,71 @@
+@import "c/cssUtility";
+
+/* ================= LOADER FIX ================= */
+:host {
+    position: relative;
+}
+
+/* Overlay wrapper that sits over the entire screen */
+.spinner-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.15);
+    pointer-events: all;
+}
+
+/* Reset the spinner itself — let the overlay handle positioning */
+.spinner-overlay lightning-spinner {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
+    width: auto !important;
+    height: auto !important;
+    contain: none !important;
+}
+
+.modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.star-container {
+    display: flex;
+    gap: 0.25rem;
+}
+
+.star-button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.star-icon {
+    width: 24px;
+    height: 24px;
+    transition: transform 0.2s;
+}
+
+.star-button:hover .star-icon {
+    transform: scale(1.2);
+}
+
+.rating-text {
+    font-size: 0.75rem;
+    color: #6b7280;
+}

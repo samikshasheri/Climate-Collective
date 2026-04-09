@@ -1,0 +1,258 @@
+<template>
+    <c-dialog is-open={isOpen} show-close-button={isOpen} close-on-overlay-click={isOpen} onclose={handleClose}
+        width="mdScreen">
+
+        <!-- ═══ STEP 1: Select Record Type ═══ -->
+        <template if:true={isStepOne}>
+            <c-dialog-header>
+                <c-dialog-title>New Fundraising</c-dialog-title>
+            </c-dialog-header>
+            <div class="rt-body">
+                <p class="rt-subtitle">Select an option to continue</p>
+                <div class="radio-options">
+                    <!-- ── CHANGE 2: currentRadioClass now includes radio-option-disabled when toggle is OFF ── -->
+                    <label class={currentRadioClass} onclick={selectCurrent}>
+                        <div class="radio-left">
+                            <div class="radio-circle">
+                                <template if:true={isCurrentSelected}>
+                                    <div class="radio-dot"></div>
+                                </template>
+                            </div>
+                        </div>
+                        <div class="radio-content">
+                           <p class="radio-title">Current Funding</p>
+                           <span class="radio-desc">For active/ongoing fundraising</span>
+                        </div>
+                    </label>
+                    <!-- ── CHANGE 2: previousRadioClass now includes radio-option-disabled when toggle is ON ── -->
+                    <label class={previousRadioClass} onclick={selectPrevious}>
+                        <div class="radio-left">
+                            <div class="radio-circle">
+                                <template if:true={isPreviousSelected}>
+                                    <div class="radio-dot"></div>
+                                </template>
+                            </div>
+                        </div>
+                        <div class="radio-content">
+                            <p class="radio-title">Previous Funding</p>
+                            <span class="radio-desc">For past fundraising</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+            <c-dialog-footer>
+                <div class="footer-layout">
+                    <div class="footer-left"></div>
+                    <div class="footer-right">
+                        <c-button-wrapper variant="outline" onclick={handleClose}>Cancel</c-button-wrapper>
+                        <c-button-wrapper onclick={goToStepTwo} disabled={isNextDisabled}>Next</c-button-wrapper>
+                    </div>
+                </div>
+            </c-dialog-footer>
+        </template>
+        <!-- ═══ END STEP 1 ═══ -->
+
+        <!-- ═══ STEP 2: Form ═══ -->
+        <template if:true={isStepTwo}>
+            <c-dialog-header>
+                <c-dialog-title>Add {selectedRecordTypeLabel} Information</c-dialog-title>
+            </c-dialog-header>
+
+            <!-- ── CURRENT FUNDING RT FIELDS ── -->
+            <template if:true={isCurrentSelected}>
+                <form class="form-grid">
+                    <!-- Amount of Funds -->
+                    <div>
+                        <c-label-wrapper required="true">Amount of Funds</c-label-wrapper>
+                        <c-input-wrapper type="number" name="amountOfFunds" value={formData.amountOfFunds}
+                            placeholder="e.g., 2000000" onchange={handleInputChange} validate-on-change="true">
+                        </c-input-wrapper>
+                    </div>
+                    <!-- Data As On -->
+                    <div>
+                        <c-label-wrapper required="true">Data As On</c-label-wrapper>
+                    <c-input-wrapper type="date" value={formData.dataAsOn} name="dataAsOn"
+                        placeholder="mm/dd/yyyy" onchange={handleInputChange} 
+                        onblur={handleInputChange} validate-on-change="true">
+                    </c-input-wrapper>
+                    </div>
+                    <!-- Name of Investor/Org -->
+                    <div>
+                        <c-label-wrapper required="true">Name of Investor/Org</c-label-wrapper>
+                        <c-input-wrapper type="text" name="nameOfInvestorOrg" value={formData.nameOfInvestorOrg}
+                            placeholder="Enter investor or org name" onchange={handleInputChange} validate-on-change="true">
+                        </c-input-wrapper>
+                    </div>
+                    <!-- Round -->
+                    <div>
+                        <c-label-wrapper required="true">Round</c-label-wrapper>
+                        <c-custom-select name="round" value={formData.round} options={roundOptions}
+                            onselect={handleSelectChange}>
+                        </c-custom-select>
+                    </div>
+                    <!-- Type of Fund -->
+                    <div>
+                        <c-label-wrapper class="grid-full-width" required="true">Type of Fund</c-label-wrapper>
+                        <c-multi-select-dropdown name="typeOfFund" value={formData.typeOfFund} options={typeOfFundOptions}
+                            onselect={handleSelectChange}>
+                        </c-multi-select-dropdown>
+                    </div>
+                    <template if:true={showOtherFunds}>
+                        <div class="grid-full-width">
+                            <c-label-wrapper required="true">Other Funds</c-label-wrapper>
+                            <c-textarea-wrapper value={formData.otherFunds} name="otherFunds" onchange={handleInputChange}
+                                custom-validation-type="LONG_TEXT" validate-on-blur="true">
+                            </c-textarea-wrapper>
+                        </div>
+                    </template>
+                    <!-- Fundraising Deck -->
+                    <div>
+                        <c-label-wrapper>Fundraising Deck</c-label-wrapper>
+                        <c-input-wrapper type="file" name="fundraisingDeck" onchange={handleFileChange}
+                            accept=".pdf, .docx, .xlsx, .xls, .ppt, .pptx">
+                        </c-input-wrapper>
+                    </div>
+                    <!-- Cap Table -->
+                    <div>
+                        <c-label-wrapper>Cap Table</c-label-wrapper>
+                        <c-input-wrapper type="file" name="capTable" onchange={handleFileChange}
+                            accept=".pdf, .docx, .xlsx, .xls, .ppt, .pptx">
+                        </c-input-wrapper>
+                    </div>
+                    <!-- Debt Table -->
+                    <div>
+                        <c-label-wrapper>Debt Table</c-label-wrapper>
+                        <c-input-wrapper type="file" name="debtTable" onchange={handleFileChange}
+                            accept=".pdf, .docx, .xlsx, .xls, .ppt, .pptx">
+                        </c-input-wrapper>
+                    </div>
+                    <!-- Financial Projections -->
+                    <div>
+                        <c-label-wrapper>Financial Projections</c-label-wrapper>
+                        <c-input-wrapper type="file" name="financialProjections" onchange={handleFileChange}
+                            accept=".pdf, .docx, .xlsx, .xls, .ppt, .pptx">
+                        </c-input-wrapper>
+                    </div>
+                    <!-- Due Diligence Docs -->
+                    <div>
+                        <c-label-wrapper>Due Diligence Docs</c-label-wrapper>
+                        <c-input-wrapper type="file" name="dueDiligenceDocs" onchange={handleFileChange}
+                            accept=".pdf, .docx, .xlsx, .xls, .ppt, .pptx">
+                        </c-input-wrapper>
+                    </div>
+                    <!-- Founders -->
+                    <div>
+                        <c-label-wrapper>Founders</c-label-wrapper>
+                        <c-input-wrapper type="file" name="founders" onchange={handleFileChange}
+                            accept=".pdf, .docx, .xlsx, .xls, .ppt, .pptx">
+                        </c-input-wrapper>
+                    </div>
+                    <!-- Financials -->
+                    <div>
+                        <c-label-wrapper>Financials</c-label-wrapper>
+                        <c-input-wrapper type="file" name="financials" onchange={handleFileChange}
+                            accept=".pdf, .docx, .xlsx, .xls, .ppt, .pptx">
+                        </c-input-wrapper>
+                    </div>
+                    <!-- Company -->
+                    <div>
+                        <c-label-wrapper>Company</c-label-wrapper>
+                        <c-input-wrapper type="file" name="company" onchange={handleFileChange}
+                            accept=".pdf, .docx, .xlsx, .xls, .ppt, .pptx">
+                        </c-input-wrapper>
+                    </div>
+                </form>
+            </template>
+
+            <!-- ── PREVIOUS FUNDING RT FIELDS ── -->
+            <template if:true={isPreviousSelected}>
+                <form class="form-grid">
+
+                    <!-- Data As On -->
+                    <div>
+                        <c-label-wrapper required="true">Data As On</c-label-wrapper>
+                        <c-input-wrapper type="date" value={formData.dataAsOn} name="dataAsOn"
+                            placeholder="mm/dd/yyyy" onchange={handleInputChange} validate-on-change="true">
+                        </c-input-wrapper>
+                    </div>
+                    <!-- Amount of Funds -->
+                    <div>
+                        <c-label-wrapper required="true">Amount of Funds</c-label-wrapper>
+                        <c-input-wrapper type="number" name="amountOfFunds" value={formData.amountOfFunds}
+                            placeholder="e.g., 2000000" onchange={handleInputChange} validate-on-change="true">
+                        </c-input-wrapper>
+                    </div>
+                    <!-- Type of Fund -->
+                     <div>
+                        <c-label-wrapper class="grid-full-width" required="true">Type of Fund</c-label-wrapper>
+                        <c-multi-select-dropdown name="typeOfFund" value={formData.typeOfFund} options={typeOfFundOptions}
+                            onselect={handleSelectChange}>
+                        </c-multi-select-dropdown>
+                    </div>
+                    <template if:true={showOtherFunds}>
+                        <div class="grid-full-width">
+                            <c-label-wrapper required="true">Other Funds</c-label-wrapper>
+                            <c-textarea-wrapper value={formData.otherFunds} name="otherFunds" onchange={handleInputChange}
+                                custom-validation-type="LONG_TEXT" validate-on-blur="true">
+                            </c-textarea-wrapper>
+                        </div>
+                    </template>
+                    <!-- Name of Investor/Org -->
+                    <div>
+                        <c-label-wrapper required="true">Name of Investor/Org</c-label-wrapper>
+                        <c-input-wrapper type="text" name="nameOfInvestorOrg" value={formData.nameOfInvestorOrg}
+                            placeholder="Enter investor or org name" onchange={handleInputChange} validate-on-change="true">
+                        </c-input-wrapper>
+                    </div>
+                    <!-- Valuation -->
+                    <div>
+                        <c-label-wrapper>Valuation</c-label-wrapper>
+                        <c-input-wrapper type="number" name="valuation" value={formData.valuation}
+                            placeholder="e.g., 5000000" onchange={handleInputChange}>
+                        </c-input-wrapper>
+                    </div>
+                   
+                </form>
+            </template>
+
+            <c-dialog-footer>
+                <div class="footer-layout">
+                    <div class="footer-left">
+                        <template if:false={isEdit}>
+                            <button class="btn-previous" onclick={goBackToStepOne}>Previous</button>
+                        </template>
+                    </div>
+                    <div class="footer-right">
+                        <c-button-wrapper variant="outline" onclick={handleClose}>Cancel</c-button-wrapper>
+                        <c-button-wrapper onclick={handleSubmit}>
+                            <template if:false={isLoading}>Save</template>
+                            <template if:true={isLoading}>Saving...</template>
+                        </c-button-wrapper>
+                    </div>
+                </div>
+            </c-dialog-footer>
+        </template>
+        <!-- ═══ END STEP 2 ═══ -->
+
+        <!-- ═══ STEP 3: Success ═══ -->
+            <template if:true={isStepThree}>
+                <c-dialog-header>
+                    <c-dialog-title>Success</c-dialog-title>
+                </c-dialog-header>
+                <div class="success-box">
+                    <div class="success-icon">✅</div>
+                    <h3>{selectedRecordTypeLabel} Created Successfully!</h3>
+                    <p>Your <strong>{selectedRecordTypeLabel}</strong> record has been saved.</p>
+                </div>
+                <c-dialog-footer>
+                    <c-button-wrapper onclick={handleClose}>Done</c-button-wrapper>
+                </c-dialog-footer>
+            </template>
+        <!-- ═══ END STEP 3 ═══ -->
+
+    </c-dialog>
+
+    <template if:true={isLoading}>
+        <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+    </template>
+</template>

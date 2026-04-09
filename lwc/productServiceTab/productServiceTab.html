@@ -1,0 +1,242 @@
+<template>
+    <div class="product-tab">
+        <!-- Header -->
+        <div class="header">
+            <h3 class="title">Products/Services</h3>
+            <template if:true={isSelf}>
+                <c-button-wrapper variant="primary" onclick={openCreateModal} class="add-btn">
+                    <span class="icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                        </svg>
+                    </span>
+                    Add Product
+                </c-button-wrapper>
+            </template>
+        </div>
+
+        <!-- Empty State -->
+        <template if:false={initialLoading}>
+        <template if:false={hasProducts}>
+            <c-card class="empty-card">
+                <div slot="content">
+                    <p class="muted-text">No products added yet.</p>
+                </div>
+            </c-card>
+        </template>
+        </template>
+
+        <!-- Products -->
+        <template if:true={hasProducts}>
+            <div class="product-grid">
+                <template for:each={products} for:item="product">
+                    <div key={product.id}>
+                        <c-card class="product-card">
+                            <div slot="header" class="product-card-header">
+                                <template if:true={isSelf}>
+                                    <div class="actions">
+                                        <c-button-wrapper variant="outline" size="sm" onclick={handleEdit}
+                                            data-id={product.id}>
+                                            Edit
+                                        </c-button-wrapper>
+                                    </div>
+                                </template>
+                            </div>
+                            <div class="product-row" slot="content">
+                                <div class="product-info">
+                                    <div class="grid-view">
+                                        <div>
+                                            <p class="label">Product Name</p>
+                                            <p class="value">{product.name}</p>
+                                        </div>
+                                        <div>
+                                            <p class="label">Product Description</p>
+                                            <p class="product-desc">{product.description}</p>
+                                        </div>
+                                        <div>
+                                            <p class="label">Key Features</p>
+                                            <p class="value">{product.keyFeatures}</p>
+                                        </div>
+                                        <div>
+                                            <p class="label">Is the product live on the market?</p>
+                                            <template if:true={product.isLive}>
+                                                <p class="value">✓ Yes</p>
+                                            </template>
+                                            <template if:false={product.isLive}>
+                                                <p class="value">✗ No</p>
+                                            </template>
+                                        </div>
+                                        <div>
+                                            <p class="label">Introductory Image/Video</p>
+                                            <template if:true={product.introductoryOfProduct}>
+                                                <a class="link hyper-link" href={product.introductoryOfProduct}
+                                                    target="_blank">{product.introductoryOfProductName}</a>
+                                            </template>
+                                            <template if:false={product.introductoryOfProduct}>
+                                                <p class="value">—</p>
+                                            </template>
+                                        </div>
+                                        <div>
+                                            <p class="label">Case Study</p>
+                                            <template if:true={product.caseStudies}>
+                                                <a class="link hyper-link" href={product.caseStudies}
+                                                    target="_blank">{product.caseStudiesName}</a>
+                                            </template>
+                                            <template if:false={product.caseStudies}>
+                                                <p class="value">—</p>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="view-all" slot="footer">
+                                <button type="button" data-id={product.id} onclick={handleViewAll}>View Details</button>
+                            </div>
+                        </c-card>
+                    </div>
+                </template>
+            </div>
+            <template if:true={hasMore}>
+                <div class="view-more-btn">
+                    <c-button-wrapper onclick={loadMore}>
+                        View More
+                    </c-button-wrapper>
+                </div>
+            </template>
+        </template>
+
+        <!-- Modal -->
+        <c-product-modal is-open={isModalOpen} initial-product={selectedProduct} record-id={userId}
+            onsave={handleSave} onclose={handleCloseModal}></c-product-modal>
+    </div>
+
+    <!-- View All Dialog -->
+    <template if:true={viewProduct}>
+        <c-dialog is-open={showViewAll} show-close-button={showViewAll} close-on-overlay-click={showViewAll}
+            onclose={handleCloseViewAll}>
+            <c-dialog-header>
+                <c-dialog-title>Product Details</c-dialog-title>
+            </c-dialog-header>
+            <div class="view-dialog-body">
+
+                <!-- Section: Basic Info -->
+                <div class="view-section">
+                    <div class="view-grid">
+                        <div class="view-field">
+                            <p class="label">Product Name</p>
+                            <p class="value">{viewProduct.name}</p>
+                        </div>
+                        <div class="view-field">
+                            <p class="label">Product Description</p>
+                            <p class="value">{viewProduct.description}</p>
+                        </div>
+                        <div class="view-field">
+                            <p class="label">Key Features</p>
+                            <template if:true={viewProduct.keyFeatures}>
+                                <p class="value">{viewProduct.keyFeatures}</p>
+                            </template>
+                            <template if:false={viewProduct.keyFeatures}>
+                                <p class="value">—</p>
+                            </template>
+                        </div>
+                        <div class="view-field">
+                            <p class="label">Is the product live on the market?</p>
+                            <p class="value">
+                                <template if:true={viewProduct.isLive}>
+                                    <span class="status-yes">✓ Yes</span>
+                                </template>
+                                <template if:false={viewProduct.isLive}>
+                                    <span class="status-no">✗ No</span>
+                                </template>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section: Media & Documents -->
+                <div class="view-section">
+                    <div class="view-grid">
+                        <div class="view-field">
+                            <p class="label">Introductory Image/Video</p>
+                            <template if:true={viewProduct.introductoryOfProduct}>
+                                <a class="value view-link" href={viewProduct.introductoryOfProduct}
+                                    target="_blank">{viewProduct.introductoryOfProductName}</a>
+                            </template>
+                            <template if:false={viewProduct.introductoryOfProduct}>
+                                <p class="value">—</p>
+                            </template>
+                        </div>
+                        <div class="view-field">
+                            <p class="label">Case Study</p>
+                            <template if:true={viewProduct.caseStudies}>
+                                <a class="value view-link" href={viewProduct.caseStudies}
+                                    target="_blank">{viewProduct.caseStudiesName}</a>
+                            </template>
+                            <template if:false={viewProduct.caseStudies}>
+                                <p class="value">—</p>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section: Market Info -->
+                <div class="view-section">
+                    <div class="view-grid">
+                        <div class="view-field">
+                            <p class="label">Business Model</p>
+                            <template if:true={viewProduct.businessModel}>
+                                <p class="value">{viewProduct.businessModel}</p>
+                            </template>
+                            <template if:false={viewProduct.businessModel}>
+                                <p class="value">—</p>
+                            </template>
+                        </div>
+                        <div class="view-field">
+                            <p class="label">Period of Launch</p>
+                            <template if:true={viewProduct.periodOfLaunch}>
+                                <p class="value">{viewProduct.periodOfLaunch}</p>
+                            </template>
+                            <template if:false={viewProduct.periodOfLaunch}>
+                                <p class="value">—</p>
+                            </template>
+                        </div>
+                        <div class="view-field">
+                            <p class="label">Use Cases</p>
+                            <template if:true={viewProduct.useCases}>
+                                <p class="value">{viewProduct.useCases}</p>
+                            </template>
+                            <template if:false={viewProduct.useCases}>
+                                <p class="value">—</p>
+                            </template>
+                        </div>
+                        <div class="view-field">
+                            <p class="label">Customer Testimonials</p>
+                            <template if:true={viewProduct.customerTestimonials}>
+                                <p class="value">{viewProduct.customerTestimonials}</p>
+                            </template>
+                            <template if:false={viewProduct.customerTestimonials}>
+                                <p class="value">—</p>
+                            </template>
+                        </div>
+                        <div class="view-field">
+                            <p class="label">Competitors in the industry</p>
+                            <template if:true={viewProduct.competitors}>
+                                <p class="value">{viewProduct.competitors}</p>
+                            </template>
+                            <template if:false={viewProduct.competitors}>
+                                <p class="value">—</p>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </c-dialog>
+    </template>
+    <template if:true={isLoading}>
+        <div class="spinner-overlay">
+            <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+        </div>
+    </template>
+</template>

@@ -1,0 +1,212 @@
+@import "c/cssUtility";
+
+form > div {
+    margin: 16px 0;
+}
+
+.combox {
+    display: flex;
+    width: 100%;
+    height: 2.5rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+    background: hsl(var(--card));
+    color: hsl(var(--foreground));
+    font-size: 1rem;
+    line-height: 1.5rem;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.combox:focus {
+    outline: 3px solid hsl(var(--primary));
+    outline-offset: 2px;
+}
+
+.plusIcon {
+    width: 16px;
+}
+
+/* ── Menu View ── */
+.menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding-top: 20px;
+}
+
+.menu-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    height: 130px;
+    border: 2px solid hsl(var(--border));
+    border-radius: var(--radius);
+    background: hsl(var(--card));
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+    padding: 16px;
+}
+
+.menu-card--add:hover {
+    border-color: hsl(var(--primary));
+    background: hsl(var(--primary) / 0.05);
+}
+
+.menu-card--delete:hover {
+    border-color: hsl(var(--destructive));
+    background: hsl(var(--destructive) / 0.05);
+}
+
+.menu-card__icon {
+    width: 32px;
+    height: 32px;
+}
+
+.menu-card__icon--add {
+    color: hsl(var(--primary));
+}
+
+.menu-card__icon--delete {
+    color: hsl(var(--destructive));
+}
+
+.menu-card__text {
+    text-align: center;
+}
+
+.menu-card__title {
+    margin: 0;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: hsl(var(--foreground));
+}
+
+.menu-card__subtitle {
+    margin: 4px 0 0;
+    font-size: 0.75rem;
+    color: hsl(var(--muted-foreground));
+}
+
+/* ── Delete View ── */
+.delete-section {
+    padding-top: 16px;
+    cursor: default;
+}
+
+.delete-section__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.delete-section__label {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: hsl(var(--muted-foreground));
+}
+
+.role-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.role-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-radius: var(--radius);
+    border: 1px solid hsl(var(--border));
+    background: hsl(var(--card));
+    transition: background 0.15s ease;
+}
+
+.role-item--delete {
+    border-color: hsl(var(--destructive) / 0.2);
+}
+
+.role-item--delete:hover {
+    background: hsl(var(--destructive) / 0.05);
+}
+
+.role-item__left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.role-item__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+}
+
+.role-item__icon--delete {
+    background: hsl(var(--destructive) / 0.1);
+}
+
+.shield-icon {
+    width: 16px;
+    height: 16px;
+    color: hsl(var(--destructive));
+}
+
+.role-item__name {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: hsl(var(--foreground));
+}
+
+.delete-btn {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border: none;
+    border-radius: var(--radius);
+    background: transparent;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: hsl(var(--destructive));
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.delete-btn:hover {
+    background: hsl(var(--destructive) / 0.1);
+}
+
+.trash-icon {
+    width: 14px;
+    height: 14px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 32px 0;
+    font-size: 0.875rem;
+    font-style: italic;
+    color: hsl(var(--muted-foreground));
+}
+
+@media screen and (max-width: 767px) {
+    c-button-wrapper {
+        width: 100%;
+    }
+
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+}

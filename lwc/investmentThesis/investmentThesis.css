@@ -1,0 +1,53 @@
+.form-container,
+.form-container>div {
+	display: flex;
+	gap: 1rem;
+}
+
+.form-container {
+	flex-direction: column;
+	margin: 10px auto;
+}
+
+.form-container>div {
+	width: 100%;
+	align-items: center;
+}
+
+.form-container .child {
+	width: 100%;
+}
+
+.section-title {
+	font-weight: 600;
+	margin-top: 1.5rem;
+}
+
+.fund-block {
+	background: var(--lwc-colorBackgroundAlt, #fafafa);
+	padding: 1rem;
+	border-radius: 0.5rem;
+}
+
+.form-container .fund-block {
+	flex-direction: column;
+}
+
+.fund-block>div {
+	width: 100%;
+	display: flex;
+	align-items: center;
+	gap: 16px;
+}
+
+.divider {
+	margin: 1rem 0;
+	border: none;
+	border-top: 1px solid #ddd;
+}
+
+.actions {
+	margin-top: 1.5rem;
+	display: flex;
+	justify-content: space-between;
+}

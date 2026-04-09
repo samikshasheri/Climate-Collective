@@ -1,0 +1,103 @@
+<template>
+    <template if:true={isLoading}>
+        <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+    </template>
+    <div class="teams-tab">
+
+        <!-- Team Information Section -->
+        <c-card class="team-card">
+            <div slot="header" class="card-header-flex">
+                <h3 class="section-title">Team Information</h3>
+                <div class="teams-btn">
+                    <template if:true={userEditAccess}>
+                    <template if:false={isEditingTeamInfo}>
+                        <c-button-wrapper data-id={team.id} onclick={toggleEditTeamInfo}>Edit</c-button-wrapper>
+                    </template>
+                    <!-- Review Member Requests button -->
+                    <c-button-wrapper onclick={handleOpenApprovals}>
+                        Review Member Requests
+                    </c-button-wrapper>
+                </template>
+                </div>
+            </div>
+
+            <div slot="content" class="card-content-flex">
+                <template if:true={isEditingTeamInfo}>
+                    <div class="edit-team-info">
+                        <div class="field">
+                            <c-label-wrapper for="teamIntro" required="true"> Intro to the Team</c-label-wrapper>
+                            <c-textarea-wrapper name="introToTeam" class="textarea" rows="4" value={team.introToTeam}
+                                onchange={handleTeamIntroChange}
+                                validate-on-blur="true">{team.introToTeam}</c-textarea-wrapper>
+                        </div>
+                        <div class="field">
+                            <c-label-wrapper for="employeeRange" required="true"> Number of Employees</c-label-wrapper>
+                            <c-custom-select options={employeeRanges} value={team.employeesOnTeam}
+                                name="employeesOnTeam" onselect={handleEmployeeRangeChange}></c-custom-select>
+                        </div>
+                        <div class="action-buttons">
+                            <c-button-wrapper variant="outline" onclick={cancelEditTeamInfo}>Cancel</c-button-wrapper>
+                            <c-button-wrapper data-id={team.id} onclick={saveTeamInfo}>Save Team
+                                Info</c-button-wrapper>
+                        </div>
+                    </div>
+                </template>
+
+                <template if:false={isEditingTeamInfo}>
+                    <div class="view-team-info">
+                        <div class="info-field">
+                            <p class="label">Intro to the Team </p>
+                            <p class="value">{team.introToTeam}</p>
+                        </div>
+                        <div class="info-field">
+                            <p class="label">Number of Employees </p>
+                            <p class="value">{team.employeesOnTeam}</p>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </c-card>
+        <!-- Member Approval Modal — opened via handleOpenApprovals() -->
+        <template if:true={userEditAccess}>
+            <c-member-approval onrequestsupdate={handleRequestsUpdate}>
+            </c-member-approval>
+        </template>
+        <!-- Team Members Section -->
+        <div class="team-members-section">
+            <template lwc:if={members.length}>
+                <div class="grid-view">
+                    <template for:each={members} for:item="member">
+                        <c-card key={member.id} class="member-card" onclick={handleCardClick}
+                            data-url={member.mosambiProfile}>
+                            <div slot="content" class="member-card-flex">
+                                <div class="member-info">
+                                    <c-avatar initials={member.name} image-url={member.imageUrl}></c-avatar>
+
+                                    <div class="member-text">
+                                        <p><strong>Name:</strong> {member.name}</p>
+                                        <p><strong>Designation:</strong> {member.memberType}</p>
+                                        <template if:true={member.email}>
+                                            <p><strong>Email:</strong> {member.email}</p>
+                                        </template>
+                                    </div>
+                                </div>
+                            </div>
+                        </c-card>
+                    </template>
+                </div>
+                <template if:true={hasMore}>
+                    <div class="view-more-btn">
+                        <c-button-wrapper onclick={loadMore}>
+                            View More
+                        </c-button-wrapper>
+                    </div>
+                </template>
+            </template>
+            <template lwc:else>
+                <c-card class="empty-card">
+                    <p class="empty-text" slot="content">No team members added yet.</p>
+                </c-card>
+            </template>
+        </div>
+    </div>
+</template>

@@ -1,0 +1,184 @@
+@import "c/cssUtility";
+
+.teams-tab {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    font-family: Montserrat;
+}
+
+/* Card Header Flex */
+.card-header-flex {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+.teams-btn {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+@media (min-width: 640px) {
+    .card-header-flex {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+.section-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #0f172a;
+    cursor: default;
+}
+
+/*Button group — Edit + Review Member Requests side by side */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 576px) {
+    .header-actions {
+        width: 100%;
+        justify-content: center;
+    }
+    .section-title {
+        text-align: center;
+    }
+}
+
+/* Team Info */
+.edit-team-info,
+.view-team-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.value {
+    color: #6b6b6b;
+    font-size: 13px;
+    cursor: default;
+}
+
+.textarea {
+    padding: 0.5rem;
+    border-radius: var(--radius);
+    border: 1px solid hsl(var(--border));
+    font-family: inherit;
+    font-size: 14px;
+}
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+}
+
+/* Team Members Section */
+.team-members-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.label {
+    font-size: 14px;
+    cursor: default;
+}
+
+.empty-card {
+    padding: 2rem;
+    text-align: center;
+}
+
+.empty-text {
+    color: #16464C;
+}
+
+/* Member Card */
+.member-card {
+    cursor: pointer;
+    transition: box-shadow 0.2s;
+}
+
+.member-card-flex {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.member-info {
+    display: flex;
+    gap: 0.75rem;
+    flex: 1;
+    min-width: 0;
+}
+
+.member-text {
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+
+.member-name {
+    font-weight: 600;
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.member-designation,
+.member-type {
+    font-size: 13px;
+    color: hsl(var(--muted-foreground));
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.member-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    flex-shrink: 0;
+}
+
+@media screen and (max-width:586px) {
+    .member-card {
+        padding-left: 0px;
+        padding-right: 0px;
+        max-width: 100%;
+        overflow: hidden;
+    }
+
+    /* Fix paragraph overflow inside member-text */
+    .member-text p {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+    }
+}
+
+.view-more-btn {
+    margin: 0 auto;
+}

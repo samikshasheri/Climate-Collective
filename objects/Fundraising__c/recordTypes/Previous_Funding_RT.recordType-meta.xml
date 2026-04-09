@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Previous_Funding_RT</fullName>
+    <active>true</active>
+    <label>Previous Funding RT</label>
+    <picklistValues>
+        <picklist>Round__c</picklist>
+        <values>
+            <fullName>Discovery</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Growth</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ideation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Launch</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mature</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PMF</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Proof of Concept</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Type_of_Fund__c</picklist>
+        <values>
+            <fullName>Angel Investment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Bank Loans</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Convertible Debentures</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Convertible Notes</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Crowdfunding</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Equity-linked debentures</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Friends and Family</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Government Grants</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Innovation Challenges Grants</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mezzanine Financing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pre-Seed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SAFE Notes</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Seed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Series A</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Series B</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Series C</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Series D</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Series E</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Series F %26 Beyond</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Subsidies</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Term Loans</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Venture Debt</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Warrants</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Working Capital Loans</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>
