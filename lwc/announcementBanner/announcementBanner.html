@@ -1,0 +1,41 @@
+<template>
+  <template if:true={isOrg}>
+    <section class="event-section">
+      <div class="event-container">
+        <div class="event-text">
+          <h1>
+            Share Your <span class="highlight">Acceleration Program</span> With Us Today
+          </h1>
+
+          <div class="button-row">
+            <p class="description">
+            Network with influential leaders across sectors
+          </p>
+            <button class="share-btn" onclick={openRecordModal}>
+              Share Acceleration Program →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal 1: Record Type Selection -->
+    <c-select-record-type 
+        is-open={isRecordModalOpen}
+        onclosertmodal={closeRecordModal}
+        onrecordselect={handleRecordSelection}>
+    </c-select-record-type >
+
+    <!-- Modal 2: Existing EventForm -->
+    <c-active-program-form 
+        is-model-open={isEventFormOpen} 
+        oncloseevent={closeEventForm}>
+    </c-active-program-form>
+
+    <!-- Modal 3: Collaboration Form -->
+    <c-collaboration-form 
+        is-model-open={isCollabFormOpen}
+        onclosecollaboration={closeCollabForm}>
+    </c-collaboration-form>
+  </template>
+</template>

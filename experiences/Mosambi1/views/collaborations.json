@@ -1,0 +1,61 @@
+{
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "2fd90d77-c11e-46ac-b63b-e8066b1ffe4b",
+  "label" : "Collaborations",
+  "regions" : [ {
+    "id" : "0d94906a-75b5-499e-b699-53830432d81c",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : { },
+      "componentName" : "c:collaborations",
+      "id" : "cae81d71-83c9-44e6-99ca-5a2d663db8d6",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "7a4db0d5-207c-4c17-822e-2cf343db1796",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "clientVersion" : "WebV1",
+        "deploymentName" : "Service_Deployment",
+        "hideChatButtonOnLoad" : "Default",
+        "isExpSiteAuthMode" : false,
+        "scrtUrl" : "https://climatecollectivefoundation.my.salesforce-scrt.com",
+        "siteEndpoint" : "https://climatecollectivefoundation.my.site.com/ESWServiceDeployment1774350183544"
+      },
+      "componentName" : "experience_messaging:embeddedMessaging",
+      "id" : "fc6c6815-b3a7-4307-9cb1-7ec87db516c0",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "b1604e6e-92c8-4ba5-8f35-08246fac5fc9",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Collaborations"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "730de745-901d-452c-a24e-bd4b66dcf1c3",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "7edac02c-a806-4c38-a753-db2e9a307e34",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-collaborations"
+}

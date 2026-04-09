@@ -1,0 +1,434 @@
+<template>
+    <template if:true={isLoading}>
+        <div class="spinner-overlay">
+            <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+        </div>
+    </template>
+
+
+    <!-- <template if:false={isLoading}> -->
+    <template if:true={organization}>
+        <div class="page-container">
+            <div class="org-card">
+                <div class="org-header-gradient">
+                    <template if:true={organization.coverPhoto}>
+                        <img src={organization.coverPhoto} alt="cover" class='image-ratio' />
+                    </template>
+
+                    <div class="cover-overlay"></div>
+                    <template if:true={userEditAccess}>
+
+                        <input type="file" accept="image/jpg, image/png, image/jpeg" hidden class="hidden"
+                            onchange={handleCoverChange} data-id="coverInput" />
+                        <!-- Dropdown Wrapper -->
+                        <div class={dropdownClass} onclick={stopPropagation}>
+
+                            <!-- 3 Dot Button -->
+                            <button class="cover-button" onclick={toggleDropdown} title="Options">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                    stroke-width="1.5" stroke="currentColor" class="size-6">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M12 6.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5ZM12 12.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5ZM12 18.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5Z" />
+                                </svg>
+                            </button>
+
+                            <!-- Animated Dropdown -->
+                            <div class="dropdown-content">
+                                <div class="dropdown-item" data-name="Change Cover Image" onclick={openUploadModal}
+                                    data-is-cover-image="true">
+                                    Change Cover Image
+                                </div>
+                                <div class="dropdown-item" data-name="Change Profile Pic" onclick={openUploadModal}
+                                    data-is-cover-image="false">
+                                    Change Profile Pic
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- HEADER INFO -->
+                <div class="org-info">
+                    <!-- LEFT SIDE -->
+                    <div class="org-left">
+                        <div class="org-avatar">
+                            <template if:true={organization.profilePic}>
+                                <img src={organization.profilePic} alt={organizationName}
+                                    class="image-ratio profilePic" />
+                            </template>
+                            <template if:false={organization.profilePic}>
+                                <span class="avatar-fallback">{organizationName}</span>
+                            </template>
+                        </div>
+                        <div class="org-details">
+                            <h1 class="org-name">{organization.name}</h1>
+                            <p class="org-email">{organization.email}</p>
+
+                            <template if:true={recordTypeName}>
+                                <div class="role-badges">
+                                    <span class="role-badge primary">
+                                        {recordTypeName}
+                                    </span>
+                                </div>
+                            </template>
+
+                            <p class="org-type">{organization.type}</p>
+                            <div>
+                                <p class="org-description">
+                                    {truncatedText}
+                                </p>
+                                <template if:true={showReadMore}>
+                                    <a class="read-more" onclick={toggleReadMore}>
+                                        {readMoreLabel}
+                                    </a>
+                                </template>
+                            </div>
+                            <template if:true={organization.website}>
+                                <a href={organization.website} target="_blank" class="org-website">
+                                    {organization.website}
+                                </a>
+                            </template>
+                            <div class="address">
+                                <span>{formattedAddress}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT SIDE BUTTON -->
+                    <template if:true={userEditAccess}>
+                        <div class="org-buttons">
+                            <c-button-wrapper onclick={openEditDialog}>
+                                Edit Company Details
+                            </c-button-wrapper>
+                            <template if:true={organization.isServiceProvider}>
+                                <c-calendar-redirect-button name="View Calender" user-id={currentUserId}>
+                                </c-calendar-redirect-button>
+                            </template>
+                            <c-share-options-modal></c-share-options-modal>
+                        </div>
+                    </template>
+                    <template if:true={calenderButton}>
+                        <c-calendar-redirect-button name="Book an Intro Call" user-id={recordId}>
+                        </c-calendar-redirect-button>
+                    </template>
+                    <template if:false={organization.isSelf}>
+                        <c-button-wrapper onclick={handleFollowUnfollow}>
+                            {followBtnText}
+                        </c-button-wrapper>
+                    </template>
+                </div>
+                <div class="profile-stats">
+                    <a onclick={handleFollowersClick}>
+                        <div class="count">{followersCount}</div>
+                        <div class="label">Followers</div>
+                    </a>
+
+                    <a onclick={handleFollowingClick}>
+                        <div class="count">{followingCount}</div>
+                        <div class="label">Following</div>
+                    </a>
+                    <template if:true={organization.isSelf}>
+                        <a onclick={handleClick}>
+                            <div class="count">{casesCount}</div>
+                            <div class="label">Cases Raised</div>
+                        </a>
+
+                        <a onclick={handleFilesClick}>
+                            <div class="count">{filesCount}</div>
+                            <div class="label">Files</div>
+                        </a>
+
+                        <a onclick={handleGroupsClick}>
+                            <div class="count">{groupsCount}</div>
+                            <div class="label">Groups</div>
+                        </a>
+                    </template>
+                </div>
+
+                <!-- TABS CARD -->
+                <div class="tabs-card">
+                    <template if:false={isGuest}>
+                        <div class="tabs-nav-wrapper">
+                            <!-- LEFT ARROW -->
+                            <button class="tabs-arrow tabs-arrow-left" onclick={scrollTabsLeft} title="Previous tabs">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                    stroke-width="2.5" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.75 19.5 8.25 12l7.5-7.5" />
+                                </svg>
+                            </button>
+                            <!-- TABS CONTAINER (overflow hidden, arrow-controlled) -->
+                            <div class="tabs-list-container" data-id="tabsContainer">
+                                <div class="tabs-list">
+                                    <template for:each={tabs} for:item="tab">
+                                        <button type="button" key={tab.value} data-value={tab.value}
+                                            class={tab.className} onclick={handleTabClick}>
+                                            {tab.label}
+                                        </button>
+                                    </template>
+                                </div>
+                            </div>
+                            <!-- RIGHT ARROW -->
+                            <button class="tabs-arrow tabs-arrow-right" onclick={scrollTabsRight} title="Next tabs">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                    stroke-width="2.5" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+                                </svg>
+                            </button>
+                        </div>
+                    </template>
+                    <div class="tabs-content">
+                        <template if:true={isName}>
+                            <c-org-basic is-startup={organization.isStartup} is-investor={organization.isInvestor}
+                                is-corporate={organization.isCorporate}
+                                is-government-agency={organization.isGovernmentAgency}
+                                is-service-provider={organization.isServiceProvider}
+                                is-foundation={organization.isFoundation} is-eso={organization.isESO}
+                                is-self={organization.isSelf}></c-org-basic>
+                        </template>
+                        <template if:true={isTeams}>
+                            <c-teams-tab organization={organization} is-self={organization.isSelf}
+                                user-edit-access={userEditAccess}>
+                            </c-teams-tab>
+                        </template>
+                        <template if:true={organization.isCorporate}>
+                            <template if:true={isActivePartners}>
+                                <c-active-partners-tab organization={organization} is-self={organization.isSelf}>
+                                </c-active-partners-tab>
+                            </template>
+                        </template>
+                        <template if:true={organization.isStartup}>
+                            <template if:true={isProducts}>
+                                <c-product-service-tab organization={organization} is-self={organization.isSelf}>
+                                </c-product-service-tab>
+                            </template>
+
+                            <template if:true={isFinancials}>
+                                <c-financials-tab organization={organization} is-self={organization.isSelf}>
+                                </c-financials-tab>
+                            </template>
+
+                            <template if:true={isFundraising}>
+                                <c-fundraising-tab organization={organization} is-self={organization.isSelf}>
+                                </c-fundraising-tab>
+                            </template>
+                        </template>
+
+                        <template if:true={organization.isInvestor}>
+                            <template if:true={isInvestmentThesis}>
+                                <c-investment-thesis-tab organization={organization} is-self={organization.isSelf}
+                                    user-edit-access={userEditAccess}>
+                                </c-investment-thesis-tab>
+                            </template>
+
+                            <template if:true={isTrackRecord}>
+                                <c-track-record-tab organization={organization} is-self={organization.isSelf}
+                                    user-edit-access={userEditAccess}>
+                                </c-track-record-tab>
+                            </template>
+                        </template>
+
+                        <template if:true={organization.isFoundation}>
+                            <template if:true={isTheoryOfChange}>
+                                <c-theoryofchange-tab organization={organization} is-self={organization.isSelf}
+                                    set-country-to-states-map={countryToStatesMap} set-country-options={countryOptions}>
+                                </c-theoryofchange-tab>
+                            </template>
+                            <template if:true={isActivePartners}>
+                                <c-active-partners-tab organization={organization} is-self={organization.isSelf}>
+                                </c-active-partners-tab>
+                            </template>
+                            <template if:true={isActivePrograms}>
+                                <c-active-programs-by-user></c-active-programs-by-user>
+                            </template>
+
+                            <template if:true={isCollaborations}>
+                                <c-collaborations-by-user></c-collaborations-by-user>
+                            </template>
+                        </template>
+                        <template if:true={organization.isServiceProvider}>
+                            <template if:true={isProjects}>
+                                <c-projects-tab organization={organization} is-self={organization.isSelf}>
+                                </c-projects-tab>
+                            </template>
+                        </template>
+                        <template if:true={organization.isGovernmentAgency}>
+                            <template if:true={isActivePartners}>
+                                <c-active-partners-tab organization={organization} is-self={organization.isSelf}>
+                                </c-active-partners-tab>
+                            </template>
+                            <template if:true={isActivePrograms}>
+                                <c-active-programs-by-user></c-active-programs-by-user>
+                            </template>
+                            <template if:true={isCollaborations}>
+                                <c-collaborations-by-user></c-collaborations-by-user>
+                            </template>
+                        </template>
+                        <template if:true={organization.isESO}>
+                            <template if:true={isActivePartners}>
+                                <c-active-partners-tab organization={organization} is-self={organization.isSelf}>
+                                </c-active-partners-tab>
+                            </template>
+                            <template if:true={isActivePrograms}>
+                                <c-active-programs-by-user></c-active-programs-by-user>
+                            </template>
+
+                            <template if:true={isCollaborations}>
+                                <c-collaborations-by-user></c-collaborations-by-user>
+                            </template>
+                        </template>
+                        <template if:true={organization.isCorporate}>
+                            <template if:true={isActivePrograms}>
+                                <c-active-programs-by-user></c-active-programs-by-user>
+                            </template>
+
+                            <template if:true={isCollaborations}>
+                                <c-collaborations-by-user></c-collaborations-by-user>
+                            </template>
+                        </template>
+                        <template if:true={isEvents}>
+                            <c-mosambi-events-by-user is-investor={organization.isInvestor}
+                                is-approved={organization.isApproved}></c-mosambi-events-by-user>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+    <!-- TO THIS -->
+    <template if:true={showNotFound}>
+        <div class="not-found">
+            <h1>Organization not found</h1>
+            <p>The organization you're looking for doesn't exist.</p>
+        </div>
+    </template>
+    <!-- </template> -->
+
+    <c-dialog is-open={isUploadModalOpen} show-close-button="true" close-on-overlay-click="true"
+        onclose={closeUploadModal} width="smScreen">
+
+        <c-dialog-header>
+            <c-dialog-title>{selectedModalTitle}</c-dialog-title>
+        </c-dialog-header>
+
+        <div class="modal-body">
+
+            <div class="form-group">
+                <c-label-wrapper required="true">
+                    {selectedModalTitle}
+                </c-label-wrapper>
+
+                <c-input-wrapper type="file" name="uploadFile" accept=".jpg, .png" onchange={handleFileUpload}>
+                </c-input-wrapper>
+            </div>
+
+        </div>
+
+        <c-dialog-footer>
+            <c-button-wrapper variant="outline" onclick={closeImageDialog}>
+                Cancel
+            </c-button-wrapper>
+
+            <c-button-wrapper onclick={handleUploadSave}>
+                Upload
+            </c-button-wrapper>
+        </c-dialog-footer>
+
+    </c-dialog>
+
+    <!-- EDIT COMPANY DIALOG -->
+    <c-dialog is-open={isEditOpen} show-close-button={isEditOpen} close-on-overlay-click={isEditOpen}
+        close-on-escape={isEditOpen} onclose={closeEditDialog}>
+        <c-dialog-header>
+            <c-dialog-title>Edit Company Details</c-dialog-title>
+        </c-dialog-header>
+
+        <form>
+            <div>
+                <c-label-wrapper required="true"> About Us</c-label-wrapper>
+                <c-textarea-wrapper value={editForm.aboutUs} name="aboutUs" validate-on-blur="true"
+                    onchange={handleEditChange}>
+                </c-textarea-wrapper>
+            </div>
+
+            <div class="form-group">
+                <c-label-wrapper>Website</c-label-wrapper>
+                <c-input-wrapper type="url" name="website" value={editForm.website} onchange={handleEditChange}
+                    validate-on-change="true">
+                </c-input-wrapper>
+            </div>
+            <!-- Street -->
+            <div class="form-group">
+                <c-label-wrapper required="true"> Street</c-label-wrapper>
+                <c-input-wrapper type="text" name="street" value={editForm.street} onchange={handleEditChange}
+                    validate-on-change="true">
+                </c-input-wrapper>
+            </div>
+
+            <!-- City -->
+            <div class="form-group">
+                <c-label-wrapper required="true"> City</c-label-wrapper>
+                <c-input-wrapper type="text" name="city" value={editForm.city} onchange={handleEditChange}
+                    validate-on-change="true">
+                </c-input-wrapper>
+            </div>
+
+            <!-- Country (Picklist) -->
+            <div class="form-group">
+
+                <c-label-wrapper required="true"> Country</c-label-wrapper>
+                <c-custom-select options={countryOptions} value={editForm.country} name="country"
+                    onselect={handleCountryChange}>
+                </c-custom-select>
+            </div>
+
+            <!-- State (Dependent Picklist) -->
+            <div class="form-group">
+
+                <c-label-wrapper required="true"> State
+                </c-label-wrapper>
+                <c-custom-select options={stateOptions} value={editForm.state} name="state" onselect={handleEditChange}>
+                </c-custom-select>
+            </div>
+
+            <!-- Postal Code -->
+            <div class="form-group">
+                <c-label-wrapper required="true"> Pin / Postal Code</c-label-wrapper>
+                <c-input-wrapper type="text" name="postalCode" value={editForm.postalCode} onchange={handleEditChange}
+                    validate-on-change="true">
+                </c-input-wrapper>
+            </div>
+
+
+        </form>
+
+        <c-dialog-footer>
+            <c-button-wrapper variant="outline" onclick={cancleCompany}>
+                Cancel
+            </c-button-wrapper>
+            <c-button-wrapper onclick={saveCompany}>
+                Save
+            </c-button-wrapper>
+        </c-dialog-footer>
+    </c-dialog>
+    <!-- Guest User Modal -->
+    <c-dialog is-open={showGuestModal} show-close-button={showGuestModal} onclose={handleCloseModal}
+        close-on-overlay-click={showGuestModal} close-on-escape={showGuestModal}>
+        <div class="modal-content">
+            <div class="modal-icon">🔒</div>
+            <h2 class="modal-title">Registration Required</h2>
+            <p class="modal-message">
+                Please register or log in to follow Mosambi Users.
+            </p>
+            <div class="modal-actions">
+                <button class="modal-btn modal-btn-primary" onclick={handleRegister}>
+                    Register Now
+                </button>
+                <button class="modal-btn modal-btn-secondary" onclick={handleLogin}>
+                    Log In
+                </button>
+            </div>
+        </div>
+    </c-dialog>
+</template>

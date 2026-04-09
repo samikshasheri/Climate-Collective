@@ -1,0 +1,13 @@
+{
+  "componentVariants" : [ {
+    "id" : "86d101da-e970-43bc-a084-1aa2b5c3cb10",
+    "propertyOverrides" : {
+      "activeViewId" : "1a42ef21-fca9-4372-b316-916af1f7995d"
+    },
+    "targetId" : "6da6cac6-d354-40b4-b3c8-883bfa90a6c6",
+    "type" : "componentVariant"
+  } ],
+  "developerName" : "Home_Government_Agency_Page",
+  "id" : "c7e3eb43-c1d0-4178-b6cc-1d2b9ee49a37",
+  "type" : "experienceVariation"
+}

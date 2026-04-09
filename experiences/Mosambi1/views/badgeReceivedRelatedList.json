@@ -1,0 +1,36 @@
+{
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "b6071f64-4be9-4780-9e47-302ed5c6ad0c",
+  "label" : "Badge Received Related List",
+  "regions" : [ {
+    "id" : "36563a69-9f83-4d24-b101-097ae69967e4",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "earnedBadgesName" : "Earned Badges",
+        "parentRecordId" : "{!recordId}",
+        "showUnearnedBadges" : false,
+        "unearnedBadgesName" : "Unearned Mission Badges"
+      },
+      "componentName" : "communitySetup:userRecognitionList",
+      "id" : "1625c61a-c63c-4357-9aa1-562e525b6e13",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "77029e14-31af-4572-867c-b269ab52f841",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "ccc4387e-c095-4fae-988d-feb8d501683a",
+    "regionName" : "footer",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "relatedlist-0W2"
+}

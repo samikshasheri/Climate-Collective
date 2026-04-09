@@ -1,0 +1,10 @@
+<template>
+    <div class={avatarClasses}>
+        <template if:true={hasImage}>
+            <img src={imageUrl} alt={name} class={avatarImage} onerror={handleImageError}/>
+        </template>
+        <template if:false={hasImage}>
+            <div class="avatar-fallback">{initials}</div>
+        </template>
+    </div>
+</template>

@@ -1,0 +1,450 @@
+@import 'c/cssUtility';
+/* Toast positioning fix for mobile */
+:host {
+    --lwc-toast-z-index: 9999;
+}
+
+/* Additional toast override if needed */
+.slds-notify-container {
+    z-index: 9999 !important;
+    position: fixed !important;
+    top: 20px !important;
+}
+/* Modal Content Layout - Scrollable Area */
+.modal-content {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 25px;
+    row-gap: 20px;
+    width: 100%;
+    padding: 24px 32px;
+    box-sizing: border-box;
+}
+
+/* Hide outer dialog scrollbar */
+c-dialog,
+c-dialog > div {
+    overflow: hidden !important;
+}
+
+/* Form Row */
+.form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.form-row.full {
+    grid-column: 1 / -1;
+}
+
+/* Label Styling */
+.form-row label {
+    font-size: 14px;
+    color: #2b2b2b;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.required {
+    color: #d32f2f;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* ===== CHECKBOX STYLING ===== */
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+    padding: 8px 0;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+}
+
+.checkbox-input {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: #B2DB0D;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.checkbox-text {
+    font-size: 14px;
+    color: #2b2b2b;
+}
+
+.checkbox-label:hover .checkbox-text {
+    color: #1f2937;
+}
+
+/* ===== COMMON INPUT STYLES ===== */
+.modal-input,
+.modal-textarea,
+.select,
+.form-row input[type="file"],
+.form-row input[type="text"],
+.form-row input[type="email"],
+.form-row input[type="url"],
+.form-row input[type="tel"],
+.form-row input[type="number"],
+.form-row input[type="datetime-local"] {
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 14px;
+    padding: 12px 16px;
+    border: 1px solid #1b1b1c;
+    background: #ffffff;
+    border-radius: 6px;
+    transition: all .2s ease;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #374151;
+}
+.form-row input[type="datetime-local"] {
+    max-width: 100%;
+}
+
+.full-width {
+    grid-column: 1/-1;
+}
+.footer-box {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 16px;
+    width: 100%;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    background: #ffffff;
+}
+/* Placeholder styling */
+.modal-input::placeholder,
+.modal-textarea::placeholder,
+.form-row input::placeholder {
+    color: #3b3b3d;
+}
+
+/* ===== SELECT (PICKLIST) STYLES ===== */
+.select,
+.form-row select {
+    cursor: pointer;
+    appearance: none;
+    padding-right: 40px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23374151' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+}
+
+/* Multi-select styling */
+.select[multiple],
+.form-row select[multiple] {
+    min-height: 120px;
+    background-image: none;
+    padding-right: 16px;
+}
+
+/* Placeholder option styling */
+.select option[value=""],
+.select option[value="None"],
+.form-row select option[value=""],
+.form-row select option[value="None"] {
+    color: #9ca3af;
+}
+
+.select option:not([value=""]):not([value="None"]),
+.form-row select option:not([value=""]):not([value="None"]) {
+    color: #000000;
+}
+
+/* Hover */
+.modal-input:hover,
+.modal-textarea:hover,
+.select:hover,
+.form-row input:hover,
+.form-row select:hover {
+    border-color: #B2DB0D;
+}
+
+/* ===== FOCUS STATES ===== */
+.modal-input:focus,
+.modal-textarea:focus,
+.select:focus,
+.form-row input:focus,
+.form-row select:focus,
+.form-row input[type="file"]:focus {
+    outline: none;
+    border-color: #B2DB0D;
+    box-shadow: 0 0 0 3px rgba(178, 219, 13, 0.25);
+}
+
+/* ===== ERROR STATES ===== */
+.error-input {
+    border: 1px solid #c23934 !important;
+    box-shadow: 0 0 3px rgba(194, 57, 52, 0.3);
+}
+.select-wrapper {
+    display: block;
+    width: 100%;
+    border-radius: 6px;
+}
+
+.error-wrapper {
+    border-radius: 6px;
+    outline: 2px solid #c23934;
+    outline-offset: -1px;
+    background-color: #fef2f2;
+    overflow: hidden;
+}
+
+.error-input:focus {
+    border-color: #c23934 !important;
+    box-shadow: 0 0 3px rgba(194, 57, 52, 0.3);
+
+}
+
+.error-message {
+    color: #c23934;
+    font-size: 14px;
+    margin-top: 4px;
+    font-weight: 500;
+    display: block;
+    line-height: 1.4;
+}
+
+/* ===== TEXTAREA ===== */
+.modal-textarea {
+    min-height: 100px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+/* ===== SCROLLBAR ===== */
+.modal-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.modal-content::-webkit-scrollbar-track {
+    background: #f3f4f6;
+    border-radius: 10px;
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+    background: #d1d5db;
+    border-radius: 10px;
+}
+
+.modal-content::-webkit-scrollbar-thumb:hover {
+    background: #9ca3af;
+}
+
+/* ===== BUTTON ROW (FOOTER) - FIXED AT BOTTOM ===== */
+.button-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 16px 32px;
+    border-top: 1px solid #e5e7eb;
+    background: #ffffff;
+    position: sticky;
+    bottom: 0;
+    width: 100%;
+    box-sizing: border-box;
+    z-index: 10;
+}
+
+/* Add shadow to footer for better separation */
+c-dialog-footer {
+    padding-top: 15px;
+}
+
+.cancel-btn,
+.create-btn {
+    padding: 12px 28px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+}
+
+.cancel-btn {
+    background-color: #ffffff;
+    color: #374151;
+    border: 1px solid #d1d5db;
+}
+
+.cancel-btn:hover {
+    background-color: #f9fafb;
+}
+
+.create-btn {
+    background-color: #B2DB0D;
+    color: #1f2937;
+    font-weight: 700;
+}
+
+.create-btn:hover {
+    background-color: #9ec20b;
+}
+
+/* ===== HEADER ===== */
+c-dialog-header {
+    padding: 0px 32px 24px;
+}
+
+c-dialog-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #111827;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+    .modal-content {
+        padding: 20px 24px;
+        max-height: calc(80vh - 170px);
+    }
+    
+    .button-row {
+        padding: 14px 24px;
+    }
+}
+
+@media (max-width: 640px) {
+    .modal-content {
+        grid-template-columns: 1fr;
+        padding: 16px 20px;
+        max-height: calc(80vh - 160px);
+    }
+
+    .form-row.full {
+        grid-column: 1;
+    }
+
+    .button-row {
+        padding: 14px 20px;
+        flex-direction: column-reverse;
+    }
+    
+    .cancel-btn,
+    .create-btn {
+        width: 100%;
+        padding: 14px 20px;
+    }
+    
+    c-dialog-header {
+        padding: 20px;
+    }
+}
+
+/* ===== SPECIFIC FIXES FOR SMALL IPHONES (iPhone SE, 12/13/14 Mini) ===== */
+@media (max-width: 430px) {
+    .modal-content {
+        padding: 14px 16px;
+        row-gap: 14px;
+        max-height: calc(80vh - 150px);
+    }
+    
+    c-dialog-header {
+        padding: 14px 16px;
+    }
+    
+    c-dialog-title {
+        font-size: 17px;
+    }
+
+    .button-row {
+        padding: 12px 16px;
+        gap: 8px;
+    }
+    
+    .cancel-btn,
+    .create-btn {
+        padding: 11px 16px;
+        font-size: 14px;
+    }
+    
+    .form-row label {
+        font-size: 13px;
+    }
+    
+    .modal-input,
+    .modal-textarea,
+    .select,
+    .form-row input,
+    .form-row select {
+        font-size: 13px;
+        padding: 10px 14px;
+    }
+    
+    .modal-textarea {
+        min-height: 80px;
+    }
+    
+    .error-message {
+        font-size: 11px;
+    }
+    
+    .checkbox-input {
+        width: 18px;
+        height: 18px;
+    }
+    
+    .checkbox-text {
+        font-size: 13px;
+    }
+}
+
+/* ===== LANDSCAPE MODE FOR SMALL DEVICES ===== */
+@media (max-height: 500px) and (orientation: landscape) {
+    .modal-content {
+        padding: 12px 20px;
+        row-gap: 12px;
+        column-gap: 16px;
+        max-height: calc(80vh - 140px);
+    }
+
+    c-dialog-header {
+        padding: 12px 20px;
+    }
+    
+    c-dialog-title {
+        font-size: 16px;
+    }
+
+    .button-row {
+        padding: 10px 20px;
+    }
+    
+    .cancel-btn,
+    .create-btn {
+        padding: 10px 20px;
+        font-size: 13px;
+    }
+    
+    .modal-textarea {
+        min-height: 70px;
+    }
+}
+/* ===== FIX 1: Remove extra footer padding causing form to shift up ===== */
+c-dialog-footer {
+    padding-top: 0;
+}
+
+/* ===== FIX 2: iPad ONLY - correct content height + chat button clearance ===== */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .modal-content {
+        max-height: calc(80vh - 200px);
+    }
+
+    .button-row {
+        padding: 14px 80px 14px 24px;
+    }
+}

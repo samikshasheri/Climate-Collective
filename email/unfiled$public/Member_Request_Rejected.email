@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+  body { margin: 0; padding: 0; min-width: 100%; font-family: 'Montserrat', sans-serif; line-height: 1.5; background-color: #F4F4F4; }
+  .content { width: 100%; max-width: 600px; margin: 0 auto; }
+  a { text-decoration: none; color: #16464C; }
+  img { display: block; border: 0; max-width: 100%; height: auto; }
+  @media only screen and (max-width: 600px) {
+    .content { width: 100% !important; }
+    .header { padding: 20px !important; }
+    .hero-text { font-size: 24px !important; }
+    .body-padding { padding: 20px !important; }
+  }
+</style>
+</head>
+<body style="background-color: #F4F4F4; margin: 0; padding: 20px;">
+  <table class="content" align="center" cellpadding="0" cellspacing="0" border="0" style="background-color: #FFFFFF; width: 600px; border-radius: 8px; overflow: hidden; box-shadow: 0px 4px 10px rgba(0,0,0,0.05);">
+
+    <!-- Logo aligned LEFT -->
+    <tr>
+      <td class="header" style="padding: 30px 40px; text-align: left; border-bottom: 1px solid #EAEAEA;">
+        <a href="https://www.mosambi.com" target="_blank">
+          <img src="https://climatecollectivefoundation--ccfuat.sandbox.my.site.com/mosambi/resource/MosambiLogo" alt="Mosambi" width="140">
+        </a>
+      </td>
+    </tr>
+
+    <!-- Red Banner -->
+    <tr>
+      <td style="padding: 40px 30px; text-align: center;">
+        <h1 class="hero-text" style="color: #16464C; font-weight: 700; font-size: 28px; margin: 0; letter-spacing: -0.5px;">
+          Membership Request Declined
+        </h1>
+      </td>
+    </tr>
+
+    <!-- Body -->
+    <tr>
+      <td class="body-padding" style="padding: 40px; color: #333333;">
+        <p style="font-size: 16px; margin-top: 0; margin-bottom: 20px; font-weight: 600; color: #16464C;">
+          Hi {!Member__c.UserName__c},
+        </p>
+        <p style="font-size: 16px; line-height: 1.6; margin-bottom: 20px; color: #555555;">
+          We regret to inform you that your membership request to the team <strong>{!Member__c.Team_name__c}</strong> has been <strong>declined</strong>.
+        </p>
+        <p style="font-size: 16px; line-height: 1.6; margin-bottom: 30px; color: #555555;">
+          <span style="font-weight: 900;">Reason</span>: {!Member__c.Approval_Comment__c}<br>
+          You may reach out to Mosambi Support team for clarification.
+        </p>
+      </td>
+    </tr>
+
+    <!-- Footer line - RED color -->
+    <tr>
+      <td style="background-color: #F8F9FA; padding: 10px 40px; text-align: center; border-top: 4px solid #C10000;">
+      </td>
+    </tr>
+    <tr>
+      <td style="font-size: 13px; color: #888888; text-align: center; padding: 10px 20px; line-height: 1.5;">
+        Thank you from Mosambi Team.
+      </td>
+    </tr>
+
+  </table>
+  <div style="height: 40px; line-height: 40px; font-size: 1px;">&nbsp;</div>
+</body>
+</html>

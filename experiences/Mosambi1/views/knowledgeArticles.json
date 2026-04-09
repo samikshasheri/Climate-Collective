@@ -1,0 +1,82 @@
+{
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "componentName" : "siteforce:dynamicLayout",
+  "dataProviders" : [ ],
+  "id" : "a245e574-820e-48e5-bb56-29c997d116de",
+  "label" : "Knowledge Articles",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "background" : "background: rgba(0,0,0,0)",
+        "backgroundOverlay" : "rgba(0,0,0,0.5)",
+        "contentAreaWidth" : 100,
+        "sectionConfig" : {
+          "UUID" : "9fda9df4-c34b-4804-86d0-f8c7b8b22602",
+          "columns" : [ {
+            "UUID" : "ed8d3f9e-9510-4d0c-9919-8fce18d41226",
+            "columnKey" : "1",
+            "columnName" : "Column 1",
+            "columnWidth" : "12",
+            "seedComponents" : [ ]
+          } ]
+        },
+        "sectionHeight" : 300
+      },
+      "componentName" : "forceCommunity:section",
+      "id" : "9fda9df4-c34b-4804-86d0-f8c7b8b22602",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : { },
+          "componentName" : "c:knowledgeComponent",
+          "id" : "2e4d4754-9a09-4a5c-b0db-190e6f78e808",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        }, {
+          "componentAttributes" : {
+            "clientVersion" : "WebV1",
+            "deploymentName" : "Service_Deployment",
+            "hideChatButtonOnLoad" : "Default",
+            "isExpSiteAuthMode" : false,
+            "scrtUrl" : "https://climatecollectivefoundation.my.salesforce-scrt.com",
+            "siteEndpoint" : "https://climatecollectivefoundation.my.site.com/ESWServiceDeployment1774350183544"
+          },
+          "componentName" : "experience_messaging:embeddedMessaging",
+          "id" : "9f53f899-5fce-4120-aeeb-85fe6c255b28",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "ed8d3f9e-9510-4d0c-9919-8fce18d41226",
+        "regionLabel" : "Column 1",
+        "regionName" : "1",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "255ae907-a3aa-474e-a66b-f6048c3ea683",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Knowledge Articles"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "97bed683-c81c-4ac2-ab74-771cd62d0068",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "21a7639c-e53d-488e-9efb-67a3018e3b6a",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-knowledge-articles"
+}

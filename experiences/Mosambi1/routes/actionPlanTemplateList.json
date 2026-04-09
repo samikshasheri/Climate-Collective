@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "d8ffa5df-926b-4ab5-a29f-ad60a3a2d531",
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "configurationTags" : [ ],
+  "devName" : "ActionPlanTemplate_List",
+  "id" : "46ba7f7c-b3de-43c0-ab31-9cf6da6b795d",
+  "label" : "Action Plan Template List",
+  "routeType" : "list-0PR",
+  "type" : "route",
+  "urlPrefix" : "actionplantemplate"
+}

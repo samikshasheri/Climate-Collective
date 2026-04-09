@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "92388379-a4ca-49a4-bdbc-c12aa15c7457",
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "configurationTags" : [ ],
+  "devName" : "service_providers__c",
+  "id" : "d98f0503-d8eb-47ca-8fe6-7787f23168c0",
+  "label" : "Discover",
+  "pageAccess" : "UseParent",
+  "routeType" : "custom-service-providers",
+  "type" : "route",
+  "urlPrefix" : "discover"
+}

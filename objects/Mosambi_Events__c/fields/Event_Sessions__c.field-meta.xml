@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Event_Sessions__c</fullName>
+    <label>Event Sessions</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Keynote address</fullName>
+                <default>false</default>
+                <label>Keynote address</label>
+            </value>
+            <value>
+                <fullName>Panel discussion</fullName>
+                <default>false</default>
+                <label>Panel discussion</label>
+            </value>
+            <value>
+                <fullName>Fireside chat</fullName>
+                <default>false</default>
+                <label>Fireside chat</label>
+            </value>
+            <value>
+                <fullName>Expert talk</fullName>
+                <default>false</default>
+                <label>Expert talk</label>
+            </value>
+            <value>
+                <fullName>Lightning talks</fullName>
+                <default>false</default>
+                <label>Lightning talks</label>
+            </value>
+            <value>
+                <fullName>Case study presentation</fullName>
+                <default>false</default>
+                <label>Case study presentation</label>
+            </value>
+            <value>
+                <fullName>Show-and-tell session</fullName>
+                <default>false</default>
+                <label>Show-and-tell session</label>
+            </value>
+            <value>
+                <fullName>Product / solution walkthrough</fullName>
+                <default>false</default>
+                <label>Product / solution walkthrough</label>
+            </value>
+            <value>
+                <fullName>Research presentation</fullName>
+                <default>false</default>
+                <label>Research presentation</label>
+            </value>
+            <value>
+                <fullName>Roundtable discussion</fullName>
+                <default>false</default>
+                <label>Roundtable discussion</label>
+            </value>
+            <value>
+                <fullName>Breakout session</fullName>
+                <default>false</default>
+                <label>Breakout session</label>
+            </value>
+            <value>
+                <fullName>Workshop</fullName>
+                <default>false</default>
+                <label>Workshop</label>
+            </value>
+            <value>
+                <fullName>Masterclass</fullName>
+                <default>false</default>
+                <label>Masterclass</label>
+            </value>
+            <value>
+                <fullName>Networking</fullName>
+                <default>false</default>
+                <label>Networking</label>
+            </value>
+            <value>
+                <fullName>Curated matchmaking</fullName>
+                <default>false</default>
+                <label>Curated matchmaking</label>
+            </value>
+            <value>
+                <fullName>Speed networking</fullName>
+                <default>false</default>
+                <label>Speed networking</label>
+            </value>
+            <value>
+                <fullName>Peer-learning circle</fullName>
+                <default>false</default>
+                <label>Peer-learning circle</label>
+            </value>
+            <value>
+                <fullName>Community meetup</fullName>
+                <default>false</default>
+                <label>Community meetup</label>
+            </value>
+            <value>
+                <fullName>Social mixer</fullName>
+                <default>false</default>
+                <label>Social mixer</label>
+            </value>
+            <value>
+                <fullName>Investor–founder connect</fullName>
+                <default>false</default>
+                <label>Investor–founder connect</label>
+            </value>
+            <value>
+                <fullName>Buyer–seller meet</fullName>
+                <default>false</default>
+                <label>Buyer–seller meet</label>
+            </value>
+            <value>
+                <fullName>Mentor office hours</fullName>
+                <default>false</default>
+                <label>Mentor office hours</label>
+            </value>
+            <value>
+                <fullName>Open office hours</fullName>
+                <default>false</default>
+                <label>Open office hours</label>
+            </value>
+            <value>
+                <fullName>Pitch session</fullName>
+                <default>false</default>
+                <label>Pitch session</label>
+            </value>
+            <value>
+                <fullName>Demo day</fullName>
+                <default>false</default>
+                <label>Demo day</label>
+            </value>
+            <value>
+                <fullName>Startup showcase</fullName>
+                <default>false</default>
+                <label>Startup showcase</label>
+            </value>
+            <value>
+                <fullName>Innovation challenge finals</fullName>
+                <default>false</default>
+                <label>Innovation challenge finals</label>
+            </value>
+            <value>
+                <fullName>Investor AMA</fullName>
+                <default>false</default>
+                <label>Investor AMA</label>
+            </value>
+            <value>
+                <fullName>Policy dialogue</fullName>
+                <default>false</default>
+                <label>Policy dialogue</label>
+            </value>
+            <value>
+                <fullName>Closed-door strategy roundtable</fullName>
+                <default>false</default>
+                <label>Closed-door strategy roundtable</label>
+            </value>
+            <value>
+                <fullName>White-paper launch session</fullName>
+                <default>false</default>
+                <label>White-paper launch session</label>
+            </value>
+            <value>
+                <fullName>Training session</fullName>
+                <default>false</default>
+                <label>Training session</label>
+            </value>
+            <value>
+                <fullName>Bootcamp module</fullName>
+                <default>false</default>
+                <label>Bootcamp module</label>
+            </value>
+            <value>
+                <fullName>Skill-building clinic</fullName>
+                <default>false</default>
+                <label>Skill-building clinic</label>
+            </value>
+            <value>
+                <fullName>Train-the-trainer session</fullName>
+                <default>false</default>
+                <label>Train-the-trainer session</label>
+            </value>
+            <value>
+                <fullName>Tool demo &amp; training</fullName>
+                <default>false</default>
+                <label>Tool demo &amp; training</label>
+            </value>
+            <value>
+                <fullName>Awards ceremony</fullName>
+                <default>false</default>
+                <label>Awards ceremony</label>
+            </value>
+            <value>
+                <fullName>Press conference</fullName>
+                <default>false</default>
+                <label>Press conference</label>
+            </value>
+            <value>
+                <fullName>Report launch</fullName>
+                <default>false</default>
+                <label>Report launch</label>
+            </value>
+            <value>
+                <fullName>Announcement session</fullName>
+                <default>false</default>
+                <label>Announcement session</label>
+            </value>
+            <value>
+                <fullName>Community town hall</fullName>
+                <default>false</default>
+                <label>Community town hall</label>
+            </value>
+            <value>
+                <fullName>Closing reflections</fullName>
+                <default>false</default>
+                <label>Closing reflections</label>
+            </value>
+            <value>
+                <fullName>Networking reception</fullName>
+                <default>false</default>
+                <label>Networking reception</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>5</visibleLines>
+</CustomField>

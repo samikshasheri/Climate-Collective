@@ -1,0 +1,39 @@
+{
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "e0e6c50f-625b-4349-afd9-1bdd46a1b904",
+  "label" : "Mosambi Events Related List",
+  "regions" : [ {
+    "id" : "35f5308d-5a14-4708-9104-66052a975eed",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customTitle" : "",
+        "parentRecordId" : "{!recordId}",
+        "relatedListName" : "{!relationshipApiName}",
+        "showBreadCrumbs" : true,
+        "showCustomTitle" : false,
+        "showManualRefreshButton" : true,
+        "showRowNumbers" : true
+      },
+      "componentName" : "forceCommunity:relatedList",
+      "id" : "a51d5ed5-e6c9-4724-879a-90bcc9c07375",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "734fc622-7534-4253-a507-8b55ac67e7b3",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "6fe7cc23-ee89-435d-9293-f4b811fc39c5",
+    "regionName" : "footer",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "relatedlist-a0X"
+}

@@ -1,0 +1,82 @@
+{
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "d5202b52-5ace-4e3e-9fc5-b28284113f15",
+  "label" : "Mosambi Events Detail",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "richTextValue" : "<h1 style=\"text-align: center;\"><strong style=\"font-size: 36px;\">Event Details</strong></h1>"
+      },
+      "componentName" : "forceCommunity:richTextInline",
+      "id" : "f7e77712-040c-4636-8664-ab197acacbdd",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "7bc6b6d2-bae8-4c1b-8860-18c8192a5654",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "detailsTabLabel" : "Details",
+        "discussionsTabLabel" : "Feed",
+        "recordId" : "{!recordId}",
+        "relatedTabLabel" : "Related",
+        "showLegacyActivityComposer" : false,
+        "tab1Type" : "details",
+        "tab2Type" : "none",
+        "tab3Type" : "none",
+        "tab4Type" : "none",
+        "timelineTabLabel" : "Activity"
+      },
+      "componentName" : "forceCommunity:recordHomeTabs",
+      "id" : "0bb835e9-7643-421e-af61-a7838224b11f",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "2834fda6-be24-40a1-8c0d-54fffdc6fee2",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "clientVersion" : "WebV1",
+        "deploymentName" : "Service_Deployment",
+        "hideChatButtonOnLoad" : "Default",
+        "isExpSiteAuthMode" : false,
+        "scrtUrl" : "https://climatecollectivefoundation.my.salesforce-scrt.com",
+        "siteEndpoint" : "https://climatecollectivefoundation.my.site.com/ESWServiceDeployment1774350183544"
+      },
+      "componentName" : "experience_messaging:embeddedMessaging",
+      "id" : "3443b9aa-890c-4962-924f-1d8812f8af69",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "1e0569c6-aa42-48c0-a358-638431c343f6",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "{!Record._Object}: {!Record._Title}"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "189f571c-d942-4ceb-b625-2e1811530583",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "a414ee4d-ac41-47e0-8b4f-3d7fa8fb08f7",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "detail-a0X"
+}

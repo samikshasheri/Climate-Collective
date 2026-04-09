@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NavigationMenu xmlns="http://soap.sforce.com/2006/04/metadata">
+    <container>Mosambi</container>
+    <containerType>Network</containerType>
+    <label>Default Navigation</label>
+    <navigationMenuItem>
+        <label>Connect</label>
+        <position>1</position>
+        <publiclyAvailable>true</publiclyAvailable>
+        <target>/connect</target>
+        <type>InternalLink</type>
+    </navigationMenuItem>
+    <navigationMenuItem>
+        <label>Feed</label>
+        <position>2</position>
+        <publiclyAvailable>true</publiclyAvailable>
+        <target>/feed</target>
+        <type>InternalLink</type>
+    </navigationMenuItem>
+    <navigationMenuItem>
+        <label>Market Place</label>
+        <position>3</position>
+        <publiclyAvailable>true</publiclyAvailable>
+        <target>/market-place</target>
+        <type>InternalLink</type>
+    </navigationMenuItem>
+    <navigationMenuItem>
+        <label>Acceleration Programs</label>
+        <position>4</position>
+        <publiclyAvailable>true</publiclyAvailable>
+        <subMenu>
+            <navigationMenuItem>
+                <label>Active Programs</label>
+                <position>0</position>
+                <publiclyAvailable>true</publiclyAvailable>
+                <target>/active-programs</target>
+                <type>InternalLink</type>
+            </navigationMenuItem>
+            <navigationMenuItem>
+                <label>Collaborations</label>
+                <position>1</position>
+                <publiclyAvailable>true</publiclyAvailable>
+                <target>/collaborations</target>
+                <type>InternalLink</type>
+            </navigationMenuItem>
+        </subMenu>
+        <type>MenuLabel</type>
+    </navigationMenuItem>
+    <navigationMenuItem>
+        <label>Events</label>
+        <position>5</position>
+        <publiclyAvailable>false</publiclyAvailable>
+        <target>/events</target>
+        <type>InternalLink</type>
+    </navigationMenuItem>
+    <navigationMenuItem>
+        <label>Discover</label>
+        <position>6</position>
+        <publiclyAvailable>true</publiclyAvailable>
+        <target>/discover</target>
+        <type>InternalLink</type>
+    </navigationMenuItem>
+    <navigationMenuItem>
+        <label>Articles</label>
+        <position>7</position>
+        <publiclyAvailable>true</publiclyAvailable>
+        <target>/knowledge-articles</target>
+        <type>InternalLink</type>
+    </navigationMenuItem>
+    <navigationMenuItem>
+        <label>Contact Support</label>
+        <position>8</position>
+        <publiclyAvailable>true</publiclyAvailable>
+        <target>/contactsupport</target>
+        <type>InternalLink</type>
+    </navigationMenuItem>
+</NavigationMenu>

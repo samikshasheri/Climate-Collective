@@ -1,0 +1,134 @@
+{
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "componentName" : "siteforce:sldsTwoCol48Layout",
+  "dataProviders" : [ ],
+  "id" : "93cc543d-15fb-41c6-b6d7-7e5804646148",
+  "label" : "Foundations",
+  "regions" : [ {
+    "id" : "35113032-86ec-49ff-8b4b-8f8bace14a20",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : { },
+      "componentName" : "c:topThreeEvents",
+      "id" : "62469070-927e-4002-a6d1-56c3896064de",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "b733640d-90f9-42b7-9e06-9ab6f83109a3",
+    "regionName" : "featured",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "height" : "410",
+        "recordId" : "CHBCqfQUGDovRLppODlRifINizajux1"
+      },
+      "componentName" : "forceCommunity:dashboard",
+      "id" : "ca03ddf4-f7ae-4d3d-937e-e6ad14afc977",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : { },
+      "componentName" : "c:announcementBanner",
+      "id" : "bb387b3c-3755-41f9-8e1f-96887cfdbd92",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "display" : "LEVELS_POINTS",
+        "excludeInternalUsers" : false,
+        "knowledgeLabel" : "Knows about",
+        "numberOfUsers" : 5,
+        "showContextUser" : false,
+        "showTooltip" : false,
+        "showUserRank" : false,
+        "title" : "Leaderboard",
+        "tooltipText" : "Earn points and climb to new levels when you contribute in the experience!"
+      },
+      "componentName" : "forceCommunity:reputationLeaderboard42",
+      "id" : "4c65f378-d7ef-4f39-805a-2f4572fdf8bc",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "b6fe05cd-77b2-4514-907a-91ae0bb16ee1",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : { },
+      "componentName" : "c:accountProfile",
+      "id" : "a01c2114-acbb-4a84-b012-47e4ae8fa521",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : { },
+      "componentName" : "c:topThreeEvents",
+      "id" : "00a3cc21-b939-49a8-9ace-4b6237c4d10a",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "buttonLabel" : "Give",
+        "userBadgesTitle" : "Recognition Badges",
+        "userId" : "{!recordId}"
+      },
+      "componentName" : "forceCommunity:userRecognitions",
+      "id" : "63f088b5-774a-42b3-a22c-b1adceb416f6",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "467f4a5c-0398-4c15-b297-53921bc501de",
+    "regionName" : "sidebar",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "clientVersion" : "WebV1",
+        "deploymentName" : "Service_Deployment",
+        "hideChatButtonOnLoad" : "Default",
+        "isExpSiteAuthMode" : false,
+        "scrtUrl" : "https://climatecollectivefoundation.my.salesforce-scrt.com",
+        "siteEndpoint" : "https://climatecollectivefoundation.my.site.com/ESWServiceDeployment1774350183544"
+      },
+      "componentName" : "experience_messaging:embeddedMessaging",
+      "id" : "82eed6a9-4591-451c-9fc4-6b950b4724f2",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "5bac0fec-4daa-461e-83bc-f36839cdcd4c",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Home"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "ab538bd8-1f10-490f-9c0e-23c49455dd12",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "a97ff9a5-a48b-4507-9946-a3f56184dada",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  }, {
+    "id" : "262bbfa5-c260-4cce-b4f3-4331efc7be7e",
+    "regionName" : "sidebarAlt",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Home",
+  "type" : "view",
+  "viewType" : "home"
+}

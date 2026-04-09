@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingGuestRules>
+        <fullName>Mosambi_Guest_Access</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>Mosambi Guest Access</label>
+        <sharedTo>
+            <guestUser>Mosambi</guestUser>
+        </sharedTo>
+        <criteriaItems>
+            <field>Username</field>
+            <operation>equals</operation>
+            <value>null</value>
+        </criteriaItems>
+        <includeHVUOwnedRecords>false</includeHVUOwnedRecords>
+    </sharingGuestRules>
+    <sharingOwnerRules>
+        <fullName>Share_user_with_community_users</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>Share user with community users</label>
+        <sharedTo>
+            <allCustomerPortalUsers></allCustomerPortalUsers>
+        </sharedTo>
+        <sharedFrom>
+            <allCustomerPortalUsers></allCustomerPortalUsers>
+        </sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>

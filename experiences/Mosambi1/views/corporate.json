@@ -1,0 +1,141 @@
+{
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "componentName" : "siteforce:sldsTwoCol48Layout",
+  "dataProviders" : [ ],
+  "id" : "b0df9d23-ea41-4214-86e7-884316ae22ee",
+  "label" : "Corporate",
+  "regions" : [ {
+    "id" : "0934be59-a409-43e9-add4-6fedaaeac480",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : { },
+      "componentName" : "c:topThreeEvents",
+      "id" : "2e2a04e4-da96-47a5-88c5-b134bce6b13c",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : { },
+      "componentName" : "c:announcementBanner",
+      "id" : "f9704bd2-ba75-464a-8e38-3253abcf54f2",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "98939b95-85e6-41e6-97cb-c10a39231153",
+    "regionName" : "featured",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "height" : "410",
+        "recordId" : "CHBCqfQUGDovRLppODlRifINizajux1"
+      },
+      "componentName" : "forceCommunity:dashboard",
+      "id" : "ccc83598-2950-45b1-90ce-e900d030b4d8",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : { },
+      "componentName" : "c:announcementBanner",
+      "id" : "31698db4-63a5-4b73-a6da-f27933821bf4",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "display" : "LEVELS_POINTS",
+        "excludeInternalUsers" : false,
+        "knowledgeLabel" : "Knows about",
+        "numberOfUsers" : 5,
+        "showContextUser" : false,
+        "showTooltip" : false,
+        "showUserRank" : false,
+        "title" : "Leaderboard",
+        "tooltipText" : "Earn points and climb to new levels when you contribute in the experience!"
+      },
+      "componentName" : "forceCommunity:reputationLeaderboard42",
+      "id" : "9c1cb409-dbb2-4b1c-b76a-6bc940dc8f60",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "4ab6693d-bb04-4636-a4c1-6981687de2b6",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : { },
+      "componentName" : "c:accountProfile",
+      "id" : "dc481e6e-598d-4c94-a04a-b8ce0454e621",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : { },
+      "componentName" : "c:topThreeEvents",
+      "id" : "d184eb8f-0190-4d2c-ae07-d3e6d49ada12",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "buttonLabel" : "Give",
+        "userBadgesTitle" : "Recognition Badges",
+        "userId" : "{!recordId}"
+      },
+      "componentName" : "forceCommunity:userRecognitions",
+      "id" : "94c7ff83-1e2a-4ecf-953d-83af60c04b11",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "d435576d-f6d2-4c37-9be7-6ac5b2cf2a54",
+    "regionName" : "sidebar",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "clientVersion" : "WebV1",
+        "deploymentName" : "Service_Deployment",
+        "hideChatButtonOnLoad" : "Default",
+        "isExpSiteAuthMode" : false,
+        "scrtUrl" : "https://climatecollectivefoundation--ccfuat.sandbox.my.salesforce-scrt.com",
+        "siteEndpoint" : "https://climatecollectivefoundation.my.site.com/ESWServiceDeployment1774350183544"
+      },
+      "componentName" : "experience_messaging:embeddedMessaging",
+      "id" : "9c68784d-3c74-4e1a-bfdc-2a253a1ba00d",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "6be43e2e-cd8d-41ca-8782-e51f26e1af84",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Home"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "bdf11286-7c2c-4b39-8d6e-4b9b6005bf75",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "81b9cb29-1476-4985-89c0-8caeed6ee6bd",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  }, {
+    "id" : "dc252917-4899-4ecc-9a56-bf756ecb2883",
+    "regionName" : "sidebarAlt",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Home",
+  "type" : "view",
+  "viewType" : "home"
+}

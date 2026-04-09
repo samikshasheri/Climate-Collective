@@ -1,0 +1,209 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 10-01-2025
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+    <div class="join-container">
+        <div class="header">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                class="lucide lucide-sparkles h-5 w-5 text-primary" aria-hidden="true">
+                <path
+                    d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z">
+                </path>
+                <path d="M20 2v4"></path>
+                <path d="M22 4h-4"></path>
+                <circle cx="4" cy="20" r="2"></circle>
+            </svg>
+            <h2>Ready to join?</h2>
+        </div>
+        <p class="subtext">Choose how you would like to Register</p>
+
+        <div class="role-buttons">
+            <button class={individualClass} onclick={handleIndividual}>
+                <lightning-icon icon-name="utility:user" size="x-small" class="role-icon"></lightning-icon>
+                Individual contributor
+            </button>
+
+            <button class={businessClass} onclick={handleBusiness}>
+                <lightning-icon icon-name="utility:company" size="x-small" class="role-icon"></lightning-icon>
+                Organization
+            </button>
+
+            <button class="register-btn" onclick={handleRegister}>
+                Register now
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <template if:true={showModal}>
+        <section class="backdrop" onclick={closeIfBackdrop}></section>
+
+        <section class="modal">
+            <header class="modal__header">
+                <div class="modal__title">
+                    Register – {modalHeading}
+                </div>
+                <button class="modal__close" title="Close" onclick={closeModal}>
+                    <lightning-icon icon-name="utility:close" size="small"></lightning-icon>
+                </button>
+            </header>
+
+            <div class="modal__body">
+                <form class="registration-form">
+                    <div class="modal-form">
+                        <div class="slds-grid slds-wrap slds-gutters ">
+                            <template if:false={isBusiness}>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <lightning-input label="First Name" placeholder="e.g.Jane" value={form.firstName}
+                                        required onchange={onInput} pattern="^[A-Za-z ]+$"
+                                        message-when-pattern-mismatch="Only alphabets are allowed" onfocus={handleFocus}
+                                        onblur={handleBlur} name="firstName" message-when-value-missing="This field is required.">
+                                    </lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <lightning-input label="Last Name" placeholder="e.g.Doe" value={form.lastName}
+                                        required onchange={onInput} pattern="^[A-Za-z ]+$"
+                                        message-when-pattern-mismatch="Only alphabets are allowed" onfocus={handleFocus}
+                                        onblur={handleBlur} name="lastName" message-when-value-missing="This field is required.">
+                                    </lightning-input>
+                                </div>
+                            </template>
+
+                            <!-- Only for Business -->
+                            <template if:true={isBusiness}>
+                                <div class="slds-col slds-size_1-of-1">
+                                    <lightning-input label="Organization Name" value={form.orgName} required
+                                        onchange={onInput} placeholder="eg. Company Name" name="orgName" message-when-value-missing="This field is required.">
+                                    </lightning-input>
+                                </div>
+                            </template>
+
+                            <!-- Email & Phone side-by-side -->
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input label="Email" type="email" placeholder="e.g.jane@company.com"
+                                    message-when-bad-input="Enter a valid email address (example: john.doe@email.com)"
+                                    value={form.email} required onfocus={handleFocus} onblur={handleBlur}
+                                    onchange={handleEmailChange}
+                                    pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[A-Za-z]{2,}$" name="email" message-when-value-missing="This field is required.">
+                                </lightning-input>
+                            </div>
+
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input label="Phone" type="tel" name="phone" placeholder="e.g.+14155552671"
+                                    value={form.phone} maxlength="16" required
+                                    message-when-pattern-mismatch="Enter a valid phone number"
+                                    onchange={handlePhoneChange} onfocus={handleFocus} onblur={handleBlur} message-when-value-missing="This field is required.">
+                                </lightning-input>
+                            </div>
+                            
+                              <!-- Community Identity -->
+                            <div data-field="communityIdentity" class="slds-col slds-size_1-of-1">
+                                <c-universal-picklist label="Community Identity" name="communityIdentity"
+                                    options={communityIdentityFiltered} value={form.communityIdentity} required
+                                    onchange={handlePicklistChange} ontoggle={handlePicklistToggle}>
+                                </c-universal-picklist>
+                                <template if:true={communityIdentityError}>
+                                    <div class="dependent-error">{communityIdentityError}</div>
+                                </template>
+                            </div>
+
+                            <!-- Associated Contact -->
+                            <div data-field="associatedContact" class="slds-col slds-size_1-of-1">
+                                <c-universal-picklist label="Associated Contact" name="associatedContact"
+                                    options={associatedContact} value={form.associatedContact} required
+                                    external-error={associatedContactError} onchange={handlePicklistChange}
+                                    ontoggle={handlePicklistToggle}>
+                                </c-universal-picklist>
+        
+                            </div>
+
+
+                            <div class="slds-col slds-size_1-of-1">
+                                <lightning-dual-listbox name="domain3" label="Domain" source-label="Available Domains"
+                                    selected-label="Selected Domains"
+                                    field-level-help="Choose one or more domains that apply." options={domain3Options}
+                                    value={form.domain3} onchange={onMultiSelectChange} required>
+                                </lightning-dual-listbox>
+                            </div>
+                            <!-- 🔹 Show free text ONLY when Other is selected -->
+                            <template if:true={showOtherDomainInput}>
+                                <div class="slds-col slds-size_1-of-1">
+                                    <lightning-input type="text" label="Specify Other Domain" name="otherDomain"
+                                        value={form.otherDomain} onchange={onInput} required>
+                                    </lightning-input>
+                                </div>
+                            </template>
+                            <!-- 🔹 Location heading + Mailing fields (Address Search removed) -->
+                            <div class="slds-col slds-size_1-of-1">
+                                <div style="font-weight:600; margin-bottom:0.5rem;">Location</div>
+                            </div>
+
+                            <!-- 🔹 Mailing Address -->
+                            <!-- Country -->
+                            <div data-field="mailingCountry" class="slds-col slds-size_1-of-2">
+                                <c-universal-picklist label="Country" name="mailingCountry" options={countryOptions}
+                                    value={form.mailingCountry} required onchange={handlePicklistChange}
+                                    ontoggle={handlePicklistToggle}>
+                                </c-universal-picklist>
+                                <template if:true={countryError}>
+                                    <div class="dependent-error">{countryError}</div>
+                                </template>
+                            </div>
+
+                            <!-- State -->
+                            <div data-field="mailingState" class="slds-col slds-size_1-of-2">
+                                <c-universal-picklist label="State / Province" name="mailingState"
+                                    options={stateOptions} value={form.mailingState} required
+                                    external-error={stateError} onchange={handlePicklistChange}
+                                    ontoggle={handlePicklistToggle}>
+                                </c-universal-picklist>
+                               </div>
+
+                            <div class="slds-col slds-size_1-of-1">
+                                <lightning-input label="Street" name="mailingStreet" value={form.mailingStreet}
+                                    onchange={validateSafeText} required pattern="^[A-Za-z0-9 ,./-]+$"
+                                    message-when-pattern-mismatch="Street can contain letters, numbers, spaces and , . / - only" message-when-value-missing="This field is required.">
+                                </lightning-input>
+                            </div>
+
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input label="City" name="mailingCity" value={form.mailingCity}
+                                    onchange={validateSafeText} required pattern="^[A-Za-z .-]+$"
+                                    message-when-pattern-mismatch="City can contain alphabets, spaces, . and - only" message-when-value-missing="This field is required.">
+                                </lightning-input>
+                            </div>
+
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input label="Zip / Postal Code" name="mailingPostalCode"
+                                    value={form.mailingPostalCode} onchange={handleZipChange} required maxlength="10"
+                                    pattern="^[A-Za-z0-9]+(-[A-Za-z0-9]+)?$"
+                                    message-when-pattern-mismatch="Enter a valid  pincode" message-when-value-missing="This field is required.">
+                                </lightning-input>
+                            </div>
+
+                            <div data-field="timeZone" class="slds-col slds-size_1-of-1">
+                                <c-universal-picklist label="Time Zone" name="timeZone" options={timeZoneOptions}
+                                    value={timeZone} required onchange={handlePicklistChange}
+                                    ontoggle={handlePicklistToggle}>
+                                </c-universal-picklist>
+                               
+
+                            </div>
+                            </div>
+                    </div>
+                </form>
+            </div>
+
+            <footer class="modal__footer">
+                <lightning-button variant="neutral" label="Cancel" onclick={closeModal}></lightning-button>
+                <lightning-button variant="brand" label="Submit" onclick={submitForm} class="slds-m-left_small">
+                </lightning-button>
+            </footer>
+        </section>
+    </template>
+</template>

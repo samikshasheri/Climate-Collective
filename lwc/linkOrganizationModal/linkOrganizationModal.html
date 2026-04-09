@@ -1,0 +1,101 @@
+<template>
+    <c-button-wrapper class="link-btn" onclick={handleOpenDialog}>
+        <span>Link Organization</span>
+    </c-button-wrapper>
+    <c-dialog is-open={isOpen} show-close-button={isOpen} close-on-overlay-click={isOpen} onclose={handleClose}>
+
+        <c-dialog-header>
+            <c-dialog-title>{stepTitle}</c-dialog-title>
+        </c-dialog-header>
+
+        <div class="modal-content">
+
+            <!-- Search Step -->
+            <template if:true={isSearchStep}>
+                <div class="space-y-4">
+                    <div>
+                        <c-label-wrapper>Search Company</c-label-wrapper>
+                        <c-textarea-wrapper value={searchTerm} placeholder="Search existing companies..."
+                            onchange={handleSearchChange} variant="searchVariant" validate-on-change="true">
+                        </c-textarea-wrapper>
+                    </div>
+
+                    <div class="company-list">
+                        <template if:true={hasFilteredCompanies}>
+                            <template for:each={accounts} for:item="company">
+                                <button key={company.id} class="company-item" data-id={company.id}
+                                    onclick={handleCompanySelect}>
+                                    <p class="company-name">{company.name}</p>
+                                </button>
+                            </template>
+                        </template>
+
+                        <template if:false={hasFilteredCompanies}>
+                            <div class="no-results">
+                                <template if:true={searchTermExist}>
+                                    {searchText}
+                                </template>
+                                <template if:false={searchTermExist}>
+                                    Type to search for a company
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+
+                    <div class="footer-btn">
+                        <c-button-wrapper variant="outline" onclick={closeDialog}>
+                            Cancel
+                        </c-button-wrapper>
+                        <c-button-wrapper onclick={handleLinkCompany} disabled={disableBtn}>
+                            Link Organization
+                        </c-button-wrapper>
+                    </div>
+
+                </div>
+            </template>
+
+            <!-- Confirmation Step -->
+            <template if:true={isRoleStep}>
+                <div class="space-y-4">
+                    <div class="selected-company">
+                        <p class="small-text">Selected Company</p>
+                        <p class="large-text">{selectedCompany.name}</p>
+                        <p class="small-text-muted">{selectedCompany.description}</p>
+                    </div>
+
+                    <p class="small-text-muted">
+                        An approval request will be sent to link this organization to your profile.
+                    </p>
+                    <div class="m-2">
+                        <c-dialog-title>Your Info</c-dialog-title>
+                        <div class="team m-2">
+                            <div>
+                                <c-label-wrapper required="true">Designation</c-label-wrapper>
+                                <c-custom-select options={memberTypeOptions} name="memberType"
+                                    value={formData.memberType} onselect={handleChange}></c-custom-select>
+                            </div>
+                            <div>
+                                <c-label-wrapper>LinkedIn</c-label-wrapper>
+                                <c-input-wrapper type="text" name="linkedin" value={formData.linkedin}
+                                    onchange={handleChange} validate-on-change="true"></c-input-wrapper>
+                            </div>
+                        </div>
+                    </div>
+                    <c-dialog-footer>
+                        <div class="footer-btn">
+                            <c-button-wrapper variant="outline" onclick={handleBack}>
+                                Back
+                            </c-button-wrapper>
+                            <c-button-wrapper onclick={handleLinkCompany}>
+                                Link Organization
+                            </c-button-wrapper>
+                        </div>
+                    </c-dialog-footer>
+                </div>
+            </template>
+        </div>
+    </c-dialog>
+    <template if:true={isLoading}>
+        <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+    </template>
+</template>

@@ -1,0 +1,147 @@
+<template>
+    
+    <c-dialog is-open={isDialogOpen} show-close-button={isDialogOpen} close-on-overlay-click={isDialogOpen}
+        onclose={handleClose} width="mdScreen">
+
+        <c-dialog-header>
+            <c-dialog-title>{modalTitle}</c-dialog-title>
+        </c-dialog-header>
+
+        <form class="modal-form">
+
+            <!-- Details of Fund -->
+            <div class="form-group grid-full-width">
+                <c-label-wrapper required="true"> Details about active funds</c-label-wrapper>
+                <c-textarea-wrapper name="aboutActiveFunds" validate-on-blur="true" value={formData.aboutActiveFunds}
+                    onchange={handleInputChange}>
+                </c-textarea-wrapper>
+            </div>
+            <!-- Description of Fund -->
+            <div class="form-group grid-full-width">
+                <c-label-wrapper required="true"> Description of Fund</c-label-wrapper>
+                <c-textarea-wrapper name="fundDescription" validate-on-blur="true" value={formData.fundDescription}
+                    onchange={handleInputChange}>
+                </c-textarea-wrapper>
+            </div>
+
+            <!-- Fund Managers -->
+            <div class="form-group">
+                <c-label-wrapper>Fund Manager</c-label-wrapper>
+                <c-input-wrapper name="fundManagers" value={formData.fundManagers} onchange={handleInputChange}
+                    placeholder="Names of fund managers" validate-on-change="true">
+                </c-input-wrapper>
+            </div>
+
+            <!-- Fund Size -->
+            <div class="form-group">
+                <c-label-wrapper>Fund Size</c-label-wrapper>
+                <c-input-wrapper type="number" name="fundSize" value={formData.fundSize} onchange={handleInputChange}
+                    placeholder="eg: 5000" validate-on-change="true" custom-validation-type='NUMBER'>
+                </c-input-wrapper>
+            </div>
+
+            <!-- Fund Manager Description -->
+            <div class="form-group grid-full-width">
+                <c-label-wrapper>Description of Fund Manager(s)</c-label-wrapper>
+                <c-textarea-wrapper name="fundManagerDescription" value={formData.fundManagerDescription}
+                    onchange={handleInputChange} validate-on-blur="true">
+                </c-textarea-wrapper>
+            </div>
+
+
+            <!-- Avg Cheque Size -->
+            <div class="form-group">
+                <c-label-wrapper>Average Cheque Size</c-label-wrapper>
+                <c-input-wrapper type="number" name="averageChequeSize" value={formData.averageChequeSize}
+                    onchange={handleInputChange} placeholder="e.g. 500000" validate-on-change="true" custom-validation-type='RANGE_NUMBER'> 
+                </c-input-wrapper>
+            </div>
+
+            <!-- Startup Lifecycle -->
+            <div class="form-group">
+                <c-label-wrapper required="true"> Where in Startup Lifecycle?</c-label-wrapper>
+                <c-custom-select options={lifecycleOptions} value={formData.startupLifecycle} name="startupLifecycle"
+                    onselect={handleSelect}>
+                </c-custom-select>
+            </div>
+
+            <!-- Requirements -->
+            <div class="form-group grid-full-width">
+                <c-label-wrapper required="true"> Requirements List</c-label-wrapper>
+                <c-textarea-wrapper name="requirements" validate-on-blur="true" value={formData.requirements}
+                    onchange={handleInputChange} placeholder="Basic requirements startups must fulfill">
+                </c-textarea-wrapper>
+            </div>
+
+
+            <!-- Focus of Fund -->
+            <div class="form-group grid-full-width">
+                <c-label-wrapper required="true"> Focus of Fund </c-label-wrapper>
+                <c-multi-select-dropdown options={domainOptions} value={formData.fundFocus} name="fundFocus"
+                    onselect={handleSelect}>
+                </c-multi-select-dropdown>
+            </div>
+
+            <!-- Countries -->
+            <div class="form-group grid-full-width">
+                <c-label-wrapper required="true"> Countries of Investment</c-label-wrapper>
+                <c-multi-select-dropdown options={countryOptions} value={formData.investmentCountries}
+                    name="investmentCountries" onselect={handleSelect}>
+                </c-multi-select-dropdown>
+            </div>
+
+            <!-- Preferred Deal Size -->
+            <div class="form-group">
+                <c-label-wrapper required="true"> Preferred Deal Size</c-label-wrapper>
+                <c-input-wrapper  type="number" name="preferredDealSize" validate-on-change="true" value={formData.preferredDealSize}
+                    onchange={handleInputChange} placeholder="value" custom-validation-type='RANGE_NUMBER'>
+                </c-input-wrapper>
+            </div>
+
+            <!-- Geography Focus -->
+            <div class="form-group">
+                <c-label-wrapper>Geography Focus</c-label-wrapper>
+                <c-textarea-wrapper name="geographyFocus" validate-on-change="true" value={formData.geographyFocus}
+                    onchange={handleInputChange}>
+                </c-textarea-wrapper>
+            </div>
+
+            <!-- Inviting Other Investors -->
+            <div class="form-group">
+                <c-label-wrapper required="true"> Inviting Other Investors?</c-label-wrapper>
+                <c-custom-select options={yesNoOptions} value={formData.invitingOtherInvestors}
+                    name="invitingOtherInvestors" onselect={handleSelect}>
+                </c-custom-select>
+            </div>
+
+            <!-- Deal Type -->
+            <div class="form-group">
+                <c-label-wrapper>Deal Type</c-label-wrapper>
+                <c-custom-select options={dealTypeOptions} value={formData.dealType} name="dealType"
+                    onselect={handleSelect}>
+                </c-custom-select>
+            </div>
+
+            <!-- Apply Link -->
+            <div class="form-group">
+                <c-label-wrapper>Link for Startups to Apply</c-label-wrapper>
+                <c-input-wrapper type="url" name="applyLink" validate-on-change="true" value={formData.applyLink}
+                    onchange={handleInputChange} custom-validation-type='URL'>
+                </c-input-wrapper>
+            </div>
+
+        </form>
+        <c-dialog-footer>
+            <c-button-wrapper variant="outline" onclick={closeDialog}>
+                Cancel
+            </c-button-wrapper>
+            <c-button-wrapper onclick={handleSubmit}>
+                Save
+            </c-button-wrapper>
+        </c-dialog-footer>
+
+    </c-dialog>
+    <template if:true={isLoading}>
+        <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+    </template>
+</template>

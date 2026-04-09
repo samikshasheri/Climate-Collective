@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <name>Lead Creation Notification to Service Provider</name>
+    <style>none</style>
+    <subject>New Lead Created for Your Service</subject>
+    <textOnly>Hello {!Lead.Account_name__c},
+
+We would like to inform you that {!Lead.Name} has expressed interest in your service.
+
+Lead Details:
+Customer Name: {!Lead.Name}
+Email: {!Lead.Email}
+Phone: {!Lead.Phone}
+
+Thank you for your time and attention.
+
+Best Regards,
+Mosambi Team</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

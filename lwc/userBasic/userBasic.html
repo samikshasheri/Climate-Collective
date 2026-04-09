@@ -1,0 +1,592 @@
+<template>
+    <c-card>
+        <!-- Header -->
+        <div slot="header" class="header">
+            <div>
+                <h2 class="title">User Basic Information</h2>
+            </div>
+            <template if:true={isSelf}>
+                <template if:true={showActions}>
+                    <div class="header-btn">
+                        <c-add-addtional-role onroleadded={handleUnlockNewRoleFields} onroledeleted={handleUnlockNewRoleFields} user-id={userId}></c-add-addtional-role>
+                        <c-button-wrapper variant="secondary" onclick={openDialog} disabled={isDialogLoading}>
+                            {editButtonLabel}
+                        </c-button-wrapper>
+                    </div>
+                </template>
+            </template>
+        </div>
+
+        <!-- Content (main body) -->
+        <div slot="content" class="content space-y">
+
+            <!-- Current Employment -->
+            <section class="section">
+                <template if:true={isOrganization}>
+                    <h3 class="section-title">Employee Details</h3>
+                    <div class="grid grid-1 grid-md-2 gap">
+                        <div class="field">
+                            <p class="label">Company Name</p>
+                            <a href={data.orgUrl} class="value" target="_blank">{data.currentCompany}</a>
+                            <template if:false={isOrganization}>
+                                <p>Individual</p>
+                            </template>
+                        </div>
+                        <div class="field designation-field">
+                            <p class="label">Designation</p>
+                            <template if:true={data.designation}>
+                                <p class="value">{data.designation}</p>
+                            </template>
+                            <template if:false={data.designation}>
+                                <p class="value">—</p>
+                            </template>
+                        </div>
+                        <div class="field">
+                            <p class="label">Working Type</p>
+                            <template if:true={data.workingType}>
+                                <p class="value">{data.workingType}</p>
+                            </template>
+                            <template if:false={data.workingType}>
+                                <p class="value">—</p>
+                            </template>
+                        </div>
+
+                        <div class="field inline-boolean">
+                            <p class="label">Currently working here?</p>
+                            <template if:true={data.currentlyWorking}>
+                                <p class="value">✓ Yes</p>
+                            </template>
+                            <template if:false={data.currentlyWorking}>
+                                <p class="value">✗ No</p>
+                            </template>
+                        </div>
+
+                        <div class="field">
+                            <p class="label">Start Date</p>
+                            <template if:true={data.startDate}>
+                                <p class="value">{data.startDate}</p>
+                            </template>
+                            <template if:false={data.startDate}>
+                                <p class="value">—</p>
+                            </template>
+                        </div>
+                        <div class="field">
+                            <p class="label">End Date</p>
+                            <template if:true={data.endDate}>
+                                <p class="value">{data.endDate}</p>
+                            </template>
+                            <template if:false={data.endDate}>
+                                <p class="value">—</p>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+                <div class="domainfield">
+                    <template if:true={domainRole}>
+                        <div class="field">
+                            <p class="label">Domain</p>
+                            <template for:each={data.domains} for:item="domain" for:index="sidx">
+                                <div key={domain} class="badge-wrap">
+                                    <c-badge variant="secondary">{domain}</c-badge>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+            </section>
+
+            <!-- Workplace Location -->
+            <template if:true={isOrganization}>
+                <section class="section">
+                    <h3 class="section-title">Current Workplace</h3>
+                    <div class="grid grid-1 grid-md-3 gap">
+                        <div class="field">
+                            <p class="label">City</p>
+                            <template if:true={data.workplaceCity}>
+                                <p class="value">{data.workplaceCity}</p>
+                            </template>
+                            <template if:false={data.workplaceCity}>
+                                <p class="value">—</p>
+                            </template>
+                        </div>
+                        <div class="field">
+                            <p class="label">State</p>
+                            <template if:true={data.workplaceState}>
+                                <p class="value">{data.workplaceState}</p>
+                            </template>
+                            <template if:false={data.workplaceState}>
+                                <p class="value">—</p>
+                            </template>
+                        </div>
+                        <div class="field">
+                            <p class="label">Country</p>
+                            <template if:true={data.workplaceCountry}>
+                                <p class="value">{data.workplaceCountry}</p>
+                            </template>
+                            <template if:false={data.workplaceCountry}>
+                                <p class="value">—</p>
+                            </template>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Job Description -->
+                <section class="section">
+                    <div class="field full-col">
+                        <p class="label">Decription about the job</p>
+                        <template if:true={data.jobDescription}>
+                            <p class="value">{data.jobDescription}</p>
+                        </template>
+                        <template if:false={data.jobDescription}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                </section>
+            </template>
+
+            <!-- Education -->
+            <section class="section">
+                <div class="field full-col">
+                    <p class="label">Education Details</p>
+                    <template if:true={data.educationDetails}>
+                        <p class="value">{data.educationDetails}</p>
+                    </template>
+                    <template if:false={data.educationDetails}>
+                        <p class="value">—</p>
+                    </template>
+                </div>
+            </section>
+
+            <!-- Skills & Social Media -->
+            <section class="section">
+                <h3 class="section-title">Skills & Social Media</h3>
+                <div class="grid grid-1 grid-md-2 gap">
+                    <div class="field">
+                        <p class="label">Skills</p>
+                        <div class="badges">
+                            <template if:true={hasSkills}>
+                                <template for:each={showSkillValues} for:item="skill" for:index="sidx">
+                                    <div key={skill} class="badge-wrap">
+                                        <c-badge variant="secondary">{skill}</c-badge>
+                                    </div>
+                                </template>
+                            </template>
+                            <template if:false={hasSkills}>
+                                <p class="value">—</p>
+                            </template>
+                        </div>
+                    </div>
+
+                    <template if:true={socialMedia}>
+                        <div class="field">
+                            <p class="label">Social Media Link</p>
+                            <div class="badges links">
+                                <template if:true={data.hasSocial}>
+                                    <div class="badge-wrap">
+                                        <c-badge variant="outline">
+                                            <a href={data.socialMedia} target="_blank" rel="noopener noreferrer"
+                                                class="link-anchor">{data.socialMedia}</a>
+                                        </c-badge>
+                                    </div>
+                                </template>
+                                <template if:false={data.hasSocial}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </section>
+
+            <!-- Contact Preferences -->
+            <section class="section">
+                <h3 class="section-title">Contact Preferences</h3>
+                <div class="grid grid-1 grid-md-2 gap">
+                    <template if:true={howToReach}>
+                        <div class="field">
+                            <p class="label">How to reach me</p>
+                            <template if:true={data.howToReach}>
+                                <p class="value">{data.howToReach}</p>
+                            </template>
+                            <template if:false={data.howToReach}>
+                                <p class="value">—</p>
+                            </template>
+                        </div>
+                    </template>
+                    <template if:true={preferredContactMode}>
+                        <div class="field">
+                            <p class="label">Preferred Public Contact Mode</p>
+                            <template if:true={data.preferredContactMode}>
+                                <p class="value">{data.preferredContactMode}</p>
+                            </template>
+                            <template if:false={data.preferredContactMode}>
+                                <p class="value">—</p>
+                            </template>
+                        </div>
+                    </template>
+                    <template if:true={publicContactMode}>
+                        <div class="field">
+                            <p class="label">Link to Preferred Contact Mode</p>
+                            <template if:true={data.preferredContactLink}>
+                                <a class="link" href={data.preferredContactLink} target="_blank"
+                                    rel="noopener noreferrer">{data.preferredContactLink}</a>
+                            </template>
+                            <template if:false={data.preferredContactLink}>
+                                <p class="value">—</p>
+                            </template>
+                        </div>
+                    </template>
+                    <template if:true={expectedResponseTime}>
+                        <div class="field">
+                            <p class="label">Expected Response Time</p>
+                            <template if:true={data.responseTime}>
+                                <p class="value">{data.responseTime}</p>
+                            </template>
+                            <template if:false={data.responseTime}>
+                                <p class="value">—</p>
+                            </template>
+                        </div>
+                    </template>
+                    <template if:true={applicationOfInvestment}>
+                        <div class="field">
+                            <p class="label">Application Of Investment</p>
+                            <template if:true={data.investmentAppLink}>
+                                <a class="value" href={data.investmentAppLink}
+                                    target="_blank">{data.investmentAppLinkFileName}</a>
+                            </template>
+                            <template if:false={data.investmentAppLink}>
+                                <p class="value">—</p>
+                            </template>
+                        </div>
+                    </template>
+                    <template if:true={pitchDeckFormat}>
+                        <div class="field">
+                            <p class="label">Pitch Deck Format</p>
+                            <template if:true={data.pitchDeckFormat}>
+                                <a class="value" href={data.pitchDeckFormat}
+                                    target="_blank">{data.pitchDeckFormatFileName}</a>
+                            </template>
+                            <template if:false={data.pitchDeckFormat}>
+                                <p class="value">—</p>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+            </section>
+            <section class="section">
+                <div>
+                    <template if:true={businessModelPitch}>
+                        <div class="field">
+                            <p class="label">Business Model</p>
+                            <template if:true={data.businessModelPitch}>
+                                <p class="value">{data.businessModelPitch}</p>
+                            </template>
+                            <template if:false={data.businessModelPitch}>
+                                <p class="value">—</p>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+            </section>
+            <section class="section">
+                <div>
+                    <template if:true={oneLinePitch}>
+                        <div class="field">
+                            <p class="label">One Line Pitch</p>
+                            <template if:true={data.oneLinePitch}>
+                                <p class="value">{data.oneLinePitch}</p>
+                            </template>
+                            <template if:false={data.oneLinePitch}>
+                                <p class="value">—</p>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+            </section>
+            <section class="section">
+                <div class="grid grid-1 grid-md-2 gap">
+                    <div class="field">
+                        <p class="label">Referral</p>
+                        <template if:true={data.referral}>
+                            <p class="value">{data.referral}</p>
+                        </template>
+                        <template if:false={data.referral}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                    <div class="field inline-boolean md-col-span-2">
+                        <p class="label">Share contact info with Mosambi users?</p>
+                        <template if:true={data.stakeholderContact}>
+                            <p class="value">✓ Yes</p>
+                        </template>
+                        <template if:false={data.stakeholderContact}>
+                            <p class="value">✗ No</p>
+                        </template>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </c-card>
+    <template if:true={isLoading}>
+        <div class="spinner-overlay">
+            <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+        </div>
+    </template>
+
+    <c-dialog is-open={isDialogOpen} show-close-button={isDialogOpen} close-on-overlay-click={isDialogOpen}
+        onclose={closeDialog} width="mdScreen" lwc:ref="userBasic">
+        <c-dialog-header>
+            <c-dialog-title>Edit User Basic</c-dialog-title>
+        </c-dialog-header>
+        <form class="model-form">
+            <template if:true={isOrganization}>
+                <div>
+                    <!-- Account (Lookup simulated as text) -->
+                    <div>
+                        <c-label-wrapper required="true"> Current Company</c-label-wrapper>
+                        <c-input-wrapper type="text" value={formData.currentCompany} name="currentCompany"
+                            disabled="true">
+                        </c-input-wrapper>
+                    </div>
+                    <!-- Designation -->
+                    <div>
+                        <c-label-wrapper required="true"> Designation</c-label-wrapper>
+                        <c-custom-select value={formData.designation} name="designation" options={designation}
+                            onselect={handleSelect}></c-custom-select>
+                    </div>
+                </div>
+                <div>
+                    <!-- Working Type -->
+                    <div>
+                        <c-label-wrapper>Working Type</c-label-wrapper>
+                        <c-custom-select options={workType} value={formData.workingType} name="workingType"
+                            onselect={handleSelect}>
+                        </c-custom-select>
+                    </div>
+                    <!-- Currently Working Here -->
+                    <div class="checkbox">
+                        <c-label-wrapper>Currently Working Here?</c-label-wrapper>
+                        <c-input-wrapper type="checkbox" input-size="checkbox" checked={formData.currentlyWorking}
+                            name="currentlyWorking" onchange={handleInputChange} validate-on-change="true">
+                        </c-input-wrapper>
+                    </div>
+                </div>
+            </template>
+            <div>
+                <!-- Education Details -->
+                <div class="text-area">
+                    <c-label-wrapper>Education Details</c-label-wrapper>
+                    <c-textarea-wrapper value={formData.educationDetails} name="educationDetails"
+                        custom-validation-type="LONG_TEXT" validate-on-blur="true" onchange={handleInputChange}>
+                    </c-textarea-wrapper>
+                </div>
+            </div>
+            <template if:true={isOrganization}>
+                <div>
+                    <!-- Job Description -->
+                    <div class="text-area">
+                        <c-label-wrapper required="true"> Description About The Job</c-label-wrapper>
+                        <c-textarea-wrapper value={formData.jobDescription} name="jobDescription"
+                            onchange={handleInputChange} custom-validation-type="LONG_TEXT" validate-on-blur="true">
+                        </c-textarea-wrapper>
+                    </div>
+                </div>
+
+                <div>
+                    <!-- Start Date -->
+                    <div>
+                        <c-label-wrapper>Start Date</c-label-wrapper>
+                        <c-input-wrapper type="date" value={formData.startDate} name="startDate"
+                            onchange={handleInputChange} validate-on-change="true"></c-input-wrapper>
+                    </div>
+
+                    <!-- End Date -->
+                    <div>
+                        <c-label-wrapper>End Date</c-label-wrapper>
+                        <c-input-wrapper type="date" value={formData.endDate} name="endDate"
+                            disabled={isEndDateDisabled} validate-on-change="true" onchange={handleInputChange}>
+                        </c-input-wrapper>
+                    </div>
+                </div>
+            </template>
+            <div>
+                <template if:true={howToReach}>
+                    <!-- How to Reach Me -->
+                    <div>
+                        <c-label-wrapper>How to Reach Me</c-label-wrapper>
+                        <c-input-wrapper value={formData.howToReach} name="howToReach" validate-on-change="true"
+                            onchange={handleInputChange}>
+                        </c-input-wrapper>
+                    </div>
+                </template>
+                <template if:true={expectedResponseTime}>
+                    <!-- Expected Response Time -->
+                    <div>
+                        <c-label-wrapper>Expected Response Time</c-label-wrapper>
+                        <c-input-wrapper type="text" value={formData.responseTime} name="responseTime"
+                            validate-on-change="true" onchange={handleInputChange}></c-input-wrapper>
+                    </div>
+                </template>
+            </div>
+            <template if:true={isOrganization}>
+                <div>
+                    <!-- Location of Current Workplace-->
+                    <div>
+                        <c-label-wrapper>Current Workplace Country</c-label-wrapper>
+                        <c-custom-select options={countryOptions} value={formData.workplaceCountry}
+                            name="workplaceCountry" onselect={handleCountryChange}></c-custom-select>
+                    </div>
+                    <div>
+                        <c-label-wrapper>Current Workplace State</c-label-wrapper>
+                        <c-custom-select options={stateOptions} value={formData.workplaceState} name="workplaceState"
+                            onselect={handleInputChange}></c-custom-select>
+                    </div>
+                </div>
+                <div>
+                    <div class="text-area">
+                        <c-label-wrapper>Street</c-label-wrapper>
+                        <c-input-wrapper type="text" name="workplaceStreet" value={formData.workplaceStreet}
+                            validate-on-change="true" onchange={handleInputChange}>
+                        </c-input-wrapper>
+                    </div>
+                </div>
+                <div>
+                    <div>
+                        <c-label-wrapper>Current Workplace City</c-label-wrapper>
+                        <c-input-wrapper type="text" value={formData.workplaceCity} name="workplaceCity"
+                            validate-on-change="true" onchange={handleInputChange}></c-input-wrapper>
+                    </div>
+                    <div>
+                        <c-label-wrapper>Pin / Postal Code</c-label-wrapper>
+                        <c-input-wrapper type="text" name="workplacePostalCode" value={formData.workplacePostalCode}
+                            validate-on-change="true" onchange={handleInputChange}>
+                        </c-input-wrapper>
+                    </div>
+                </div>
+            </template>
+            <template if:true={preferredContactMode}>
+                <div>
+                    <!-- Preferred Public Contact Mode -->
+                    <div>
+                        <c-label-wrapper>Preferred Public Contact Mode</c-label-wrapper>
+                        <c-input-wrapper type="text" value={formData.preferredContactMode} name="preferredContactMode"
+                            validate-on-change="true" onchange={handleInputChange}></c-input-wrapper>
+                    </div>
+                    <div>
+                        <c-label-wrapper>Link to preferred contact mode</c-label-wrapper>
+                        <c-input-wrapper type="text" value={formData.preferredContactLink} name="preferredContactLink"
+                            validate-on-change="true" onchange={handleInputChange}></c-input-wrapper>
+                    </div>
+                </div>
+            </template>
+            <div>
+                <template if:true={applicationOfInvestment}>
+                    <!-- Application of Investment (FILE) -->
+                    <div>
+                        <c-label-wrapper>Application of Investment</c-label-wrapper>
+                        <c-input-wrapper type="file" name="investmentAppLink" onchange={handleInputChange}
+                            accept=".pdf,.docx"></c-input-wrapper>
+                    </div>
+                </template>
+                <template if:true={pitchDeckFormat}>
+                    <!-- Pitch Deck Format (FILE) -->
+                    <div>
+                        <c-label-wrapper>Pitch Deck Format</c-label-wrapper>
+                        <c-input-wrapper type="file" name="pitchDeckFormat" onchange={handleInputChange}
+                            accept=".pdf,.docx">
+                        </c-input-wrapper>
+                    </div>
+                </template>
+            </div>
+            <template if:true={businessModelPitch}>
+                <div>
+                    <!-- Business Model (Long Text Area) -->
+                    <div class="text-area">
+                        <c-label-wrapper required="true"> Business Model</c-label-wrapper>
+                        <c-textarea-wrapper value={formData.businessModelPitch} name="businessModelPitch"
+                            onchange={handleInputChange} custom-validation-type="LONG_TEXT" validate-on-blur="true">
+                        </c-textarea-wrapper>
+                    </div>
+                </div>
+            </template>
+            <template if:true={oneLinePitch}>
+                <div>
+                    <!-- One Liner Pitch -->
+                    <div class="text-area">
+                        <c-label-wrapper required="true"> One Liner Pitch</c-label-wrapper>
+                        <c-textarea-wrapper value={formData.oneLinePitch} name="oneLinePitch"
+                            onchange={handleInputChange} custom-validation-type="LONG_TEXT" validate-on-blur="true">
+                        </c-textarea-wrapper>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Domain (Multi Picklist) -->
+            <template if:true={domainRole}>
+                <div>
+                    <div class="text-area">
+                        <c-label-wrapper required="true"> Domain</c-label-wrapper>
+                        <c-multi-select-dropdown options={domains} name="domains" value={formData.domains}
+                            onselect={handleSelect}>
+                        </c-multi-select-dropdown>
+                    </div>
+                </div>
+            </template>
+            <div>
+                <!-- Skills (Multi Picklist) -->
+                <div class="text-area">
+                    <c-label-wrapper required="true"> Skills</c-label-wrapper>
+                    <c-multi-select-dropdown options={skills} name="skills" value={formData.skills}
+                        onselect={handleSelect}>
+                    </c-multi-select-dropdown>
+                </div>
+            </div>
+            <div>
+                <template if:true={showOtherSkills}>
+                    <div class="text-area">
+                        <c-label-wrapper required="true"> Other Skills</c-label-wrapper>
+                        <c-textarea-wrapper value={formData.otherSkills} name="otherSkills"
+                            onchange={handleInputChange} custom-validation-type="LONG_TEXT" validate-on-blur="true">
+                        </c-textarea-wrapper>
+                    </div>
+                </template>
+            </div>
+            <div>
+                <template if:true={socialMedia}>
+                    <!-- Social Media Link  -->
+                    <div>
+                        <c-label-wrapper> Social Media Link</c-label-wrapper>
+                        <c-input-wrapper type="text" value={formData.socialMedia} name="socialMedia"
+                            onchange={handleInputChange} validate-on-change="true"></c-input-wrapper>
+                    </div>
+                </template>
+                <!-- Referral -->
+                <div>
+                    <c-label-wrapper>Referral</c-label-wrapper>
+                    <c-input-wrapper type="text" value={formData.referral} name="referral" onchange={handleInputChange}
+                        validate-on-change="true">
+                    </c-input-wrapper>
+                </div>
+            </div>
+            <div>
+                <!-- Share contact info (Checkbox) -->
+                <div class="checkbox text-area">
+                    <c-label-wrapper>Share contact info with Mosambi users</c-label-wrapper>
+                    <c-input-wrapper type="checkbox" input-size="checkbox" checked={formData.stakeholderContact}
+                        name="stakeholderContact" onchange={handleInputChange} validate-on-change="true">
+                    </c-input-wrapper>
+                </div>
+            </div>
+            <div>
+            </div>
+        </form>
+        <c-dialog-footer>
+            <c-button-wrapper onclick={cancleDialog} variant="outline">
+                Cancel
+            </c-button-wrapper>
+            <c-button-wrapper onclick={saveUserBasic}>
+                Save
+            </c-button-wrapper>
+        </c-dialog-footer>
+    </c-dialog>
+</template>

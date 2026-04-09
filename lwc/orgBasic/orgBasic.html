@@ -1,0 +1,986 @@
+<template>
+    <c-card>
+        <!-- Header -->
+        <div slot="header" class="header">
+            <div>
+                <h2 class="title">Organization Details</h2>
+            </div>
+            <template if:true={userEditAccess}>
+                <div class="edit-btn">
+                    <c-button-wrapper onclick={openDialog}>Edit details</c-button-wrapper>
+                </div>
+            </template>
+        </div>
+
+        <!-- Content -->
+        <div slot="content" class="content space-y">
+
+            <section class="org-grid">
+                <!-- About Company -->
+                <div class="field full">
+                    <p class="label">About Company </p>
+                    <p class="value description">{data.description}</p>
+                </div>
+                <template if:true={isStartup}>
+                    <div class="field full">
+                        <p class="label">Problem Statement </p>
+                        <p class="value description">{data.problemStatement}</p>
+                    </div>
+                    <div class="field full">
+                        <p class="label">Proposed Solution </p>
+                        <p class="value description">{data.proposedSolution}</p>
+                    </div>
+                </template>
+
+                <!-- Mission -->
+                <template if:true={showVisionMission}>
+                    <div class="field full">
+                        <p class="label">Mission</p>
+                        <template if:true={data.mission}>
+                            <p class="value description">{data.mission}</p>
+                        </template>
+                        <template if:false={data.mission}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                </template>
+
+                <!-- Vision -->
+                <template if:true={showVisionMission}>
+                    <div class="field full">
+                        <p class="label">Vision</p>
+                        <template if:true={data.vision}>
+                            <p class="value description">{data.vision}</p>
+                        </template>
+                        <template if:false={data.vision}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                </template>
+
+                <template if:true={isStartup}>
+                    <div class="field full">
+                        <p class="label">Unique Value Proposition </p>
+                        <p class="value description">{data.uvp}</p>
+                    </div>
+                </template>
+
+                <!--  DOMAIN — view section with otherDomain -->
+                <template if:true={isDomain}>
+                    <div class="field full">
+                        <p class="label">Domain </p>
+                        <template if:true={data.domain}>
+                            <div class="inline-boolean">
+                                <template for:each={showDomainValues} for:item="domain">
+                                    <div key={domain}>
+                                        <c-badge variant="secondary">{domain}</c-badge>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                        <!-- show otherDomain text below badges -->
+                        <template if:true={data.otherDomain}>
+                            <p class="value">{data.otherDomain}</p>
+                        </template>
+                        <template if:false={data.domain}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                </template>
+
+                <template if:true={isStartup}>
+                    <div class="field customer-type full">
+                        <p class="label">Customer Type</p>
+                        <template if:true={data.customerType}>
+                            <div class="inline-boolean">
+                                <template for:each={data.customerType} for:item="customer">
+                                    <div key={customer}>
+                                        <c-badge variant="secondary">{customer}</c-badge>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                        <template if:false={data.customerType}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                </template>
+
+                <template if:true={isStartup}>
+                    <div class="field">
+                        <p class="label">Stage of Startup </p>
+                        <p class="value">{data.stageOfStartup}</p>
+                    </div>
+                </template>
+
+                <template if:true={isStartup}>
+                    <div class="field">
+                        <p class="label">Stage of Product</p>
+                        <p class="value">{data.stageOfProduct}</p>
+                    </div>
+                </template>
+
+                <template if:true={isStartup}>
+                    <div class="field">
+                        <p class="label">Executive Summary</p>
+                        <template if:true={data.executiveSummary}>
+                            <a class="link executive-link" href={data.executiveSummary} target="_blank">
+                                {data.executiveSummaryFileName}
+                            </a>
+                        </template>
+                        <template if:false={data.executiveSummary}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                </template>
+
+                <template if:true={isStartup}>
+                    <div class="field">
+                        <p class="label">Primary Users / Customers</p>
+                        <p class="value">{data.primaryUsers}</p>
+                    </div>
+
+                    <div class="field boolean">
+                        <p class="label">Revenue Generating?</p>
+                        <p class="value">{revenueGeneratingLabel}</p>
+                    </div>
+
+                    <div class="field boolean">
+                        <p class="label">Applied for IP?</p>
+                        <template if:true={data.hasIP}>
+                            <p class="value">✓ {data.hasIP}</p>
+                        </template>
+                        <template if:false={data.hasIP}>
+                            <p class="value">✗ No</p>
+                        </template>
+                    </div>
+
+                    <div class="field">
+                        <p class="label ">IP Certificate</p>
+                        <template if:true={data.ipCertificate}>
+                            <a class="link ip-certificate-link" href={data.ipCertificate} target="_blank">{data.ipCertificateName}</a>
+                        </template>
+                        <template if:false={data.ipCertificate}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                </template>
+
+                <template if:true={isStartup}>
+                    <div class="field">
+                        <p class="label">Company Pitch Deck</p>
+                        <template if:false={data.pitchDeck}>
+                            <p class="value">—</p>
+                        </template>
+                        <template if:true={data.pitchDeck}>
+                            <a class="link Company-pitch-link" href={data.pitchDeck} target="_blank">{data.pitchDeckName}</a>
+                        </template>
+                    </div>
+                </template>
+
+                <template if:true={isStartup}>
+                    <div class="field">
+                        <p class="label">Business Plan Doc</p>
+                        <template if:true={data.businessPlan}>
+                            <a class="link business-link" href={data.businessPlan} target="_blank">{data.businessPlanName}</a>
+                        </template>
+                        <template if:false={data.businessPlan}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                </template>
+
+                <template if:true={isStartup}>
+                    <div class="field">
+                        <p class="label">One Liner Pitch / Elevator Pitch</p>
+                        <p class="value description">{data.oneLinerPitch}</p>
+                    </div>
+                </template>
+
+                <template if:true={isCaseStudies}>
+                    <div class="field">
+                        <p class="label">Case Studies</p>
+                        <template if:true={data.caseStudies}>
+                            <a class="link casestudies" href={data.caseStudies} target="_blank">
+                                {data.caseStudiesFileName}
+                            </a>
+                        </template>
+                        <template if:false={data.caseStudies}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                </template>
+
+                <template if:true={isLocation}>
+                    <div class="field full">
+                        <p class="label">Countries of Operation </p>
+                        <template if:true={data.countries}>
+                            <div class="inline-boolean">
+                                <template for:each={data.countries} for:item="country">
+                                    <div key={country}>
+                                        <c-badge variant="secondary">{country}</c-badge>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                        <template if:false={data.activities}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                </template>
+
+                <template if:true={isActivities}>
+                    <div class="field full">
+                        <p class="label">Type Of Activities</p>
+                        <template if:true={data.activities}>
+                            <div class="inline-boolean">
+                                <template for:each={showActivitiesValues} for:item="activity">
+                                    <div key={activity}>
+                                        <c-badge variant="secondary">{activity}</c-badge>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                        <template if:true={data.otherActivities}>
+                            <p class="value">{data.otherActivities}</p>
+                        </template>
+                        <template if:false={data.activities}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                </template>
+
+                <template if:true={isSdg}>
+                    <div class="field full">
+                        <p class="label">SDG Alignment</p>
+                        <template if:true={data.sdg}>
+                            <div class="inline-boolean">
+                                <template for:each={data.sdg} for:item="sdg">
+                                    <div key={sdg}>
+                                        <c-badge variant="secondary">{sdg}</c-badge>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                        <template if:false={data.sdg}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                </template>
+
+                <template if:true={isServiceProvider}>
+                    <div class="field full">
+                        <p class="label">Industry Focus</p>
+                        <template if:true={data.industryFocus}>
+                            <div class="inline-boolean">
+                                <template for:each={showIndustryFocusValues} for:item="industry">
+                                    <div key={industry}>
+                                        <c-badge variant="secondary">{industry}</c-badge>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                        <template if:true={data.otherIndustryFocus}>
+                            <p class="value">{data.otherIndustryFocus}</p>
+                        </template>
+                        <template if:false={data.industryFocus}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                </template>
+
+                <template if:true={isServiceProvider}>
+                    <div class="field">
+                        <p class="label">Brochure</p>
+                        <template if:true={data.brochure}>
+                            <a class="value brochure" href={data.brochure} target="_blank">
+                                {data.brochureName}
+                            </a>
+                        </template>
+                        <template if:false={data.brochure}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                </template>
+
+                <div class="field">
+                    <p class="label">Social Media Link</p>
+                    <template if:true={data.socialMedia}>
+                        <a class="link" href={data.socialMedia} target="_blank">
+                            {data.socialMedia}
+                        </a>
+                    </template>
+                    <template if:false={data.socialMedia}>
+                        <p class="value">—</p>
+                    </template>
+                </div>
+
+                <template if:true={isYearOfIncorporation}>
+                    <div class="field">
+                        <p class="label">Year of Incorporation</p>
+                        <template if:true={data.yearOfIncorporation}>
+                            <p class="value">{formattedYearOfIncorporation}</p>
+                        </template>
+                        <template if:false={data.yearOfIncorporation}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                </template>
+
+                <template if:true={isTargetBeneficiaries}>
+                    <div class="field">
+                        <p class="label">Target Beneficiaries</p>
+                        <template if:true={data.targetBeneficiaries}>
+                            <p class="value">{data.targetBeneficiaries}</p>
+                        </template>
+                        <template if:false={data.targetBeneficiaries}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                </template>
+
+                <template if:true={isGovernmentAgency}>
+                    <div class="field">
+                        <p class="label">Under which ministry?</p>
+                        <template if:true={data.ministry}>
+                            <p class="value">{data.ministry}</p>
+                        </template>
+                        <template if:false={data.ministry}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                </template>
+
+                <template if:true={isGovernmentAgency}>
+                    <div class="field">
+                        <p class="label">Policy Documents</p>
+                        <template if:true={data.poicyDocuments}>
+                            <a target="_blank" href={data.poicyDocuments} class="value policy">{data.poicyDocumentsName}</a>
+                        </template>
+                        <template if:false={data.poicyDocuments}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                </template>
+
+                <template if:true={isServiceProvider}>
+                    <div class="field">
+                        <p class="label">Professional Certifications / Licenses</p>
+                        <template if:true={data.licenses}>
+                            <a class="value licenses" href={data.licenses} target="_blank">
+                                {data.licensesName}
+                            </a>
+                        </template>
+                        <template if:false={data.licenses}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                </template>
+
+                <template if:true={isServiceProvider}>
+                    <div class="field">
+                        <p class="label">Team Size</p>
+                        <template if:true={data.teamSize}>
+                            <p class="value">{data.teamSize}</p>
+                        </template>
+                        <template if:false={data.teamSize}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                    <div class="field">
+                        <p class="label">Fee</p>
+                        <template if:true={data.fee}>
+                            <p class="value">{data.fee}</p>
+                        </template>
+                        <template if:false={data.fee}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                    <div class="field">
+                        <p class="label">Fee Structure</p>
+                        <template if:true={data.feeStructure}>
+                            <p class="value">{data.feeStructure}</p>
+                        </template>
+                        <template if:false={data.feeStructure}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                    <div class="field">
+                        <p class="label">Service Offering</p>
+                        <template if:true={data.serviceOffering}>
+                            <p class="value">{data.serviceOffering}</p>
+                        </template>
+                        <template if:false={data.serviceOffering}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                    <div class="field">
+                        <p class="label">Mode of communication</p>
+                        <template if:true={data.communicationMode}>
+                            <p class="value">{data.communicationMode}</p>
+                        </template>
+                        <template if:false={data.communicationMode}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                    <div class="field">
+                        <p class="label">Job Success Rate</p>
+                        <template if:true={data.jobSuccessRate}>
+                            <p class="value">{data.jobSuccessRate}</p>
+                        </template>
+                        <template if:false={data.jobSuccessRate}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                    <div class="field">
+                        <p class="label">Average Project Period</p>
+                        <template if:true={data.projectPeriod}>
+                            <p class="value">{data.projectPeriod}</p>
+                        </template>
+                        <template if:false={data.projectPeriod}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                    <div class="field">
+                        <p class="label">Average Response Time</p>
+                        <template if:true={data.responseTime}>
+                            <p class="value">{data.responseTime}</p>
+                        </template>
+                        <template if:false={data.responseTime}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                    <div class="field">
+                        <p class="label">Licenses to Operate </p>
+                        <template if:true={data.licenseToOperate}>
+                            <p class="value">{data.licenseToOperate}</p>
+                        </template>
+                        <template if:false={data.licenseToOperate}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                    <div class="field">
+                        <p class="label">Company Structure</p>
+                        <template if:true={data.companyStructure}>
+                            <p class="value">{data.companyStructure}</p>
+                        </template>
+                        <template if:false={data.companyStructure}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                    <div class="field">
+                        <p class="label">GST number</p>
+                        <template if:true={data.gstNumber}>
+                            <p class="value">{data.gstNumber}</p>
+                        </template>
+                        <template if:false={data.gstNumber}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                    <div class="field">
+                        <p class="label">Standard Confidentiality Agreement</p>
+                        <template if:true={data.confidentialityAgreement}>
+                            <a href={data.confidentialityAgreement} target="_blank"
+                                class="value Standard-Confidentiality-Agreement">{data.confidentialityAgreementFileName}</a>
+                        </template>
+                        <template if:false={data.confidentialityAgreement}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                </template>
+
+                <div class="field">
+                    <p class="label">Referral / Contact Info</p>
+                    <template if:true={data.referral}>
+                        <p class="value">{data.referral}</p>
+                    </template>
+                    <template if:false={data.referral}>
+                        <p class="value">—</p>
+                    </template>
+                </div>
+
+                <template if:true={isInvestor}>
+                    <div class="field">
+                        <p class="label">Accredited Status</p>
+                        <template if:true={data.accreditedStatus}>
+                            <p class="value">{data.accreditedStatus}</p>
+                        </template>
+                        <template if:false={data.accreditedStatus}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                    <div class="field">
+                        <p class="label">Do you have tangible net worth of more than 2 Cr. excluding your primary residence</p>
+                        <template if:true={data.tangibleNetWork}>
+                            <p class="value">✓ Yes</p>
+                        </template>
+                        <template if:false={data.tangibleNetWork}>
+                            <p class="value">✗ No</p>
+                        </template>
+                    </div>
+                    <div class="field">
+                        <p class="label">I have experience investing in early stage startups</p>
+                        <template if:true={data.investingEarlyStage}>
+                            <p class="value">✓ Yes</p>
+                        </template>
+                        <template if:false={data.investingEarlyStage}>
+                            <p class="value">✗ No</p>
+                        </template>
+                    </div>
+                    <div class="field">
+                        <p class="label">I have experience as a serial entrepreneur</p>
+                        <template if:true={data.serialEntrepreneur}>
+                            <p class="value">✓ Yes</p>
+                        </template>
+                        <template if:false={data.serialEntrepreneur}>
+                            <p class="value">✗ No</p>
+                        </template>
+                    </div>
+                    <div class="field">
+                        <p class="label">I have more than 10 years of experience in senior management roles</p>
+                        <template if:true={data.seniorManagementRoles}>
+                            <p class="value">✓ Yes</p>
+                        </template>
+                        <template if:false={data.seniorManagementRoles}>
+                            <p class="value">✗ No</p>
+                        </template>
+                    </div>
+                </template>
+            </section>
+        </div>
+
+    </c-card>
+
+    <!-- ================= EDIT POPUP ================= -->
+    <template if:true={isDialogOpen}>
+        <c-dialog is-open={isDialogOpen} show-close-button={isDialogOpen} close-on-overlay-click={isDialogOpen}
+            width="mdScreen" onclose={closeDialog} lwc:ref="startupDialog">
+            <c-dialog-header>
+                <c-dialog-title>Edit Organization Details</c-dialog-title>
+            </c-dialog-header>
+
+            <div>
+                <form class="startup-form">
+
+                    <!-- DOMAIN — edit section with otherDomain textarea -->
+                    <template if:true={isDomain}>
+                        <div>
+                            <c-label-wrapper required="true">Domain</c-label-wrapper>
+                            <c-multi-select-dropdown options={domains} value={formData.domain} name="domain"
+                                onselect={handleSelect}>
+                            </c-multi-select-dropdown>
+                        </div>
+                        <!-- show textarea when "Other" is selected -->
+                        <template if:true={showOtherDomain}>
+                            <div class="inline-boolean">
+                                <c-label-wrapper required="true">Other Domain</c-label-wrapper>
+                                <c-textarea-wrapper
+                                    value={formData.otherDomain}
+                                    name="otherDomain"
+                                    onchange={handleInputChange}
+                                    custom-validation-type="LONG_TEXT"
+                                    validate-on-blur="true">
+                                </c-textarea-wrapper>
+                            </div>
+                        </template>
+                    </template>
+
+                    <template if:true={isStartup}>
+                        <div>
+                            <c-label-wrapper required="true"> Stage of Startup</c-label-wrapper>
+                            <c-custom-select options={startupStages} value={formData.stageOfStartup}
+                                name="stageOfStartup" onselect={handleSelect}></c-custom-select>
+                        </div>
+                    </template>
+
+                    <div class="form-group inline-boolean">
+                        <c-label-wrapper required="true"> About Company</c-label-wrapper>
+                        <c-textarea-wrapper name="description" value={formData.description} onchange={handleInputChange}
+                            validate-on-blur="true">
+                        </c-textarea-wrapper>
+                    </div>
+
+                    <template if:true={isStartup}>
+                        <div class="inline-boolean">
+                            <c-label-wrapper required="true"> Problem Statement</c-label-wrapper>
+                            <c-textarea-wrapper value={formData.problemStatement} name="problemStatement"
+                                validate-on-blur="true" onchange={handleInputChange}></c-textarea-wrapper>
+                        </div>
+                        <div class="inline-boolean">
+                            <c-label-wrapper required="true"> Proposed Solution</c-label-wrapper>
+                            <c-textarea-wrapper value={formData.proposedSolution} name="proposedSolution"
+                                validate-on-blur="true" onchange={handleInputChange}></c-textarea-wrapper>
+                        </div>
+                    </template>
+
+                    <template if:true={showVisionMission}>
+                        <div class="inline-boolean">
+                            <c-label-wrapper>Mission</c-label-wrapper>
+                            <c-textarea-wrapper value={formData.mission} name="mission" validate-on-blur="true"
+                                onchange={handleInputChange}>
+                            </c-textarea-wrapper>
+                        </div>
+                    </template>
+
+                    <template if:true={showVisionMission}>
+                        <div class="inline-boolean">
+                            <c-label-wrapper>Vision</c-label-wrapper>
+                            <c-textarea-wrapper value={formData.vision} name="vision" validate-on-blur="true"
+                                onchange={handleInputChange}>
+                            </c-textarea-wrapper>
+                        </div>
+                    </template>
+
+                    <template if:true={isStartup}>
+                        <div class="inline-boolean">
+                            <c-label-wrapper required="true"> Unique Value Proposition</c-label-wrapper>
+                            <c-textarea-wrapper value={formData.uvp} name="uvp" validate-on-blur="true"
+                                onchange={handleInputChange}>
+                            </c-textarea-wrapper>
+                        </div>
+                    </template>
+
+                    <template if:true={isStartup}>
+                        <div>
+                            <c-label-wrapper required="true"> Stage of Product</c-label-wrapper>
+                            <c-custom-select options={productStages} value={formData.stageOfProduct}
+                                name="stageOfProduct" onselect={handleSelect}></c-custom-select>
+                        </div>
+
+                        <div class="inline-boolean">
+                            <c-label-wrapper>Customer Type</c-label-wrapper>
+                            <c-multi-select-dropdown options={customerTypes} value={formData.customerType}
+                                name="customerType" onselect={handleSelect}></c-multi-select-dropdown>
+                        </div>
+
+                        <div>
+                            <c-label-wrapper>Primary Users / Customers</c-label-wrapper>
+                            <c-input-wrapper type="text" validate-on-change="true" value={formData.primaryUsers}
+                                name="primaryUsers" onchange={handleInputChange}></c-input-wrapper>
+                        </div>
+
+                        <div>
+                            <c-label-wrapper>Are You Revenue Generating?</c-label-wrapper>
+                            <c-input-wrapper type="checkbox" validate-on-change="true"
+                                checked={formData.revenueGenerating} name="revenueGenerating"
+                                onchange={handleInputChange} input-size="checkbox"></c-input-wrapper>
+                        </div>
+
+                        <div>
+                            <c-label-wrapper>Applied for IP?</c-label-wrapper>
+                            <c-input-wrapper type="checkbox" validate-on-change="true" checked={formData.hasIP}
+                                name="hasIP" onchange={handleInputChange} input-size="checkbox"></c-input-wrapper>
+                        </div>
+
+                        <div>
+                            <c-label-wrapper>IP Certificate</c-label-wrapper>
+                            <c-input-wrapper type="file" accept=".pdf, .docx, .xlsx, .xls, .ppt, .pptx" name="ipCertificate"
+                                onchange={handleInputChange} disabled={disableIP}>
+                            </c-input-wrapper>
+                        </div>
+                    </template>
+
+                    <template if:true={isStartup}>
+                        <div>
+                            <c-label-wrapper>Company Pitch Deck</c-label-wrapper>
+                            <c-input-wrapper type="file" accept=".pdf, .docx, .xlsx, .xls, .ppt, .pptx" name="pitchDeck"
+                                onchange={handleInputChange}>
+                            </c-input-wrapper>
+                        </div>
+                    </template>
+
+                    <template if:true={isStartup}>
+                        <div>
+                            <c-label-wrapper>Business Plan</c-label-wrapper>
+                            <c-input-wrapper type="file" accept=".pdf, .docx, .xlsx, .xls, .ppt, .pptx" name="businessPlan"
+                                onchange={handleInputChange}>
+                            </c-input-wrapper>
+                        </div>
+                    </template>
+
+                    <div>
+                        <c-label-wrapper>Referral / Contact Info</c-label-wrapper>
+                        <c-input-wrapper type="text" validate-on-change="true" value={formData.referral} name="referral"
+                            onchange={handleInputChange}></c-input-wrapper>
+                    </div>
+
+                    <template if:true={isStartup}>
+                        <div class="inline-boolean">
+                            <c-label-wrapper>One Liner Pitch / Elevator Pitch</c-label-wrapper>
+                            <c-textarea-wrapper value={formData.oneLinerPitch} name="oneLinerPitch"
+                                validate-on-blur="true" onchange={handleInputChange}></c-textarea-wrapper>
+                        </div>
+                    </template>
+
+                    <div>
+                        <c-label-wrapper>Social Media Link</c-label-wrapper>
+                        <c-input-wrapper value={formData.socialMedia} name="socialMedia" validate-on-change="true"
+                            onchange={handleInputChange}></c-input-wrapper>
+                    </div>
+
+                    <template if:true={isLocation}>
+                        <div class="inline-boolean">
+                            <c-label-wrapper required="true"> Countries Of Operations</c-label-wrapper>
+                            <c-multi-select-dropdown options={countryOptions} value={formData.countries}
+                                name="countries" onselect={handleSelect}>
+                            </c-multi-select-dropdown>
+                        </div>
+                    </template>
+
+                    <template if:true={isActivities}>
+                        <div class="inline-boolean">
+                            <c-label-wrapper required="true"> Type of Activities</c-label-wrapper>
+                            <c-multi-select-dropdown options={activitiesList} value={formData.activities}
+                                name="activities" onselect={handleSelect}>
+                            </c-multi-select-dropdown>
+                        </div>
+                        <template if:true={showOtherActivities}>
+                            <div class="inline-boolean">
+                                <c-label-wrapper required="true"> Other Activities</c-label-wrapper>
+                                <c-textarea-wrapper value={formData.otherActivities} name="otherActivities"
+                                    onchange={handleInputChange} custom-validation-type="LONG_TEXT" validate-on-blur="true">
+                                </c-textarea-wrapper>
+                            </div>
+                        </template>
+                    </template>
+
+                    <template if:true={isSdg}>
+                        <div class="inline-boolean">
+                            <c-label-wrapper> SDG Alignment</c-label-wrapper>
+                            <c-multi-select-dropdown options={sdgOptions} value={formData.sdg} name="sdg"
+                                onselect={handleSelect}>
+                            </c-multi-select-dropdown>
+                        </div>
+                    </template>
+
+                    <template if:true={isStartup}>
+                        <div>
+                            <c-label-wrapper>Executive Summary</c-label-wrapper>
+                            <c-input-wrapper type="file" accept=".pdf, .docx, .xlsx, .xls, .ppt, .pptx" name="executiveSummary"
+                                onchange={handleInputChange}>
+                            </c-input-wrapper>
+                        </div>
+                    </template>
+
+                    <template if:true={isYearOfIncorporation}>
+                        <div>
+                            <c-label-wrapper>Year of Incorporation</c-label-wrapper>
+                            <c-input-wrapper type="date" name="yearOfIncorporation" validate-on-change="true"
+                                value={formData.yearOfIncorporation} onchange={handleInputChange}
+                                placeholder="dd/mm/yyyy">
+                            </c-input-wrapper>
+                        </div>
+                    </template>
+
+                    <template if:true={isTargetBeneficiaries}>
+                        <div>
+                            <c-label-wrapper>Target Beneficiaries</c-label-wrapper>
+                            <c-input-wrapper type="text" name="targetBeneficiaries" validate-on-change="true"
+                                value={formData.targetBeneficiaries} onchange={handleInputChange}>
+                            </c-input-wrapper>
+                        </div>
+                    </template>
+
+                    <template if:true={isGovernmentAgency}>
+                        <div>
+                            <c-label-wrapper>Under which ministry?</c-label-wrapper>
+                            <c-input-wrapper type="text" name="ministry" validate-on-change="true"
+                                value={formData.ministry} onchange={handleInputChange}>
+                            </c-input-wrapper>
+                        </div>
+                    </template>
+
+                    <template if:true={isCaseStudies}>
+                        <div>
+                            <c-label-wrapper>Case Studies</c-label-wrapper>
+                            <c-input-wrapper type="file" accept=".pdf, .docx, .xlsx, .xls, .ppt, .pptx" name="caseStudies"
+                                onchange={handleInputChange}>
+                            </c-input-wrapper>
+                        </div>
+                    </template>
+
+                    <template if:true={isServiceProvider}>
+                        <div class="inline-boolean">
+                            <c-label-wrapper>Industry Focus</c-label-wrapper>
+                            <c-multi-select-dropdown options={industryOptions} value={formData.industryFocus}
+                                name="industryFocus" onselect={handleSelect}>
+                            </c-multi-select-dropdown>
+                        </div>
+                        <template if:true={showOtherIndustryFocus}>
+                            <div>
+                                <c-label-wrapper required="true">Other Industry Focus</c-label-wrapper>
+                                <c-textarea-wrapper value={formData.otherIndustryFocus} name="otherIndustryFocus"
+                                    onchange={handleInputChange} custom-validation-type="LONG_TEXT" validate-on-blur="true">
+                                </c-textarea-wrapper>
+                            </div>
+                        </template>
+                    </template>
+
+                    <template if:true={isServiceProvider}>
+                        <div>
+                            <c-label-wrapper>Team Size</c-label-wrapper>
+                            <c-custom-select options={teamSizeOptions} value={formData.teamSize} name="teamSize"
+                                onselect={handleSelect}></c-custom-select>
+                        </div>
+                    </template>
+
+                    <template if:true={isServiceProvider}>
+                        <div>
+                            <c-label-wrapper>Fee Structure</c-label-wrapper>
+                            <c-custom-select options={feeTypeOptions} name="feeStructure" onselect={handleSelect}
+                                value={formData.feeStructure}>
+                            </c-custom-select>
+                        </div>
+                        <div>
+                            <c-label-wrapper>Fee</c-label-wrapper>
+                            <c-input-wrapper type="number" validate-on-change="true" name="fee"
+                                onchange={handleInputChange} value={formData.fee}>
+                            </c-input-wrapper>
+                        </div>
+                    </template>
+
+                    <template if:true={isServiceProvider}>
+                        <div>
+                            <c-label-wrapper>Service Offering</c-label-wrapper>
+                            <c-input-wrapper type="text" validate-on-change="true" name="serviceOffering"
+                                onchange={handleInputChange} value={formData.serviceOffering}>
+                            </c-input-wrapper>
+                        </div>
+                    </template>
+
+                    <template if:true={isServiceProvider}>
+                        <div>
+                            <c-label-wrapper>Mode Of Communication</c-label-wrapper>
+                            <c-custom-select options={communitcationModeOptions} value={formData.communicationMode}
+                                name="communicationMode" onselect={handleSelect}></c-custom-select>
+                        </div>
+                    </template>
+
+                    <template if:true={isServiceProvider}>
+                        <div>
+                            <c-label-wrapper>Brochure</c-label-wrapper>
+                            <c-input-wrapper type="file" accept=".pdf, .docx, .xlsx, .xls, .ppt, .pptx" name="brochure"
+                                onchange={handleInputChange}>
+                            </c-input-wrapper>
+                        </div>
+                    </template>
+
+                    <template if:true={isServiceProvider}>
+                        <div>
+                            <c-label-wrapper>Licenses</c-label-wrapper>
+                            <c-input-wrapper type="file" accept=".pdf, .docx" name="licenses"
+                                onchange={handleInputChange}>
+                            </c-input-wrapper>
+                        </div>
+                        <div>
+                            <c-label-wrapper>Standard Confidentiality Agreement</c-label-wrapper>
+                            <c-input-wrapper type="file" accept=".pdf, .docx, .xlsx, .xls, .ppt, .pptx" name="confidentialityAgreement"
+                                onchange={handleInputChange}>
+                            </c-input-wrapper>
+                        </div>
+                        <div>
+                            <c-label-wrapper required="true">Licenses to Operate</c-label-wrapper>
+                            <c-input-wrapper type="text" value={formData.licenseToOperate} name="licenseToOperate"
+                                validate-on-change="true" onchange={handleInputChange}>
+                            </c-input-wrapper>
+                        </div>
+                        <div>
+                            <c-label-wrapper required="true">Company Structure</c-label-wrapper>
+                            <c-input-wrapper type="text" value={formData.companyStructure} name="companyStructure"
+                                validate-on-change="true" onchange={handleInputChange}>
+                            </c-input-wrapper>
+                        </div>
+                        <div>
+                            <c-label-wrapper>GST number</c-label-wrapper>
+                            <c-input-wrapper type="text" value={formData.gstNumber} name="gstNumber"
+                                validate-on-change="true" onchange={handleInputChange} custom-validation-type="GST">
+                            </c-input-wrapper>
+                        </div>
+                    </template>
+
+                    <template if:true={isServiceProvider}>
+                        <div>
+                            <c-label-wrapper>Average Project Period</c-label-wrapper>
+                            <c-input-wrapper type="text" value={formData.projectPeriod} name="projectPeriod"
+                                validate-on-change="true" onchange={handleInputChange}>
+                            </c-input-wrapper>
+                        </div>
+                    </template>
+
+                    <template if:true={isServiceProvider}>
+                        <div>
+                            <c-label-wrapper>Average Response Time</c-label-wrapper>
+                            <c-input-wrapper type="text" value={formData.responseTime} name="responseTime"
+                                validate-on-change="true" onchange={handleInputChange}>
+                            </c-input-wrapper>
+                        </div>
+                    </template>
+
+                    <template if:true={isGovernmentAgency}>
+                        <div>
+                            <c-label-wrapper>Policy Documents</c-label-wrapper>
+                            <c-input-wrapper type="file" accept=".pdf, .docx, .xlsx, .xls, .ppt, .pptx" name="poicyDocuments"
+                                onchange={handleInputChange}>
+                            </c-input-wrapper>
+                        </div>
+                    </template>
+
+                    <template if:true={isInvestor}>
+                        <div>
+                            <c-label-wrapper>Accredited Status</c-label-wrapper>
+                            <c-input-wrapper type="text" name="accreditedStatus" validate-on-change="true"
+                                value={formData.accreditedStatus} onchange={handleInputChange}>
+                            </c-input-wrapper>
+                        </div>
+                        <div>
+                            <c-label-wrapper>Do you have tangible net worth of more than 2 Cr. excluding your primary residence</c-label-wrapper>
+                            <c-input-wrapper type="checkbox" name="tangibleNetWork" value={formData.tangibleNetWork}
+                                checked={formData.tangibleNetWork} onchange={handleInputChange} input-size="checkbox">
+                            </c-input-wrapper>
+                        </div>
+                        <div>
+                            <c-label-wrapper>I have experience investing in early stage startups</c-label-wrapper>
+                            <c-input-wrapper type="checkbox" name="investingEarlyStage"
+                                value={formData.investingEarlyStage} checked={formData.investingEarlyStage}
+                                onchange={handleInputChange} input-size="checkbox">
+                            </c-input-wrapper>
+                        </div>
+                        <div>
+                            <c-label-wrapper>I have experience as a serial entrepreneur</c-label-wrapper>
+                            <c-input-wrapper type="checkbox" name="serialEntrepreneur"
+                                value={formData.serialEntrepreneur} checked={formData.serialEntrepreneur}
+                                onchange={handleInputChange} input-size="checkbox">
+                            </c-input-wrapper>
+                        </div>
+                        <div>
+                            <c-label-wrapper> I have more than 10 years of experience in senior management roles</c-label-wrapper>
+                            <c-input-wrapper type="checkbox" name="seniorManagementRoles"
+                                value={formData.seniorManagementRoles} checked={formData.seniorManagementRoles}
+                                onchange={handleInputChange} input-size="checkbox">
+                            </c-input-wrapper>
+                        </div>
+                    </template>
+
+                </form>
+            </div>
+
+            <c-dialog-footer>
+                <c-button-wrapper variant="outline" type="button" onclick={cancelDialog}>
+                    Cancel
+                </c-button-wrapper>
+                <c-button-wrapper onclick={saveStartupInfo}>
+                    Save
+                </c-button-wrapper>
+            </c-dialog-footer>
+
+        </c-dialog>
+    </template>
+
+    <!-- ================= SPINNER OVERLAY ================= -->
+    <template if:true={isLoading}>
+        <div class="spinner-overlay">
+            <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+        </div>
+    </template>
+
+</template>

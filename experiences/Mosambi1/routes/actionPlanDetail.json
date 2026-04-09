@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "99747092-c913-41e4-b91b-6a635baeb9e2",
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "configurationTags" : [ ],
+  "devName" : "ActionPlan_Detail",
+  "id" : "ec5ba8d7-fc78-4d84-b800-50f3852bcd27",
+  "label" : "Action Plan Detail",
+  "routeType" : "detail-07r",
+  "type" : "route",
+  "urlPrefix" : "actionplan"
+}

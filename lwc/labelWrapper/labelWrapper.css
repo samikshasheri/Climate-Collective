@@ -1,0 +1,59 @@
+@import "c/cssUtility";
+
+:host {
+    /* Map to your global CSS tokens */
+    --label-color: hsl(var(--foreground, 222.2 84% 4.9%));
+    --label-disabled-color: hsl(var(--muted-foreground, 215.4 16.3% 46.9%));
+    --label-secondary-color: hsl(var(--muted-foreground, 215.4 16.3% 46.9%));
+    --label-font-size-default: 0.875rem; 
+    --label-font-size-small: 0.75rem;    
+    --label-font-size-large: 1rem;      
+    --label-font-weight: 500; 
+    --label-line-height: 1;   
+}
+
+.label {
+    font-weight: var(--label-font-weight);
+    line-height: var(--label-line-height);
+    display: flex;
+    gap: 5px;
+    margin-bottom: 0.25rem;
+    color: var(--label-color);
+    font-size: var(--label-font-size-default);
+    font-weight: normal;
+}
+
+.value{
+    color: rgb(100 116 139);
+}
+/* Disabled state */
+.label-disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+    color: var(--label-disabled-color);
+}
+
+/* Variant styles */
+.label-secondary {
+    color: var(--label-secondary-color);
+}
+
+.label-small {
+    font-size: var(--label-font-size-small);
+}
+
+.label-large {
+    font-size: var(--label-font-size-large);
+}
+
+span {
+    display: block;
+}
+/* CSS for active program */
+.label-bold{
+    font-size: 14px;
+    color: #2b2b2b;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}

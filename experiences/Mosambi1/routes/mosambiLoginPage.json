@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "d92e5dd5-2bd7-4ed2-95b0-5e8fa8a7e439",
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "configurationTags" : [ ],
+  "devName" : "Mosambi_Login_Page__c",
+  "id" : "f28fa055-8b1a-4012-ab0d-4ddabe293adb",
+  "label" : "Mosambi Login Page",
+  "pageAccess" : "UseParent",
+  "routeType" : "custom-mosambi-login-page",
+  "type" : "route",
+  "urlPrefix" : "mosambi-login-page"
+}

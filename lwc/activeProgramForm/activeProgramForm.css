@@ -1,0 +1,327 @@
+@import 'c/cssUtility';
+/* Modal Content Layout - Scrollable Area */
+
+/* Hide outer dialog scrollbar */
+c-dialog,
+c-dialog > div {
+    overflow: hidden !important;
+}
+
+/* Form Row */
+.form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.form-row.full {
+    grid-column: inherit;
+}
+
+/* Label Styling */
+.form-row label {
+    font-size: 14px;
+    color: #2b2b2b;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.form-row {
+    align-self: start;
+}
+
+.required {
+    color: #d32f2f;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* ===== COMMON INPUT STYLES ===== */
+.modal-input,
+.modal-textarea,
+.select,
+.form-row input[type="file"],
+.form-row input[type="text"],
+.form-row input[type="email"],
+.form-row input[type="url"],
+.form-row input[type="tel"],
+.form-row input[type="number"],
+.form-row input[type="date"] {
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 14px;
+    padding: 12px 16px;
+    border: 1px solid #1b1b1c;
+    background: #ffffff;
+    border-radius: 6px;
+    transition: all .2s ease;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #374151;
+}
+
+/* Placeholder styling */
+.modal-input::placeholder,
+.modal-textarea::placeholder,
+.form-row input::placeholder {
+    color: #3b3b3d;
+}
+
+/* ===== SELECT (PICKLIST) STYLES ===== */
+.select,
+.form-row select {
+    cursor: pointer;
+    appearance: none;
+    padding-right: 40px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23374151' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+}
+
+/* Placeholder option styling */
+.select option[value=""],
+.select option[value="None"],
+.form-row select option[value=""],
+.form-row select option[value="None"] {
+    color: #000000;
+}
+
+.select option:not([value=""]):not([value="None"]),
+.form-row select option:not([value=""]):not([value="None"]) {
+    color: #000000;
+}
+
+/* Hover */
+.modal-input:hover,
+.modal-textarea:hover,
+.select:hover,
+.form-row input:hover,
+.form-row select:hover {
+    border-color: #B2DB0D;
+}
+
+/* ===== FOCUS STATES ===== */
+.modal-input:focus,
+.modal-textarea:focus,
+.select:focus,
+.form-row input:focus,
+.form-row select:focus,
+.form-row input[type="file"]:focus {
+    outline: none;
+    border-color: #B2DB0D;
+    box-shadow: 0 0 0 3px rgba(178, 219, 13, 0.25);
+}
+
+/* ===== ERROR STATES ===== */
+.error-input {
+    border-color: #c23934 !important;
+    box-shadow: 0 0 3px rgba(194, 57, 52, 0.3);
+}
+
+.error-input:focus {
+    border-color: #c23934 !important;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1) !important;
+}
+
+.error-message {
+    color: #c23934;
+    font-size: 13px;
+    margin-top: 4px;
+    font-weight: 500;
+    display: block;
+    line-height: 1.4;
+}
+
+/* ===== TEXTAREA ===== */
+.modal-textarea {
+    min-height: 100px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+/* ===== BUTTON ROW (FOOTER) - FIXED AT BOTTOM ===== */
+.button-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 16px 32px;
+    border-top: 1px solid #e5e7eb;
+    background: #ffffff;
+    position: sticky;
+    bottom: 0;
+    width: 100%;
+    box-sizing: border-box;
+    z-index: 10;
+}
+
+/* Add shadow to footer for better separation */
+c-dialog-footer {
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.cancel-btn,
+.create-btn {
+    padding: 12px 28px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+}
+
+.cancel-btn {
+    background-color: #ffffff;
+    color: #374151;
+    border: 1px solid #d1d5db;
+}
+
+.cancel-btn:hover {
+    background-color: #f9fafb;
+}
+
+.create-btn {
+    background-color: #B2DB0D;
+    color: #1f2937;
+    font-weight: 700;
+}
+
+.create-btn:hover {
+    background-color: #9ec20b;
+}
+
+/* ===== HEADER ===== */
+c-dialog-header {
+    padding: 24px 32px;
+}
+
+c-dialog-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #111827;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+    
+    .button-row {
+        padding: 14px 24px;
+    }
+}
+
+@media (max-width: 640px) {
+
+    .form-row.full {
+        grid-column: 1;
+    }
+
+    .button-row {
+        padding: 14px 20px;
+          padding-right: 20px;    
+        padding-bottom: 72px; 
+        flex-direction: column-reverse;
+    }
+    
+    .cancel-btn,
+    .create-btn {
+        width: 100%;
+        padding: 14px 20px;
+    }
+    
+    c-dialog-header {
+        padding: 20px;
+    }
+}
+@media (max-width: 430px) {
+    
+    c-dialog-header {
+        padding: 14px 16px;
+    }
+    
+    c-dialog-title {
+        font-size: 17px;
+    }
+
+    .button-row {
+        padding: 12px 16px 80px 16px;
+        gap: 8px;
+        padding-bottom: 39px;  
+    }
+    
+    .cancel-btn,
+    .create-btn {
+        padding: 11px 16px;
+        font-size: 14px;
+    }
+    
+    .form-row label {
+        font-size: 13px;
+    }
+    
+    .modal-input,
+    .modal-textarea,
+    .select,
+    .form-row input,
+    .form-row select {
+        font-size: 13px;
+        padding: 10px 14px;
+    }
+    
+    .modal-textarea {
+        min-height: 80px;
+    }
+    
+    .error-message {
+        font-size: 11px;
+    }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+    
+    c-dialog-header {
+        padding: 12px 20px;
+    }
+    
+    c-dialog-title {
+        font-size: 16px;
+    }
+
+    .button-row {
+        padding: 10px 20px;
+    }
+    
+    .cancel-btn,
+    .create-btn {
+        padding: 10px 20px;
+        font-size: 13px;
+    }
+    
+    .modal-textarea {
+        min-height: 70px;
+    }
+}
+
+@media (max-width: 480px) {
+    .form-row input[type="date"]{
+        width: 100% !important;
+        min-width: 100% !important;
+        max-width: 100% !important;
+    }
+    .modal-input{
+        width: 100% !important;
+        min-width: 100% !important;
+        max-width: 100% !important;
+    }
+}
+@media (max-width: 1024px) {
+    .button-row {
+        padding-right: 11px;
+        margin-top: -12px;
+    }
+}
+
+@media (max-width: 640px) {
+    .button-row {
+        padding-right: 20px;
+    }
+}

@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "5a76492a-8fac-4ac0-873d-e218f8195cc7",
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "configurationTags" : [ ],
+  "devName" : "Service_Providers_Detail__c",
+  "id" : "6c0210c6-6537-49fd-900d-9c250458c21b",
+  "label" : "Service Providers Detail",
+  "objectApiName" : "Service_Providers__c",
+  "routeType" : "detail-a0b",
+  "type" : "route",
+  "urlPrefix" : "market-place/service-providers"
+}

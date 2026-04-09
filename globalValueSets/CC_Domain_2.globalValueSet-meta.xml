@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Energy Transition</fullName>
+        <default>false</default>
+        <label>Energy Transition</label>
+    </customValue>
+    <customValue>
+        <fullName>Industrial Decarbonization​</fullName>
+        <default>false</default>
+        <label>Industrial Decarbonization​</label>
+    </customValue>
+    <customValue>
+        <fullName>Mobility &amp; Transportation​</fullName>
+        <default>false</default>
+        <label>Mobility &amp; Transportation​</label>
+    </customValue>
+    <customValue>
+        <fullName>Carbon Removal &amp; Utilization​	Waste</fullName>
+        <default>false</default>
+        <label>Carbon Removal &amp; Utilization​	Waste</label>
+    </customValue>
+    <customValue>
+        <fullName>Waste Reduction &amp; Recycling</fullName>
+        <default>false</default>
+        <label>Waste Reduction &amp; Recycling</label>
+    </customValue>
+    <customValue>
+        <fullName>Industrial Circularity &amp; Resource Efficiency</fullName>
+        <default>false</default>
+        <label>Industrial Circularity &amp; Resource Efficiency</label>
+    </customValue>
+    <customValue>
+        <fullName>Climate-Resilient Agriculture &amp; Food Systems​</fullName>
+        <default>false</default>
+        <label>Climate-Resilient Agriculture &amp; Food Systems​</label>
+    </customValue>
+    <customValue>
+        <fullName>Water Security &amp; Management​</fullName>
+        <default>false</default>
+        <label>Water Security &amp; Management​</label>
+    </customValue>
+    <customValue>
+        <fullName>Built Environment &amp; Urban Resilience​</fullName>
+        <default>false</default>
+        <label>Built Environment &amp; Urban Resilience​</label>
+    </customValue>
+    <masterLabel>CC Domain 2</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

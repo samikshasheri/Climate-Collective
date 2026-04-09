@@ -1,0 +1,323 @@
+<template>
+    <div class="track-record-tab">
+        <!-- Header -->
+        <div class="header">
+            <h3 class="title">Track Record</h3>
+            <template if:true={userEditAccess}>
+                <c-button-wrapper variant="primary" onclick={openCreateModal} class="create-btn">
+                    <span class="icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                        </svg>
+                    </span>
+                    Create Track Record
+                </c-button-wrapper>
+            </template>
+        </div>
+
+        <!-- Empty State -->
+        <template if:false={initialLoading}>
+        <template if:false={hasRecords}>
+            <c-card class="empty-card">
+                <p class="muted-text" slot="content">No track records added yet.</p>
+            </c-card>
+        </template>
+        </template>
+
+        <!-- Records -->
+        <template if:true={hasRecords}>
+            <div class="record-list">
+                <template for:each={trackRecords} for:item="trackRecord">
+                    <div key={trackRecord.startupName}>
+                        <c-card>
+                            <!-- Card Header -->
+                            <div slot="header">
+                                <div class="actions">
+                                    <template if:true={userEditAccess}>
+                                        <c-button-wrapper variant="outline" size="sm" onclick={handleEdit}
+                                            data-id={trackRecord.id}>
+                                            Edit
+                                        </c-button-wrapper>
+                                    </template>
+                                </div>
+                            </div>
+
+                            <!-- Details Grid -->
+                            <div class="grid-view" slot="content">
+                                <div>
+                                    <p class="label">Startup Name</p>
+                                    <h4 class="value">{trackRecord.startupName}</h4>
+                                </div>
+                                <div>
+                                    <p class="label">Domain</p>
+                                    <template if:true={trackRecord.domain}>
+                                        <template for:each={trackRecord.domain} for:item="domain">
+                                            <c-badge key={domain} variant="secondary">{domain}</c-badge>
+                                        </template>
+                                    </template>
+                                    <template if:false={trackRecord.domain}>
+                                        <p class="value">-</p>
+                                    </template>
+                                </div>
+                                <template if:true={trackRecord.otherDomain}>
+                                    <div>
+                                        <p class="label">Specify other domain</p>
+                                        <p class="value">{trackRecord.otherDomain}</p>
+                                    </div>
+                                </template>
+                                <div class="grid-full-width">
+                                    <p class="label">Description of Startup</p>
+                                    <p class="value">{trackRecord.startupDescription}</p>
+                                </div>
+                                <div>
+                                    <p class="label">Year of Investment</p>
+                                    <p class="value">{trackRecord.investmentYearDisplay}</p>
+                                </div>
+                                <div>
+                                    <p class="label">CAGR</p>
+                                    <p class="value">{trackRecord.cagr}</p>
+                                </div>
+                                <div>
+                                    <p class="label">Website Link</p>
+                                    <template if:true={trackRecord.website}>
+                                        <a href={trackRecord.website} target="_blank" rel="noopener noreferrer"
+                                            class="value">
+                                            {trackRecord.website}
+                                        </a>
+                                    </template>
+                                    <template if:false={trackRecord.website}>
+                                        <p class="value">—</p>
+                                    </template>
+                                </div>
+                                <div>
+                                    <p class="label">Deal Type</p>
+                                    <p class="value">{trackRecord.dealType}</p>
+                                </div>
+                                <div>
+                                    <p class="label">Logo</p>
+                                    <template if:true={trackRecord.logoURL}>
+                                        <a href={trackRecord.logoURL} target="_blank"
+                                            class="value">{trackRecord.logoName}</a>
+                                    </template>
+                                    <template if:false={trackRecord.logoURL}>
+                                        <p class="value">—</p>
+                                    </template>
+                                </div>
+                                <div>
+                                    <p class="label">Exit Status</p>
+                                    <p class="value">
+                                        <template if:true={trackRecord.exited}>
+                                            Exited in {trackRecord.exitYear}
+                                        </template>
+                                        <template if:false={trackRecord.exited}>
+                                            Not Exited
+                                        </template>
+                                    </p>
+                                </div>
+                                <div>
+                                    <p class="label">Invested with someone else? (person/company)</p>
+                                    <p class="value">
+                                        <template if:true={trackRecord.coInvested}>
+                                            ✓ Yes
+                                        </template>
+                                        <template if:false={trackRecord.coInvested}>
+                                            ✗ No
+                                        </template>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Website -->
+                            <template if:true={trackRecord.website}>
+                                <div class="website">
+                                    <a href={trackRecord.website} target="_blank" rel="noopener noreferrer">
+                                        View Website
+                                    </a>
+                                </div>
+                            </template>
+                            <div class="view-all" slot="footer">
+                                <button type="button" data-id={trackRecord.id} onclick={handleViewAll}>View Details</button>
+                            </div>
+                        </c-card>
+                    </div>
+                </template>
+            </div>
+            <template if:true={hasMore}>
+                <div class="view-more-btn">
+                    <c-button-wrapper onclick={loadMore}>
+                        View More
+                    </c-button-wrapper>
+                </div>
+            </template>
+        </template>
+    </div>
+
+    <!-- Modal -->
+    <c-track-record-modal is-dialog-open={isModalOpen} initial-product={selectedTrackRecord} onsave={handleSave}
+        onclose={handleCloseModal} record-id={recordId}></c-track-record-modal>
+
+    <!-- View All Dialog -->
+    <template if:true={viewTrackRecord}>
+        <c-dialog is-open={showViewAll} show-close-button={showViewAll} close-on-overlay-click={showViewAll}
+            onclose={handleCloseViewAll}>
+            <c-dialog-header>
+                <c-dialog-title>Track Record Details</c-dialog-title>
+            </c-dialog-header>
+            <div class="view-dialog-body">
+
+                <!-- Section: Basic Info -->
+                <div class="view-section">
+                    <div class="view-grid">
+                        <div class="view-field">
+                            <p class="label">Startup Name</p>
+                            <p class="value">{viewTrackRecord.startupName}</p>
+                        </div>
+                        <div class="view-field">
+                            <p class="label">Description of Startup</p>
+                            <p class="value">{viewTrackRecord.startupDescription}</p>
+                        </div>
+                        <div class="view-field view-field-full">
+                            <p class="label">Domain</p>
+                            <template if:true={viewTrackRecord.domain}>
+                                <div class="badge-row">
+                                    <template for:each={viewTrackRecord.domain} for:item="domain">
+                                        <c-badge key={domain} variant="secondary">{domain}</c-badge>
+                                    </template>
+                                </div>
+                            </template>
+                            <template if:false={viewTrackRecord.domain}>
+                                <p class="value">—</p>
+                            </template>
+                        </div>
+                        <template if:true={viewTrackRecord.otherDomain}>
+                            <div class="view-field view-field-full">
+                                <p class="label">Specify other domain</p>
+                                <p class="value">{viewTrackRecord.otherDomain}</p>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- Section: Investment Details -->
+                <div class="view-section">
+                    <div class="view-grid">
+                        <div class="view-field">
+                            <p class="label">Year of Investment</p>
+                            <p class="value">{viewTrackRecord.investmentYearDisplay}</p>
+                        </div>
+                        <div class="view-field">
+                            <p class="label">Investment Amount</p>
+                            <p class="value">{viewTrackRecord.investmentAmount}</p>
+                        </div>
+                        <div class="view-field">
+                            <p class="label">Investment Stage</p>
+                            <p class="value">{viewTrackRecord.investmentStage}</p>
+                        </div>
+                        <div class="view-field">
+                            <p class="label">Deal Type</p>
+                            <p class="value">{viewTrackRecord.dealType}</p>
+                        </div>
+                        <div class="view-field">
+                            <p class="label">CAGR</p>
+                            <p class="value">{viewTrackRecord.cagr}</p>
+                        </div>
+                        <div class="view-field">
+                            <p class="label">Pre / Post Money Valuation</p>
+                            <p class="value">{viewTrackRecord.valuation}</p>
+                        </div>
+                        <div class="view-field">
+                            <p class="label">Did you lead the round?</p>
+                            <p class="value">
+                                <template if:true={viewTrackRecord.ledRound}>
+                                    <span class="status-yes">✓ Yes</span>
+                                </template>
+                                <template if:false={viewTrackRecord.ledRound}>
+                                    <span class="status-no">✗ No</span>
+                                </template>
+                            </p>
+                        </div>
+                        <div class="view-field">
+                            <p class="label">Invested with someone else?</p>
+                            <p class="value">
+                                <template if:true={viewTrackRecord.coInvested}>
+                                    <span class="status-yes">✓ Yes</span>
+                                </template>
+                                <template if:false={viewTrackRecord.coInvested}>
+                                    <span class="status-no">✗ No</span>
+                                </template>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section: Exit Info -->
+                <div class="view-section">
+                    <div class="view-grid">
+                        <div class="view-field">
+                            <p class="label">Have you exited?</p>
+                            <p class="value">
+                                <template if:true={viewTrackRecord.exited}>
+                                    <span class="status-yes">✓ Yes</span>
+                                </template>
+                                <template if:false={viewTrackRecord.exited}>
+                                    <span class="status-no">✗ No</span>
+                                </template>
+                            </p>
+                        </div>
+                        <template if:true={viewTrackRecord.exited}>
+                            <div class="view-field">
+                                <p class="label">If yes, year of exit</p>
+                                <template if:true={viewTrackRecord.exitYear}>
+                                    <p class="value">{viewTrackRecord.exitYear}</p>
+                                </template>
+                                <template if:false={viewTrackRecord.exitYear}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                        </template>
+                        <div class="view-field">
+                            <p class="label">Exit Take</p>
+                            <p class="value">{viewTrackRecord.exitTake}</p>
+                        </div>
+                        <div class="view-field">
+                            <p class="label">Exit Valuation</p>
+                            <p class="value">{viewTrackRecord.exitValuation}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section: Additional Info -->
+                <div class="view-section">
+                    <div class="view-grid">
+                        <div class="view-field">
+                            <p class="label">Website Link</p>
+                            <template if:true={viewTrackRecord.website}>
+                                <a href={viewTrackRecord.website} target="_blank" rel="noopener noreferrer" class="value view-link">
+                                    {viewTrackRecord.website}
+                                </a>
+                            </template>
+                            <template if:false={viewTrackRecord.website}>
+                                <p class="value">—</p>
+                            </template>
+                        </div>
+                        <div class="view-field">
+                            <p class="label">Logo</p>
+                            <template if:true={viewTrackRecord.logoURL}>
+                                <a href={viewTrackRecord.logoURL} target="_blank" class="value view-link">{viewTrackRecord.logoName}</a>
+                            </template>
+                            <template if:false={viewTrackRecord.logoURL}>
+                                <p class="value">—</p>
+                            </template>
+                        </div>
+                        <div class="view-field view-field-full">
+                            <p class="label">Description of Track Record</p>
+                            <p class="value">{viewTrackRecord.trackRecordDescription}</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </c-dialog>
+    </template>
+</template>

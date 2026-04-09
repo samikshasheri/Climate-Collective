@@ -1,0 +1,49 @@
+<template>
+    <div class="footer-container">
+        <!-- Top Section -->
+        <div class="footer-top">
+            <div class="logo-nav">
+                <img src={logoUrl} alt="Logo" class="logo" />
+            </div>
+
+            <a class="contact-btn" onclick={goToContactSupport}>
+                Contact us ➜
+            </a>
+        </div>
+
+        <hr class="divider" />
+
+        <!-- Bottom Section -->
+        <div class="footer-bottom">
+            <div class="footer-address">
+                <div class="address">
+                    <template for:each={addressLines} for:item="line">
+                        <p key={line}>{line}</p>
+                    </template>
+                </div>
+
+                <div class="registrations">
+                    <p>Section 12AB Registration No. AAHCC7764M23HY01</p>
+                    <p>Section 80G Registration No. AAHCC7764MF2024101</p>
+                    <p>FCRA Registration No. 010350258</p>
+                </div>
+
+                <p class="footer-email">
+                    E-mail:
+                    <a href={emailHref}>
+                         {email}
+                    </a>
+                </p>
+            </div>
+
+            <div class="social-icons">
+                <a href={instagram} target="_blank">
+                    <img src={instagramIcon} alt="Instagram" />
+                </a>
+                <a href={linkedin} target="_blank">
+                    <img src={linkedinIcon} alt="LinkedIn" />
+                </a>
+            </div>
+        </div>
+    </div>
+</template>

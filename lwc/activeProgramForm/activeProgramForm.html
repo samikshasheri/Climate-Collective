@@ -1,0 +1,242 @@
+<template>
+    <c-dialog lwc:ref='eventmodel' width="eventScreen" is-open={isModelOpen} close-on-overlay-click={isModelOpen}
+        show-close-button={isModelOpen} onclose={closedialog}>
+        <c-dialog-header>
+            <c-dialog-title>{modalTitle}</c-dialog-title>
+        </c-dialog-header>
+
+        <div class="grid-view">
+            <!-- Program Name -->
+            <div class="form-row">
+                <c-label-wrapper>Program Name <span class="required">*</span></c-label-wrapper>
+                <c-input-wrapper type="text" name="name" value={formData.name} onchange={handleInputChange}>
+                </c-input-wrapper>
+            </div>
+
+            <!-- Program Type -->
+            <div class="form-row">
+                <c-label-wrapper variant='bold'>Program Type <span class="required">*</span></c-label-wrapper>
+                <c-multi-select-dropdown dropdown-btn-variant='dropdown-programs' optionbtn='option-btn-programs'
+                    name="programType" options={programTypeOptionsFormatted} value={formData.programType}
+                    placeholder="Select Program Type" onselect={handleMultiSelectChange}>
+                </c-multi-select-dropdown>
+                <template if:true={showOtherProgramType}>
+                    <c-label-wrapper>Other Program Type <span class="required">*</span></c-label-wrapper>
+                    <c-input-wrapper type="text" name="otherProgramType" value={formData.otherProgramType}
+                        placeholder="Enter other program type" onchange={handleInputChange}>
+                    </c-input-wrapper>
+                </template>
+            </div>
+
+            <!-- Geographic Scope -->
+            <div class="form-row full">
+                <c-label-wrapper>Geographic Scope <span class="required">*</span></c-label-wrapper>
+                <c-input-wrapper type="text" name="street" placeholder="Street" value={formData.street}
+                    onchange={handleInputChange}>
+                </c-input-wrapper>
+                <c-input-wrapper type="text" name="city" placeholder="City" value={formData.city}
+                    onchange={handleInputChange}>
+                </c-input-wrapper>
+                <c-input-wrapper type="text" name="postalCode" placeholder="Postal Code" value={formData.postalCode}
+                    onchange={handleInputChange}>
+                </c-input-wrapper>
+
+                <!-- Country -->
+                <c-custom-select options={countryOptions} name="country" value={formData.country}
+                    onselect={handleCountryChange}>
+                </c-custom-select>
+
+                <!-- State -->
+                <c-custom-select options={stateOptions} name="state" value={formData.state} onselect={handleStateChange}
+                    disabled={isStateDisabled}>
+                </c-custom-select>
+            </div>
+
+            <!-- Industry Focus Area -->
+            <div class="form-row">
+                <c-label-wrapper variant='bold'>Industry Focus Area <span class="required">*</span></c-label-wrapper>
+                <c-multi-select-dropdown dropdown-btn-variant='dropdown-programs' optionbtn='option-btn-programs'
+                    name="focusArea" options={FocusAreaOptionsFormatted} value={formData.focusArea}
+                    placeholder="Select Focus Area" onselect={handleMultiSelectChange}>
+                </c-multi-select-dropdown>
+
+                <template if:true={showOtherFocusArea}>
+                    <c-label-wrapper>Other Industry Focus Area <span class="required">*</span></c-label-wrapper>
+                    <c-input-wrapper type="text" name="otherFocusArea" value={formData.otherFocusArea}
+                        placeholder="Enter other industry focus area" onchange={handleInputChange}>
+                    </c-input-wrapper>
+                </template>
+            </div>
+
+            <!-- Program Brochure -->
+            <div class="form-row">
+                <c-label-wrapper>Program Brochure</c-label-wrapper>
+                <c-input-wrapper type="file" accept=".pdf, .docx, .xlsx, .xls, .ppt, .pptx" name="brochure"
+                    onchange={handleFileChange}>
+                </c-input-wrapper>
+            </div>
+
+            <!-- Program Logo -->
+            <div class="form-row">
+                <c-label-wrapper>Program Logo</c-label-wrapper>
+                <c-input-wrapper type="file" accept=".jpg,.jpeg,.png" name="logo" onchange={handleFileChange}>
+                </c-input-wrapper>
+            </div>
+
+            <!-- Description -->
+            <div class="form-row full">
+                <c-label-wrapper>Description of Program <span class="required">*</span></c-label-wrapper>
+                <c-textarea-wrapper name="description" value={formData.description} onchange={handleInputChange}>
+                </c-textarea-wrapper>
+
+            </div>
+
+            <!-- Program Benefits -->
+            <div class="form-row full">
+                <c-label-wrapper>Program Benefits</c-label-wrapper>
+                <c-textarea-wrapper name="benefits" value={formData.benefits} onchange={handleInputChange}>
+                </c-textarea-wrapper>
+            </div>
+
+            <!-- Structure -->
+            <div class="form-row full">
+                <c-label-wrapper>Structure of Program</c-label-wrapper>
+                <c-textarea-wrapper name="structure" value={formData.structure} onchange={handleInputChange}>
+                </c-textarea-wrapper>
+            </div>
+
+            <!-- Timeline -->
+            <div class="form-row full">
+                <c-label-wrapper>Timeline of Program</c-label-wrapper>
+                <c-textarea-wrapper name="timeline" value={formData.timeline} onchange={handleInputChange}>
+                </c-textarea-wrapper>
+            </div>
+
+            <!-- Beneficiaries -->
+            <div class="form-row full">
+                <c-label-wrapper>Max No. of Beneficiaries</c-label-wrapper>
+                <c-input-wrapper type="number" name="maxBeneficiaries" value={formData.maxBeneficiaries}
+                    onchange={handleInputChange}>
+                </c-input-wrapper>
+
+            </div>
+
+            <!-- Partners -->
+            <div class="form-row full">
+                <c-label-wrapper>Key Partners</c-label-wrapper>
+                <c-textarea-wrapper name="partners" value={formData.partners} onchange={handleInputChange}>
+                </c-textarea-wrapper>
+
+            </div>
+
+            <!-- Application Link -->
+            <div class="form-row">
+                <c-label-wrapper>Application Link <span class="required">*</span></c-label-wrapper>
+                <c-input-wrapper type="url" name="applicationlink" placeholder="https://example.com"
+                    value={formData.applicationlink} onchange={handleInputChange}>
+                </c-input-wrapper>
+            </div>
+
+            <!-- Application Template -->
+            <div class="form-row">
+                <c-label-wrapper>Application Template</c-label-wrapper>
+                <c-input-wrapper type="file" accept=".pdf, .docx, .xlsx, .xls, .ppt, .pptx" name="applicationTemplate"
+                    onchange={handleFileChange}>
+                </c-input-wrapper>
+            </div>
+
+            <!-- Eligibility Criteria -->
+            <div class="form-row full">
+                <c-label-wrapper>Eligibility Criteria</c-label-wrapper>
+                <c-textarea-wrapper name="eligibility" value={formData.eligibility} onchange={handleInputChange}>
+                </c-textarea-wrapper>
+            </div>
+
+            <!-- Application Process -->
+            <div class="form-row full">
+                <c-label-wrapper>Application Process</c-label-wrapper>
+                <c-textarea-wrapper name="appProcess" value={formData.appProcess} onchange={handleInputChange}>
+                </c-textarea-wrapper>
+            </div>
+
+            <!-- Selection Process -->
+            <div class="form-row full">
+                <c-label-wrapper>Selection Process</c-label-wrapper>
+                <c-textarea-wrapper name="selectionProcess" value={formData.selectionProcess}
+                    onchange={handleInputChange}>
+                </c-textarea-wrapper>
+            </div>
+
+            <!-- Required Documents -->
+            <div class="form-row full">
+                <c-label-wrapper>Required Documents</c-label-wrapper>
+                <c-textarea-wrapper name="requiredDocs" value={formData.requiredDocs} onchange={handleInputChange}>
+                </c-textarea-wrapper>
+            </div>
+
+            <!-- Last Date to Apply -->
+            <div class="form-row">
+                <c-label-wrapper>Last Date to Apply <span class="required">*</span></c-label-wrapper>
+                <c-input-wrapper type="date" name="lastDate" value={formData.lastDate} min={todayDate}
+                    onchange={handleInputChange}>
+                </c-input-wrapper>
+            </div>
+
+            <!-- Primary Contact Person -->
+            <div class="form-row">
+                <c-label-wrapper>Primary Contact Person <span class="required">*</span></c-label-wrapper>
+                <c-input-wrapper type="text" name="contactName" value={formData.contactName}
+                    onchange={handleInputChange}>
+                </c-input-wrapper>
+            </div>
+
+            <!-- Designation -->
+            <div class="form-row">
+                <c-label-wrapper>Designation <span class="required">*</span></c-label-wrapper>
+                <c-input-wrapper type="text" name="designation" value={formData.designation}
+                    onchange={handleInputChange}>
+                </c-input-wrapper>
+            </div>
+
+            <!-- Email -->
+            <div class="form-row">
+                <c-label-wrapper>Email ID <span class="required">*</span></c-label-wrapper>
+                <c-input-wrapper type="email" name="email" placeholder="contact@example.com" value={formData.email}
+                    onchange={handleInputChange}>
+                </c-input-wrapper>
+            </div>
+
+            <!-- LinkedIn -->
+            <div class="form-row">
+                <c-label-wrapper>LinkedIn Profile <span class="required">*</span></c-label-wrapper>
+                <c-input-wrapper type="url" name="linkedin" placeholder="https://linkedin.com/in/username"
+                    value={formData.linkedin} onchange={handleInputChange}>
+                </c-input-wrapper>
+            </div>
+
+            <!-- Phone -->
+            <div class="form-row">
+                <c-label-wrapper>Phone Number</c-label-wrapper>
+                <c-input-wrapper type="tel" name="phone" placeholder="+1 (555) 000-0000" value={formData.phone}
+                    onchange={handleInputChange}>
+                </c-input-wrapper>
+            </div>
+
+            <!-- Social Media -->
+            <div class="form-row full">
+                <c-label-wrapper>Social Media Links</c-label-wrapper>
+                <c-textarea-wrapper name="socialMedia" value={formData.socialMedia}
+                    placeholder="Enter social media links (Twitter, Facebook, etc.)" onchange={handleInputChange}>
+                </c-textarea-wrapper>
+            </div>
+
+        </div>
+
+        <c-dialog-footer>
+            <!-- <div class="button-row"> -->
+                <c-button-wrapper variant="outline" onclick={cancel}>Cancel</c-button-wrapper>
+                <c-button-wrapper onclick={createActiveProgramhandle}>{submitButtonLabel}</c-button-wrapper>
+            <!-- </div> -->
+        </c-dialog-footer>
+    </c-dialog>
+</template>

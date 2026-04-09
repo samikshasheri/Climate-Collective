@@ -1,0 +1,36 @@
+<template>
+    <template if:true={isOpen}>
+        <div class="modal-overlay">
+            <div class="modal-box">
+                <div class="modal-header">
+                    <h2>New Acceleration Programs</h2>
+                    <span class="close-icon" onclick={handleCancel}>×</span>
+                </div>
+                <div class="radio-group">
+                    
+                    <label class="radio-container">
+                        <input type="radio" name="rt" value="Active" 
+                               checked={isActiveChecked} 
+                               onchange={handleChange}/>
+                        <span class="radio-circle"></span>
+                        Active Programs
+                    </label>
+
+                    <label class="radio-container">
+                        <input type="radio" name="rt" value="Collab"
+                                checked={isCollabChecked}
+                               onchange={handleChange}/>
+                        <span class="radio-circle"></span>
+                        Collaborations
+                    </label>
+
+                </div>
+
+                <div class="footer-row">
+                    <button class="cancel-btn" onclick={handleCancel}>Cancel</button>
+                    <button class="next-btn" onclick={handleNext}>Next</button>
+                </div>
+            </div>
+        </div>
+    </template>
+</template>

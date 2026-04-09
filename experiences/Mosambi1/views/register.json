@@ -1,0 +1,84 @@
+{
+  "appPageId" : "fef3f911-1d16-41a8-b588-c87bb1273f44",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "afefc39a-dbfc-435c-8365-5c91c957ee6e",
+  "label" : "Register",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : { },
+      "componentName" : "c:replicaOfSignUp",
+      "id" : "172ad8e0-eea9-4bc2-9dae-6897af9d43f3",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "headerText" : "",
+        "showHeader" : false,
+        "useCommunityDomainSso" : true
+      },
+      "componentName" : "salesforceIdentity:socialLogin2",
+      "id" : "e0e4a63c-8a87-409d-94be-62217b9da906",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "richTextValue" : "<div style=\"text-align: center;\"><a class=\"inverseTextColor\" href=\"./\">Already have an account?</a></div>"
+      },
+      "componentName" : "forceCommunity:richTextInline",
+      "id" : "6ccd1b26-54e8-41ff-81ef-f5a8f45ee45d",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "39594c76-b783-429d-ac97-5d99aeccf661",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Register"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "cb8d2a78-5874-44d3-a1f3-ff239bb35dcf",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "dfbf66bb-1788-4e41-bc3c-aa186667a009",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "richTextValue" : "<p style=\"text-align: center;\"><a href=\"/mosambi/s/\" rel=\"noopener noreferrer\" target=\"_self\"><img class=\"sfdcCbImage\" alt=\"\" src=\"{!contentAsset.mosambiLogo.1}\" style=\"width: 251.325px; height: 50.5625px;\"></a>&nbsp;</p>"
+      },
+      "componentName" : "forceCommunity:richTextInline",
+      "id" : "f134bd12-0a43-41f4-a3b5-efce62972cd2",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "b5b6e786-f694-4659-85bf-fb97edb00b83",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "id" : "9be2ab2c-39b9-498f-ad49-0d8bfa4dea93",
+    "regionName" : "sidebar",
+    "type" : "region"
+  }, {
+    "id" : "b6d53031-a143-47c9-9bc5-237144ca1382",
+    "regionName" : "sidebarAlt",
+    "type" : "region"
+  }, {
+    "id" : "f5a10858-afbd-4b92-9848-14e87ad3343a",
+    "regionName" : "footer",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Login",
+  "type" : "view",
+  "viewType" : "self-register"
+}

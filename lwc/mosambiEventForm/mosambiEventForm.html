@@ -1,0 +1,277 @@
+<template>
+    <c-dialog lwc:ref='EventsModal' width="eventScreen" is-open={isModelOpen} close-on-overlay-click={isModelOpen}
+        show-close-button={isModelOpen} onclose={closeDialog}>
+        <c-dialog-header>
+            <c-dialog-title>{modalTitle}</c-dialog-title>
+        </c-dialog-header>
+
+        <div class="grid-view">
+
+            <!-- Loading State -->
+            <template if:true={isLoadingData}>
+                <div class="loading-container">
+                    <div class="spinner"></div>
+                    <p class="loading-text">Loading event data...</p>
+                </div>
+            </template>
+            <template if:false={isLoadingData}>
+                <!-- Event Name -->
+                <div class="form-row">
+                    <c-label-wrapper>Event Name <span class="required">*</span> </c-label-wrapper>
+                    <c-input-wrapper value={formData.eventName} validate-on-change="true" name="eventName"
+                        onchange={handleInputChange}>
+                    </c-input-wrapper>
+                </div>
+
+                <!-- Event Format -->
+                <div class="form-row">
+                    <c-label-wrapper>Event Format <span class="required">*</span></c-label-wrapper>
+                    <c-custom-select options={eventFormatOptionsFormatted} value={formData.eventFormat}
+                        name="eventFormat" data-id="eventFormat" onselect={handleSelectChange}>
+                    </c-custom-select>
+                </div>
+
+                <!-- Event Profile Image -->
+                <div class="form-row">
+                    <c-label-wrapper>Event Profile Image</c-label-wrapper>
+                    <c-input-wrapper type="file" data-id="profileImage" accept=".jpg,.jpeg,.png" name="profileImage"
+                        onchange={handleFileChange}></c-input-wrapper>
+                </div>
+
+                <!-- Event Banner Image -->
+                <div class="form-row">
+                    <c-label-wrapper>Event Banner Image</c-label-wrapper>
+                    <c-input-wrapper type="file" data-id="bannerImage" accept=".jpg,.jpeg,.png" name="bannerImage"
+                        onchange={handleFileChange}></c-input-wrapper>
+                </div>
+
+                <!-- Description -->
+                <div class="form-row full">
+                    <c-label-wrapper>Description <span class="required">*</span></c-label-wrapper>
+                    <c-textarea-wrapper name="description" validate-on-blur="true" value={formData.description}
+                        onchange={handleInputChange}>
+                    </c-textarea-wrapper>
+                </div>
+
+                <!-- Link to Registration Form -->
+                <div class="form-row">
+                    <c-label-wrapper>Link to Registration Form <span class="required">*</span></c-label-wrapper>
+                    <c-input-wrapper value={formData.registrationLink} name="registrationLink" validate-on-change="true"
+                        onchange={handleInputChange}>
+                    </c-input-wrapper>
+                </div>
+
+                <!-- Organiser Type -->
+                <div class="form-row">
+                    <c-label-wrapper>Organiser Type</c-label-wrapper>
+                    <c-custom-select options={organiserTypeOptionsFormatted} value={formData.organiserType}
+                        name="organiserType" onselect={handleSelectChange}>
+                    </c-custom-select>
+                </div>
+
+                <!-- Organiser Name -->
+                <div class="form-row">
+                    <c-label-wrapper>Organiser(s) Name <span class="required">*</span></c-label-wrapper>
+                    <c-input-wrapper name="organiserName" validate-on-blur="true" value={formData.organiserName}
+                        onchange={handleInputChange}>
+                    </c-input-wrapper>
+                </div>
+
+                <!-- Event Type -->
+                <div class="form-row">
+                    <c-label-wrapper>Event Type <span class="required">*</span></c-label-wrapper>
+                    <c-custom-select options={eventTypeOptionsFormatted} value={formData.eventType} name="eventType"
+                        onselect={handleSelectChange}>
+                    </c-custom-select>
+                </div>
+                <!-- Event Website -->
+                <div class="form-row">
+                    <c-label-wrapper>Event Website</c-label-wrapper>
+                    <c-input-wrapper type="url" name="eventWebsite" validate-on-change="true"
+                        value={formData.eventWebsite} onchange={handleInputChange} placeholder="https://example.com">
+                    </c-input-wrapper>
+                </div>
+
+
+                <!-- Partner Type -->
+                <div class="form-row">
+                    <c-label-wrapper>Partner Type</c-label-wrapper>
+                    <c-custom-select options={partnerTypeOptionsFormatted} value={formData.partnerType}
+                        name="partnerType" onselect={handleSelectChange}>
+                    </c-custom-select>
+                </div>
+
+                <!-- Event Partners -->
+                <div class="form-row full">
+                    <c-label-wrapper>Event Partners</c-label-wrapper>
+                    <c-textarea-wrapper name="eventPartners" validate-on-change="true" value={formData.eventPartners}
+                        onchange={handleInputChange} placeholder="List event partners">
+                    </c-textarea-wrapper>
+                </div>
+
+                <!-- Start Date -->
+                <div class="form-row">
+                    <c-label-wrapper>Start Date <span class="required">*</span></c-label-wrapper>
+                    <c-input-wrapper type="date" name="startDate" value={formData.startDate} min={minStartDate}
+                        onchange={handleInputChange} validate-on-change="true"></c-input-wrapper>
+                </div>
+                <!-- End Date -->
+                <div class="form-row">
+                    <c-label-wrapper>End Date <span class="required">*</span></c-label-wrapper>
+                    <c-input-wrapper type="date" name="endDate" value={formData.endDate} min={minEndDate}
+                        onchange={handleInputChange} validate-on-change="true"></c-input-wrapper>
+                </div>
+
+                <!-- Start Time -->
+                <div class="form-row">
+                    <c-label-wrapper>Start Time <span class="required">*</span></c-label-wrapper>
+                    <c-input-wrapper type="time" name="startTime" value={formData.startTime}
+                        onchange={handleInputChange} validate-on-change="true"></c-input-wrapper>
+                </div>
+
+                <!-- End Time -->
+                <div class="form-row">
+                    <c-label-wrapper>End Time <span class="required">*</span></c-label-wrapper>
+                    <c-input-wrapper type="time" name="endTime" value={formData.endTime} onchange={handleInputChange}
+                        validate-on-change="true"></c-input-wrapper>
+                </div>
+
+                <!-- Timezone Picklist -->
+                <div class="form-row full-width">
+                    <c-label-wrapper>Timezone <span class="required">*</span></c-label-wrapper>
+                    <c-custom-select options={timezoneOptionsFormatted} optiontextvariant="option-text-timezone"
+                        value={formData.timezone} name="timezone" onselect={handleSelectChange}>
+                    </c-custom-select>
+                </div>
+
+                <!-- Venue Address with Dependent Picklists -->
+                <div class="form-row full">
+                    <c-label-wrapper>Venue Address</c-label-wrapper>
+                    <c-label-wrapper>Street</c-label-wrapper>
+                    <c-input-wrapper type="text" name="venueStreet" validate-on-change="true" placeholder="Street"
+                        value={formData.venue.street} onchange={handleInputChange}>
+                    </c-input-wrapper>
+                </div>
+
+                <div class="form-row">
+                    <c-label-wrapper>City</c-label-wrapper>
+                    <c-input-wrapper type="text" name="venueCity" validate-on-change="true" placeholder="City"
+                        value={formData.venue.city} onchange={handleInputChange}>
+                    </c-input-wrapper>
+                </div>
+
+                <div class="form-row">
+                    <c-label-wrapper>Postal Code</c-label-wrapper>
+                    <c-input-wrapper type="text" name="venuePostalCode" validate-on-change="true"
+                        placeholder="Postal Code" value={formData.venue.postalCode} onchange={handleInputChange}>
+                    </c-input-wrapper>
+                </div>
+
+                <div class="form-row">
+                    <!-- Country (Controlling Field) -->
+                    <c-label-wrapper>Country</c-label-wrapper>
+                    <c-custom-select options={venueCountryOptions} value={formData.venue.country} name="venueCountry"
+                        onselect={handleVenueCountrySelect}>
+                    </c-custom-select>
+                </div>
+
+                <div class="form-row">
+                    <!-- State (Dependent Field) -->
+                    <c-label-wrapper>State</c-label-wrapper>
+                    <c-custom-select options={venueStateOptions} value={formData.venue.state} name="venueState"
+                        onselect={handleVenueStateSelect} disabled={isVenueStateDisabled}>
+                    </c-custom-select>
+                </div>
+
+                <!-- Event Platform (if virtual) -->
+                <div class="form-row">
+                    <c-label-wrapper class="checkbox-label">
+                        <input type="checkbox" class="checkbox-input" data-id="eventPlatform"
+                            checked={formData.eventPlatform} onchange={handleCheckboxChange} />
+                        <span class="checkbox-text">Event Platform is Virtual</span>
+                    </c-label-wrapper>
+                </div>
+
+                <!-- Event Link (if virtual) -->
+                <div class="form-row">
+                    <c-label-wrapper>Event Link (if virtual) <template if:true={isEventLinkMandatory}><span
+                                class="required">*</span></template></c-label-wrapper>
+                    <c-input-wrapper type="url" name="eventLink" validate-on-change="true" value={formData.eventLink}
+                        onchange={handleInputChange} placeholder="https://zoom.us/j/123456789">
+                    </c-input-wrapper>
+                    <template if:true={errors.eventLink}>
+                        <span class="error-message">{errorMessages.eventLink}</span>
+                    </template>
+                </div>
+
+                <!-- Event Objectives -->
+                <div class="form-row full">
+                    <c-label-wrapper>Event Objectives</c-label-wrapper>
+                    <c-textarea-wrapper name="eventObjectives" validate-on-change="true"
+                        value={formData.eventObjectives} onchange={handleInputChange}
+                        placeholder="List the main objectives">
+                    </c-textarea-wrapper>
+                </div>
+
+                <!-- Target Audience -->
+                <div class="form-row full">
+                    <c-label-wrapper>Target Audience</c-label-wrapper>
+                    <c-textarea-wrapper name="targetAudience" validate-on-change="true" value={formData.targetAudience}
+                        onchange={handleInputChange} placeholder="Describe the target audience">
+                    </c-textarea-wrapper>
+                </div>
+
+                <!-- Event Theme -->
+                <div class="form-row full">
+                    <c-label-wrapper>Event Theme</c-label-wrapper>
+                    <c-textarea-wrapper name="eventTheme" validate-on-change="true" value={formData.eventTheme}
+                        onchange={handleInputChange} placeholder="Describe the event theme">
+                    </c-textarea-wrapper>
+                </div>
+
+                <!-- Event Domains (Multi-select Dropdown) -->
+                <div class="form-row">
+                    <c-label-wrapper variant='bold'>Event Domains</c-label-wrapper>
+                    <c-multi-select-dropdown dropdown-btn-variant='dropdown-programs' optionbtn='option-btn-programs'
+                        name="eventDomains" options={eventDomainsOptionsFormatted} value={formData.eventDomains}
+                        placeholder="Select event domains" onselect={handleMultiSelectChange}>
+                    </c-multi-select-dropdown>
+                </div>
+
+                <!-- Event Sessions (Multi-select Dropdown) -->
+                <div class="form-row">
+                    <c-label-wrapper variant='bold'>Event Sessions</c-label-wrapper>
+                    <c-multi-select-dropdown dropdown-btn-variant='dropdown-programs' optionbtn='option-btn-programs'
+                        name="eventSessions" options={eventSessionsOptionsFormatted} value={formData.eventSessions}
+                        placeholder="Select event sessions" onselect={handleMultiSelectChange}>
+                    </c-multi-select-dropdown>
+                </div>
+
+                <!-- Participation Type -->
+                <div class="form-row">
+                    <c-label-wrapper>Participation Type <span class="required">*</span></c-label-wrapper>
+                    <c-custom-select options={participationTypeOptionsFormatted} value={formData.participationType}
+                        name="participationType" onselect={handleSelectChange}>
+                    </c-custom-select>
+                </div>
+
+                <!-- Participation Fee -->
+                <div class="form-row">
+                    <label>Participation Fee</label>
+                    <c-input-wrapper type="text" name="participationFee" validate-on-change="true"
+                        value={formData.participationFee} onchange={handleInputChange}>
+                    </c-input-wrapper>
+                    <template if:true={errors.participationFee}>
+                        <span class="error-message">{errorMessages.participationFee}</span>
+                    </template>
+                </div>
+
+            </template> <!-- closes if:false={isLoadingData} -->
+        </div> <!-- closes modal-content -->
+
+        <c-dialog-footer>
+            <c-button-wrapper variant="outline" onclick={cancel}>Cancel</c-button-wrapper>
+            <c-button-wrapper onclick={createEvent}>{submitButtonLabel}</c-button-wrapper>
+        </c-dialog-footer>
+    </c-dialog>
+</template>

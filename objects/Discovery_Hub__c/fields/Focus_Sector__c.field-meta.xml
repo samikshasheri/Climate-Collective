@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Focus_Sector__c</fullName>
+    <label>Focus Sector</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Afforestation</fullName>
+                <default>false</default>
+                <label>Afforestation</label>
+            </value>
+            <value>
+                <fullName>Agriculture</fullName>
+                <default>false</default>
+                <label>Agriculture</label>
+            </value>
+            <value>
+                <fullName>Carbon</fullName>
+                <default>false</default>
+                <label>Carbon</label>
+            </value>
+            <value>
+                <fullName>Carbon Sequestration</fullName>
+                <default>false</default>
+                <label>Carbon Sequestration</label>
+            </value>
+            <value>
+                <fullName>Clean Energy</fullName>
+                <default>false</default>
+                <label>Clean Energy</label>
+            </value>
+            <value>
+                <fullName>Climate-smart Agriculture</fullName>
+                <default>false</default>
+                <label>Climate-smart Agriculture</label>
+            </value>
+            <value>
+                <fullName>Climate Tech</fullName>
+                <default>false</default>
+                <label>Climate Tech</label>
+            </value>
+            <value>
+                <fullName>Cold Chain Development</fullName>
+                <default>false</default>
+                <label>Cold Chain Development</label>
+            </value>
+            <value>
+                <fullName>Dairy Infrastructure</fullName>
+                <default>false</default>
+                <label>Dairy Infrastructure</label>
+            </value>
+            <value>
+                <fullName>Dairy Processing</fullName>
+                <default>false</default>
+                <label>Dairy Processing</label>
+            </value>
+            <value>
+                <fullName>Energy Optimization</fullName>
+                <default>false</default>
+                <label>Energy Optimization</label>
+            </value>
+            <value>
+                <fullName>Energy Storage</fullName>
+                <default>false</default>
+                <label>Energy Storage</label>
+            </value>
+            <value>
+                <fullName>Future Mobility</fullName>
+                <default>false</default>
+                <label>Future Mobility</label>
+            </value>
+            <value>
+                <fullName>Future Mobility (EVs, Charging Infrastructure)</fullName>
+                <default>false</default>
+                <label>Future Mobility (EVs, Charging Infrastructure)</label>
+            </value>
+            <value>
+                <fullName>Green Hydrogen</fullName>
+                <default>false</default>
+                <label>Green Hydrogen</label>
+            </value>
+            <value>
+                <fullName>Infrastructure</fullName>
+                <default>false</default>
+                <label>Infrastructure</label>
+            </value>
+            <value>
+                <fullName>Innovation</fullName>
+                <default>false</default>
+                <label>Innovation</label>
+            </value>
+            <value>
+                <fullName>Land-use</fullName>
+                <default>false</default>
+                <label>Land-use</label>
+            </value>
+            <value>
+                <fullName>Natural Resources</fullName>
+                <default>false</default>
+                <label>Natural Resources</label>
+            </value>
+            <value>
+                <fullName>Pollution</fullName>
+                <default>false</default>
+                <label>Pollution</label>
+            </value>
+            <value>
+                <fullName>Renewable Energy</fullName>
+                <default>false</default>
+                <label>Renewable Energy</label>
+            </value>
+            <value>
+                <fullName>Rural Development</fullName>
+                <default>false</default>
+                <label>Rural Development</label>
+            </value>
+            <value>
+                <fullName>Waste Management</fullName>
+                <default>false</default>
+                <label>Waste Management</label>
+            </value>
+            <value>
+                <fullName>Waste to Energy</fullName>
+                <default>false</default>
+                <label>Waste to Energy</label>
+            </value>
+            <value>
+                <fullName>Waste-to-Resources</fullName>
+                <default>false</default>
+                <label>Waste-to-Resources</label>
+            </value>
+            <value>
+                <fullName>Water Management</fullName>
+                <default>false</default>
+                <label>Water Management</label>
+            </value>
+            <value>
+                <fullName>Water Treatment</fullName>
+                <default>false</default>
+                <label>Water Treatment</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>10</visibleLines>
+</CustomField>

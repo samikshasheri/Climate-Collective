@@ -1,0 +1,397 @@
+<template>
+    <div class="tab-container">
+        <!-- Header -->
+        <div class="tab-header">
+            <h3>Investment Thesis</h3>
+            <template if:true={canCreateThesis}>
+                <c-button-wrapper onclick={openAddThesisModal} class="add-button">
+                    <svg class="icon-plus" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                    </svg>
+                    Create Thesis
+                </c-button-wrapper>
+            </template>
+        </div>
+
+        <!-- No Thesis Message -->
+        <template if:false={initialLoading}>
+        <template if:false={hasThesis}>
+            <c-card class="empty-card">
+                <p slot="content">No investment thesis created yet.</p>
+            </c-card>
+        </template>
+        </template>
+
+        <!-- Thesis List -->
+        <template if:true={hasThesis}>
+            <div class="thesis-list">
+                <c-card class="thesis-card">
+                    <!-- Thesis Header -->
+                    <div class="thesis-header" slot="header">
+                        <!-- Edit Thesis Button -->
+                        <template if:true={userEditAccess}>
+                            <c-button-wrapper variant="outline" size="sm" onclick={editThesis}>
+                                Edit
+                            </c-button-wrapper>
+                        </template>
+                    </div>
+
+                    <!-- Thesis Details -->
+                    <div class="grid-view" slot="content">
+
+                        <div>
+                            <p class="label">Description of Investment Thesis</p>
+                            <p class="value">{thesis.description}</p>
+                        </div>
+
+                        <div>
+                            <p class="label">Startup Lifecycle</p>
+                            <p class="value">{thesis.startupLifecycle}</p>
+                        </div>
+
+                        <div>
+                            <p class="label">Preferred Deal Size</p>
+                            <p class="value">{thesis.preferredDealSize}</p>
+                        </div>
+
+                        <div>
+                            <p class="label">Are you interested participating in syndicates?</p>
+                            <template if:true={thesis.interestedInSyndicates}>
+                                <p class="value">✓ Yes</p>
+                            </template>
+                            <template if:false={thesis.interestedInSyndicates}>
+                                <p class="value">✗ No</p>
+                            </template>
+                        </div>
+
+                        <div>
+                            <p class="label">If yes, do prefer to lead rounds?</p>
+                            <template if:true={thesis.preferLeadRounds}>
+                                <p class="value">✓ Yes</p>
+                            </template>
+                            <template if:false={thesis.preferLeadRounds}>
+                                <p class="value">✗ No</p>
+                            </template>
+                        </div>
+                        <div>
+                            <p class="label">Open to Follow-on Funding?</p>
+                            <template if:true={thesis.openToFollowOnFunding}>
+                                <p class="value">✓ Yes</p>
+                            </template>
+                            <template if:false={thesis.openToFollowOnFunding}>
+                                <p class="value">✗ No</p>
+                            </template>
+                        </div>
+
+                        <div>
+                            <p class="label">Which Climate Tech sectors do you invest in</p>
+                            <template for:each={thesis.climateTechSectors} for:item="tectSector">
+                                <p key={tectSector} class="value">• {tectSector}</p>
+                            </template>
+                        </div>
+                        <div>
+                            <p class="label">Countries of Investment</p>
+                            <template for:each={thesis.investmentCountries} for:item="investmentCountry">
+                                <p key={investmentCountry} class="value">• {investmentCountry}</p>
+                            </template>
+                        </div>
+
+                        <div>
+                            <p class="label">Support offered beyond capital</p>
+                            <template for:each={thesis.supportBeyondCapital} for:item="support">
+                                <p key={support} class="value">• {support}</p>
+                            </template>
+                        </div>
+
+                        <template if:true={thesis.otherSupportBeyondCapital}>
+                            <div>
+                                <p class="label">Other Support Beyond Capital</p>
+                                <p class="value">{thesis.otherSupportBeyondCapital}</p>
+                            </div>
+                        </template>
+
+                        <div>
+                            <p class="label">First time founder or serial entrepreneur?</p>
+                            <p class="value">{thesis.founderType}</p>
+                        </div>
+
+                        <template if:true={thesis.otherFounderType}>
+                            <div>
+                                <p class="label">Specify other types of founders</p>
+                                <p class="value">{thesis.otherFounderType}</p>
+                            </div>
+                        </template>
+
+                    </div>
+
+                    <!-- Funds Section -->
+                    <div class="fund-section" slot="content">
+                        <div class="fund-header">
+                            <h3>Funds</h3>
+                            <template if:true={userEditAccess}>
+                                <c-button-wrapper variant="outline" size="sm" onclick={openAddFundModal}
+                                    data-id={thesis.id}>
+                                    <svg class="icon-plus" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                        viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M12 4.5v15m7.5-7.5h-15" />
+                                    </svg>
+                                    Add Fund
+                                </c-button-wrapper>
+                            </template>
+                        </div>
+
+                        <template if:true={thesis.funds}>
+                            <template for:each={thesis.funds} for:item="fund">
+                                <c-card key={fund.id} class="fund-card">
+                                    <div class="fund-header" slot="header">
+                                        <div class="fund-actions">
+                                            <template if:true={userEditAccess}>
+                                                <c-button-wrapper size="sm" onclick={editFund}
+                                                    data-thesis-id={thesis.id} data-fund-id={fund.id}>
+                                                    Edit
+                                                </c-button-wrapper>
+                                            </template>
+                                        </div>
+                                    </div>
+                                    <div class="grid-view" slot="content">
+                                        <div class="grid-full-width">
+                                            <p class="label">Details about active funds</p>
+                                            <p class="value">{fund.aboutActiveFunds}</p>
+                                        </div>
+                                        <div class="grid-full-width">
+                                            <p class="label">Description of Fund</p>
+                                            <p class="value">{fund.fundDescription}</p>
+                                        </div>
+                                        <div class="grid-full-width">
+                                            <p class="label">Requirements List</p>
+                                            <p class="value">{fund.requirements}</p>
+                                        </div>
+                                        <div>
+                                            <p class="label">Where in Startup Lifecycle</p>
+                                            <p class="value">{fund.startupLifecycle}</p>
+                                        </div>
+                                        <div>
+                                            <p class="label">Preferred Deal Size</p>
+                                            <p class="value">{fund.preferredDealSize}</p>
+                                        </div>
+                                        <div>
+                                            <p class="label">Inviting Other Investors</p>
+                                            <p class="value">{fund.invitingOtherInvestors}</p>
+                                        </div>
+                                        <div>
+                                            <p class="label">Focus of Fund</p>
+                                            <template for:each={fund.fundFocus} for:item="focusFund">
+                                                <p key={focusFund} class="value">• {focusFund}</p>
+                                            </template>
+                                        </div>
+                                        <div>
+                                            <p class="label">Countries of Investment</p>
+                                            <template for:each={fund.investmentCountries}
+                                                for:item="investmentCountry">
+                                                <p key={investmentCountry} class="value">• {investmentCountry}</p>
+                                            </template>
+                                        </div>
+                                    </div>
+                                    <!-- View All Footer -->
+                                    <div slot="footer" class="view-all-footer">
+                                        <button type="button" data-id={fund.id} onclick={handleViewAllFund}>
+                                            View Details
+                                        </button>
+                                    </div>
+                                </c-card>
+                            </template>
+                        </template>
+                        <template if:false={thesis.funds}>
+                            <p class="no-funds">No funds added</p>
+                        </template>
+                    </div>
+                </c-card>
+            </div>
+        </template>
+
+        <!-- View All Fund Dialog -->
+        <template if:true={viewFund}>
+            <c-dialog is-open={showFundViewAll} show-close-button={showFundViewAll}
+                close-on-overlay-click={showFundViewAll} onclose={handleCloseFundViewAll}>
+                <c-dialog-header>
+                    <c-dialog-title>Fund Details</c-dialog-title>
+                </c-dialog-header>
+                <div class="view-dialog-body">
+
+                    <!-- Section: Fund Overview -->
+                    <div class="view-section">
+                        <div class="view-grid">
+                            <div class="view-field view-field-full">
+                                <p class="label">Details about active funds</p>
+                                <template if:true={viewFund.aboutActiveFunds}>
+                                    <p class="value">{viewFund.aboutActiveFunds}</p>
+                                </template>
+                                <template if:false={viewFund.aboutActiveFunds}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                            <div class="view-field view-field-full">
+                                <p class="label">Description of Fund</p>
+                                <template if:true={viewFund.fundDescription}>
+                                    <p class="value">{viewFund.fundDescription}</p>
+                                </template>
+                                <template if:false={viewFund.fundDescription}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                            <div class="view-field view-field-full">
+                                <p class="label">Requirements List</p>
+                                <template if:true={viewFund.requirements}>
+                                    <p class="value">{viewFund.requirements}</p>
+                                </template>
+                                <template if:false={viewFund.requirements}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 2: Fund Managers -->
+                    <div class="view-section">
+                        <div class="view-grid">
+                            <div class="view-field">
+                                <p class="label">Fund Manager</p>
+                                <template if:true={viewFund.fundManagers}>
+                                    <p class="value">{viewFund.fundManagers}</p>
+                                </template>
+                                <template if:false={viewFund.fundManagers}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                            <div class="view-field">
+                                <p class="label">Description of Fund Manager(s)</p>
+                                <template if:true={viewFund.fundManagerDescription}>
+                                    <p class="value">{viewFund.fundManagerDescription}</p>
+                                </template>
+                                <template if:false={viewFund.fundManagerDescription}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section: Fund Parameters -->
+                    <div class="view-section">
+                        <div class="view-grid">
+                            <div class="view-field">
+                                <p class="label">Where in Startup Lifecycle</p>
+                                <template if:true={viewFund.startupLifecycle}>
+                                    <p class="value">{viewFund.startupLifecycle}</p>
+                                </template>
+                                <template if:false={viewFund.startupLifecycle}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                            <div class="view-field">
+                                <p class="label">Preferred Deal Size</p>
+                                <template if:true={viewFund.preferredDealSize}>
+                                    <p class="value">{viewFund.preferredDealSize}</p>
+                                </template>
+                                <template if:false={viewFund.preferredDealSize}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                            <div class="view-field">
+                                <p class="label">Fund Size</p>
+                                <template if:true={viewFund.fundSize}>
+                                    <p class="value">{viewFund.fundSize}</p>
+                                </template>
+                                <template if:false={viewFund.fundSize}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                            <div class="view-field">
+                                <p class="label">Average Cheque Size</p>
+                                <template if:true={viewFund.averageChequeSize}>
+                                    <p class="value">{viewFund.averageChequeSize}</p>
+                                </template>
+                                <template if:false={viewFund.averageChequeSize}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                            <div class="view-field">
+                                <p class="label">Inviting Other Investors</p>
+                                <template if:true={viewFund.invitingOtherInvestors}>
+                                    <p class="value">{viewFund.invitingOtherInvestors}</p>
+                                </template>
+                                <template if:false={viewFund.invitingOtherInvestors}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                            <div class="view-field">
+                                <p class="label">Deal Type</p>
+                                <template if:true={viewFund.dealType}>
+                                    <p class="value">{viewFund.dealType}</p>
+                                </template>
+                                <template if:false={viewFund.dealType}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                            <div class="view-field">
+                                <p class="label">Focus of Fund</p>
+                                <template if:true={viewFund.fundFocus}>
+                                    <template for:each={viewFund.fundFocus} for:item="focusFund">
+                                        <p key={focusFund} class="value">• {focusFund}</p>
+                                    </template>
+                                </template>
+                                <template if:false={viewFund.fundFocus}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                            <div class="view-field">
+                                <p class="label">Countries of Investment</p>
+                                <template if:true={viewFund.investmentCountries}>
+                                    <template for:each={viewFund.investmentCountries} for:item="investmentCountry">
+                                        <p key={investmentCountry} class="value">• {investmentCountry}</p>
+                                    </template>
+                                </template>
+                                <template if:false={viewFund.investmentCountries}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                            <div class="view-field">
+                                <p class="label">Geography Focus</p>
+                                <template if:true={viewFund.geographyFocus}>
+                                    <p class="value">{viewFund.geographyFocus}</p>
+                                </template>
+                                <template if:false={viewFund.geographyFocus}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                            <div class="view-field">
+                                <p class="label">Link for Startups to Apply</p>
+                                <template if:true={viewFund.applyLink}>
+                                    <p class="value">
+                                        <a href={viewFund.applyLink} target="_blank" rel="noopener noreferrer">
+                                            {viewFund.applyLink}
+                                        </a>
+                                    </p>
+                                </template>
+                                <template if:false={viewFund.applyLink}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </c-dialog>
+        </template>
+    </div>
+
+    <!-- Modals -->
+    <c-investment-thesis-modal is-dialog-open={isThesisModalOpen} initial-thesis={selectedThesis}
+        onsave={handleSaveThesis} onclose={closeThesisModal} record-id={recordId}>
+    </c-investment-thesis-modal>
+
+    <c-fund-modal is-dialog-open={isFundModalOpen} initial-fund={editingFund} onsave={handleSaveFund}
+        onclose={closeFundModal}>
+    </c-fund-modal>
+</template>

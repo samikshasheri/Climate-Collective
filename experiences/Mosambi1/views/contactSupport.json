@@ -1,0 +1,65 @@
+{
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "6f944388-0ea4-4988-8b69-92f364c8591a",
+  "label" : "Contact Support",
+  "regions" : [ {
+    "id" : "10ad6bdd-97e2-4196-a28c-30cad79a0b56",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : { },
+      "componentName" : "c:simpleCaseFormLwc",
+      "id" : "9804d2d2-2410-4ec2-89ea-eb6491dcafa6",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "340a99e4-3abb-4b60-9d8d-19a5d449b9f7",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "7948a15e-00dc-4ba3-9a56-6b272118a9be",
+    "regionName" : "sidebar",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "clientVersion" : "WebV1",
+        "deploymentName" : "Service_Deployment",
+        "hideChatButtonOnLoad" : "Default",
+        "isExpSiteAuthMode" : false,
+        "scrtUrl" : "https://climatecollectivefoundation.my.salesforce-scrt.com",
+        "siteEndpoint" : "https://climatecollectivefoundation.my.site.com/ESWServiceDeployment1774350183544"
+      },
+      "componentName" : "experience_messaging:embeddedMessaging",
+      "id" : "ad2114c3-101a-45ef-8e58-c3c1a19818c5",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "534602a8-1ee5-4a40-8e13-8899b3206918",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Contact Support"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "cd4a28ac-9774-4e62-a166-cda932794714",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "faca6361-5ac7-4fe7-a008-69ab7961ea0d",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Home",
+  "type" : "view",
+  "viewType" : "contactsupport"
+}

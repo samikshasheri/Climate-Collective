@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Representative of Investment Company</fullName>
+        <default>false</default>
+        <label>Representative of Investment Company</label>
+    </customValue>
+    <customValue>
+        <fullName>Founder</fullName>
+        <default>false</default>
+        <label>Founder</label>
+    </customValue>
+    <customValue>
+        <fullName>Aspiring Entrepreneur</fullName>
+        <default>false</default>
+        <label>Aspiring Entrepreneur</label>
+    </customValue>
+    <customValue>
+        <fullName>Representative of Foundation</fullName>
+        <default>false</default>
+        <label>Representative of Foundation</label>
+    </customValue>
+    <customValue>
+        <fullName>Representative of Corporate Company</fullName>
+        <default>false</default>
+        <label>Representative of Corporate Company</label>
+    </customValue>
+    <customValue>
+        <fullName>Representative of Government Agency</fullName>
+        <default>false</default>
+        <label>Representative of Government Agency</label>
+    </customValue>
+    <customValue>
+        <fullName>Service Provider</fullName>
+        <default>false</default>
+        <label>Service Provider</label>
+    </customValue>
+    <customValue>
+        <fullName>NGO</fullName>
+        <default>false</default>
+        <label>NGO</label>
+    </customValue>
+    <description>Global Picklist values to Separate the Community Member &apos;s based on the Community Identity</description>
+    <masterLabel>Associated Contact</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

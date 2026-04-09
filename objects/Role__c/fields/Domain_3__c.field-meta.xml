@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Domain_3__c</fullName>
+    <label>Domain 3</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Clean Power Generation</fullName>
+                <default>false</default>
+                <label>Clean Power Generation</label>
+            </value>
+            <value>
+                <fullName>Energy Storage &amp; Management</fullName>
+                <default>false</default>
+                <label>Energy Storage &amp; Management</label>
+            </value>
+            <value>
+                <fullName>Grid Decarbonization</fullName>
+                <default>false</default>
+                <label>Grid Decarbonization</label>
+            </value>
+            <value>
+                <fullName>Green Hydrogen &amp; Alternative Fuels</fullName>
+                <default>false</default>
+                <label>Green Hydrogen &amp; Alternative Fuels</label>
+            </value>
+            <value>
+                <fullName>Fuel switching</fullName>
+                <default>false</default>
+                <label>Fuel switching</label>
+            </value>
+            <value>
+                <fullName>Low-Carbon Materials</fullName>
+                <default>false</default>
+                <label>Low-Carbon Materials</label>
+            </value>
+            <value>
+                <fullName>Process Optimization &amp; Efficiency</fullName>
+                <default>false</default>
+                <label>Process Optimization &amp; Efficiency</label>
+            </value>
+            <value>
+                <fullName>EVs &amp; charging Infrastructure</fullName>
+                <default>false</default>
+                <label>EVs &amp; charging Infrastructure</label>
+            </value>
+            <value>
+                <fullName>Public  &amp; Shared Mobility</fullName>
+                <default>false</default>
+                <label>Public  &amp; Shared Mobility</label>
+            </value>
+            <value>
+                <fullName>Sustainable Trucking, Aviation &amp; Shipping</fullName>
+                <default>false</default>
+                <label>Sustainable Trucking, Aviation &amp; Shipping</label>
+            </value>
+            <value>
+                <fullName>Logistics &amp; Supply Chain Decarbonization</fullName>
+                <default>false</default>
+                <label>Logistics &amp; Supply Chain Decarbonization</label>
+            </value>
+            <value>
+                <fullName>Engineered Carbon Removal</fullName>
+                <default>false</default>
+                <label>Engineered Carbon Removal</label>
+            </value>
+            <value>
+                <fullName>Nature-Based Solution</fullName>
+                <default>false</default>
+                <label>Nature-Based Solution</label>
+            </value>
+            <value>
+                <fullName>Carbon Markets &amp; MRV</fullName>
+                <default>false</default>
+                <label>Carbon Markets &amp; MRV</label>
+            </value>
+            <value>
+                <fullName>Plastics &amp; Packaging Alternatives</fullName>
+                <default>false</default>
+                <label>Plastics &amp; Packaging Alternatives</label>
+            </value>
+            <value>
+                <fullName>Material recovery</fullName>
+                <default>false</default>
+                <label>Material recovery</label>
+            </value>
+            <value>
+                <fullName>E-Waste &amp; Battery Recycling</fullName>
+                <default>false</default>
+                <label>E-Waste &amp; Battery Recycling</label>
+            </value>
+            <value>
+                <fullName>Food Waste &amp; Upcycling</fullName>
+                <default>false</default>
+                <label>Food Waste &amp; Upcycling</label>
+            </value>
+            <value>
+                <fullName>Reuse models</fullName>
+                <default>false</default>
+                <label>Reuse models</label>
+            </value>
+            <value>
+                <fullName>Materials Innovation</fullName>
+                <default>false</default>
+                <label>Materials Innovation</label>
+            </value>
+            <value>
+                <fullName>Manufacturing &amp; Supply Chain Circularity</fullName>
+                <default>false</default>
+                <label>Manufacturing &amp; Supply Chain Circularity</label>
+            </value>
+            <value>
+                <fullName>Textile &amp; Fashion Circularity</fullName>
+                <default>false</default>
+                <label>Textile &amp; Fashion Circularity</label>
+            </value>
+            <value>
+                <fullName>Precision Agriculture</fullName>
+                <default>false</default>
+                <label>Precision Agriculture</label>
+            </value>
+            <value>
+                <fullName>Alternative Proteins &amp; Sustainable Food</fullName>
+                <default>false</default>
+                <label>Alternative Proteins &amp; Sustainable Food</label>
+            </value>
+            <value>
+                <fullName>Climate-Resilient Crops</fullName>
+                <default>false</default>
+                <label>Climate-Resilient Crops</label>
+            </value>
+            <value>
+                <fullName>Agri-Biotech</fullName>
+                <default>false</default>
+                <label>Agri-Biotech</label>
+            </value>
+            <value>
+                <fullName>Desalination &amp; Water Recycling</fullName>
+                <default>false</default>
+                <label>Desalination &amp; Water Recycling</label>
+            </value>
+            <value>
+                <fullName>Flood &amp; Drought Management</fullName>
+                <default>false</default>
+                <label>Flood &amp; Drought Management</label>
+            </value>
+            <value>
+                <fullName>Coastal &amp; Riverine Protection</fullName>
+                <default>false</default>
+                <label>Coastal &amp; Riverine Protection</label>
+            </value>
+            <value>
+                <fullName>Climate-Resilient Buildings</fullName>
+                <default>false</default>
+                <label>Climate-Resilient Buildings</label>
+            </value>
+            <value>
+                <fullName>Cooling &amp; Heat Stress solutions</fullName>
+                <default>false</default>
+                <label>Cooling &amp; Heat Stress solutions</label>
+            </value>
+            <value>
+                <fullName>Disaster Tech/Extreme Weather Early Warning Systems</fullName>
+                <default>false</default>
+                <label>Disaster Tech/Extreme Weather Early Warning Systems</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

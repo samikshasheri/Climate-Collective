@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <name>Service Provider Notification for Lead</name>
+    <style>none</style>
+    <subject>Service request has been sent.</subject>
+    <textOnly>Service Request Received!
+
+Hello {!Lead.Name},
+
+Thank you for reaching out and showing interest in our services.
+
+We have successfully received your request for our {!Lead.Account_name__c}.
+
+We appreciate your interest and look forward to helping you find the right service.
+
+Warm Regards,
+
+Mosambi Support Team</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

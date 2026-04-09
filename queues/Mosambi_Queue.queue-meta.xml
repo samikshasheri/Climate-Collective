@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesSendEmailToMembers>true</doesSendEmailToMembers>
+    <name>Mosambi Queue</name>
+    <queueMembers>
+        <users>
+            <user>etgadmin.prod@climate.com</user>
+            <user>mosambiadmin@ccf.com</user>
+        </users>
+    </queueMembers>
+    <queueSobject>
+        <sobjectType>ApprovalSubmission</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>Case</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>ContactPointAddress</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>ContactPointConsent</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>ContactPointTypeConsent</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>ContactRequest</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>ContentLink</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>ContentSource</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>Investor__c</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>Mosambi_Events__c</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>Teams__c</sobjectType>
+    </queueSobject>
+</Queue>

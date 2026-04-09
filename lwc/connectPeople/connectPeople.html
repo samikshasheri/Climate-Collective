@@ -1,0 +1,181 @@
+<template>
+    <div class="container">
+        <div class="climate-leaders-container">
+
+            <!-- ── Header ── -->
+            <div class="header">
+                <h1 class="title">Mosambi Ecosystem</h1>
+                <p class="subtitle">
+                    Meet Community people and organizations that are part of the mosambi ecosystem
+                </p>
+            </div>
+
+            <!-- ── Search Bar (directly under heading) ── -->
+            <div class="search-bar-row">
+                <div class="search-wrapper">
+                    <span class="search-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                            viewBox="0 0 24 24" fill="none" stroke="#16464C"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"/>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                    </span>
+                    <input
+                        type="text"
+                        class="search-input"
+                        placeholder="Search by name..."
+                        value={searchKey}
+                        onkeyup={handleSearch}
+                    />
+                </div>
+            </div>
+
+            <!-- ── Filters LEFT + Card Grid RIGHT ── -->
+            <div class="cards-and-filters">
+
+                <!-- ── Filter Sidebar ── -->
+                <div class="filter-container">
+
+                    <!-- Dropdown 1: Community -->
+                    <div class="filter-block">
+                        <button class={communityBtnClass} onclick={toggleCommunityDropdown}>
+                            {selectedCommunity}
+                        </button>
+                        <ul class="dropdown-menu" if:true={showCommunityDropdown}>
+                            <template for:each={communityOptions} for:item="opt">
+                                <li key={opt.value} class="dropdown-item" data-value={opt.value}
+                                    onclick={handleCommunityFilter}>
+                                    {opt.label}
+                                </li>
+                            </template>
+                        </ul>
+                    </div>
+
+                    <!-- Dropdown 2: Mosambi Profiles -->
+ <!-- Dropdown 2: Mosambi Profiles -->
+<template if:true={showProfileFilter}>
+    <div class="filter-block">
+        <button class={profileBtnClass} onclick={toggleProfileDropdown}>
+            {selectedProfile}
+        </button>
+        <ul class="dropdown-menu" if:true={showProfileDropdown}>
+            <template for:each={profileOptions} for:item="opt">
+                <li key={opt.value} class="dropdown-item" data-value={opt.value}
+                    onclick={handleProfileFilter}>
+                    {opt.label}
+                </li>
+            </template>
+        </ul>
+    </div>
+</template>
+                    <!-- Clear Filters Button -->
+                    <div class="clear-filters">
+                        <button class="btn-clear" onclick={clearFilters}>Clear Filters</button>
+                    </div>
+
+                </div>
+                <!-- ── Card Grid ── -->
+                <div class="leaders-grid">
+                    <template if:true={showLoading}>
+                        <div class="loading-container">
+                            <div class="spinner"></div>
+                            <p>Loading climate tech leaders...</p>
+                        </div>
+                    </template>
+                    <!-- Leader Cards -->
+                    <template if:true={hasLeaders}>
+                        <template for:each={paginatedLeaders} for:item="leader">
+                            <div key={leader.id} class="leader-card">
+                                <div class="profilePage" onclick={handleCardClick} data-id={leader.id}>
+                                    <!-- Banner -->
+                                    <div class="banner">
+                                        <img src={leader.bannerUrl} alt={leader.name} class="banner-img"/>
+                                    </div>
+
+                                    <!-- Profile Photo -->
+                                    <div class="profile-photo-wrapper">
+                                        <template if:true={leader.photoUrl}>
+                                            <img src={leader.photoUrl} alt={leader.name} class="profile-photo"/>
+                                        </template>
+                                        <template if:false={leader.photoUrl}>
+                                            <div class="profile-photo-placeholder">{leader.name}</div>
+                                        </template>
+                                    </div>
+
+                                    <!-- Card Content -->
+                                    <div class="card-content">
+                                        <h2 class="leader-name">{leader.name}</h2>
+                                        <span class="category-badge">{leader.category}</span><br/>
+                                        <div class="stats">
+                                            <div class="stat">
+                                                <p class="label">Followers</p>
+                                                <p class="value">{leader.followers}</p>
+                                            </div>
+                                            <div class="stat">
+                                                <p class="label">Following</p>
+                                                <p class="value">{leader.following}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Follow Button -->
+                                <div class="card-content">
+                                    <button class="follow-btn" data-user-id={leader.id} onclick={handleFollow}>
+                                        <span class="heart-icon">♥</span>
+                                        <template if:true={leader.isFollowing}>Unfollow</template>
+                                        <template if:false={leader.isFollowing}>Follow</template>
+                                    </button>
+                                </div>
+
+                            </div>
+                        </template>
+                    </template>
+
+                    <!-- No Results -->
+                    <template if:true={showNoResults}>
+                        <div class="no-results">
+                            <p>No leaders found matching your criteria.</p>
+                        </div>
+                    </template>
+
+                </div>
+
+            </div>
+
+            <!-- ── Pagination ── -->
+            <template if:true={hasLeaders}>
+                <div class="pagination-container">
+                    <button class="pagination-btn" onclick={prevPage} disabled={isPrevDisabled}>Previous</button>
+                    <span class="page-info">Page {currentPage} of {totalPages}</span>
+                    <button class="pagination-btn" onclick={nextPage} disabled={isNextDisabled}>Next</button>
+                </div>
+            </template>
+
+            <!-- ── Guest User Modal ── -->
+            <template if:true={showGuestModal}>
+                <div class="modal-overlay" onclick={handleCloseModal}>
+                    <div class="modal-container" onclick={handleModalClick}>
+                        <button class="modal-close" onclick={handleCloseModal}>×</button>
+                        <div class="modal-content">
+                            <div class="modal-icon">🔒</div>
+                            <h2 class="modal-title">Registration Required</h2>
+                            <p class="modal-message">
+                                Please register or log in to follow Mosambi Users.
+                            </p>
+                            <div class="modal-actions">
+                                <button class="modal-btn modal-btn-primary" onclick={handleRegister}>
+                                    Register Now
+                                </button>
+                                <button class="modal-btn modal-btn-secondary" onclick={handleLogin}>
+                                    Log In
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </div>
+</template>

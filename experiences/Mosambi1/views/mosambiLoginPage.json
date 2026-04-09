@@ -1,0 +1,50 @@
+{
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "d92e5dd5-2bd7-4ed2-95b0-5e8fa8a7e439",
+  "label" : "Mosambi Login Page",
+  "regions" : [ {
+    "id" : "003b64b1-7305-4a29-a2bf-0348433fc0da",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : { },
+      "componentName" : "c:signUpPage",
+      "id" : "5b8b8e5f-5e07-4d47-b229-b23fb75f8ad3",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "138c981f-2779-42b3-b5a4-fd33816795af",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "98509337-25aa-4393-b877-b8014e5c20f2",
+    "regionName" : "sidebar",
+    "type" : "region"
+  }, {
+    "id" : "6193fb77-a67c-4aa9-b9e5-c1ecb0688896",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Mosambi Login Page"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "d68132ee-53f5-4e58-a813-696fe16f1f26",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "bdcd0ac5-0eea-42f6-b139-8915d7e55612",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-mosambi-login-page"
+}

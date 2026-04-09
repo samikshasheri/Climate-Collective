@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Domain_2__c</fullName>
+    <label>Domain 2</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Energy Transition</fullName>
+                <default>false</default>
+                <label>Energy Transition</label>
+            </value>
+            <value>
+                <fullName>Industrial Decarbonization</fullName>
+                <default>false</default>
+                <label>Industrial Decarbonization</label>
+            </value>
+            <value>
+                <fullName>Mobility &amp; Transportation</fullName>
+                <default>false</default>
+                <label>Mobility &amp; Transportation</label>
+            </value>
+            <value>
+                <fullName>Carbon Removal &amp; Utilization</fullName>
+                <default>false</default>
+                <label>Carbon Removal &amp; Utilization</label>
+            </value>
+            <value>
+                <fullName>Waste Reduction &amp; Recycling</fullName>
+                <default>false</default>
+                <label>Waste Reduction &amp; Recycling</label>
+            </value>
+            <value>
+                <fullName>Industrial Circularity &amp; Resource Efficiency</fullName>
+                <default>false</default>
+                <label>Industrial Circularity &amp; Resource Efficiency</label>
+            </value>
+            <value>
+                <fullName>Climate-Resilient Agriculture &amp; Food Systems</fullName>
+                <default>false</default>
+                <label>Climate-Resilient Agriculture &amp; Food Systems</label>
+            </value>
+            <value>
+                <fullName>Water Security &amp; Management</fullName>
+                <default>false</default>
+                <label>Water Security &amp; Management</label>
+            </value>
+            <value>
+                <fullName>Built Environment &amp; Urban Resilience</fullName>
+                <default>false</default>
+                <label>Built Environment &amp; Urban Resilience</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

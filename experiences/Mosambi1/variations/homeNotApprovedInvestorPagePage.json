@@ -1,0 +1,13 @@
+{
+  "componentVariants" : [ {
+    "id" : "9cf16575-1271-4bd5-9c24-8c1282ad2e31",
+    "propertyOverrides" : {
+      "activeViewId" : "a27c7591-0631-44ce-96a0-77655b6f3e94"
+    },
+    "targetId" : "6da6cac6-d354-40b4-b3c8-883bfa90a6c6",
+    "type" : "componentVariant"
+  } ],
+  "developerName" : "Home_NotApproved_Investor_Page_Page",
+  "id" : "0a09c0cf-c6ec-43b6-ba54-dceda1e0a335",
+  "type" : "experienceVariation"
+}

@@ -1,0 +1,449 @@
+<template>
+    <div class="finance-container">
+        <!-- Header and Add Button -->
+        <div class="header">
+            <h3 class="title">Financial Information</h3>
+            <template if:true={isSelf}>
+                <div class="button-group">
+                    <c-user-search user-id={userId}></c-user-search>
+                    <c-button-wrapper onclick={openCreateModal} class="w-full sm:w-auto gap-2">
+                        <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                        </svg>
+                        Add Financials
+                    </c-button-wrapper>
+                </div>
+            </template>
+        </div>
+
+        <!-- Display Cards -->
+        <template if:true={hasFinancials}>
+            <template for:each={financials} for:item="financial">
+                <div key={financial.id} class="flex-card">
+                    <c-card class-name="card-p-0">
+                        <div slot="header">
+                            <template if:true={isSelf}>
+                                <div class="edit-button-container">
+                                    <c-button-wrapper data-id={financial.id} onclick={handleEdit}>
+                                        Edit
+                                    </c-button-wrapper>
+                                </div>
+                            </template>
+                        </div>
+                        <div class="grid-view" slot="content">
+                            <div>
+                                <p class="label">Current Valuation</p>
+                                <p class="value">{financial.currentValuation}</p>
+                            </div>
+
+                            <div>
+                                <p class="label">Data As On</p>
+                                <template if:true={financial.dateAs}>
+                                    <p class="value">{financial.dateAs}</p>
+                                </template>
+                                <template if:false={financial.dateAs}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+
+                            <div>
+                                <p class="label">Cash Flow Statement</p>
+                                <template if:true={financial.cashFlowStatement}>
+                                    <a href={financial.cashFlowStatement} target="_blank"
+                                        class="value hyper-link">{financial.cashFlowStatementName}</a>
+                                </template>
+                                <template if:false={financial.cashFlowStatement}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+
+                            <div>
+                                <p class="label">Cash Flow Projections</p>
+                                <template if:true={financial.cashFlowProjections}>
+                                    <a href={financial.cashFlowProjections} target="_blank"
+                                        class="value hyper-link">{financial.cashFlowProjectionName}</a>
+                                </template>
+                                <template if:false={financial.cashFlowProjections}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+
+                            <div>
+                                <p class="label">Profit & Loss Projections</p>
+                                <template if:true={financial.profitLossProjections}>
+                                    <a href={financial.profitLossProjections} target="_blank"
+                                        class="value hyper-link">{financial.profitAndLossProjectionName}</a>
+                                </template>
+                                <template if:false={financial.profitLossProjections}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                            <div>
+                                <p class="label">Profit & Loss Statement</p>
+                                <template if:true={financial.profitAndLoss}>
+                                    <a href={financial.profitAndLoss} target="_blank"
+                                        class="value hyper-link">{financial.profitAndLossName}</a>
+                                </template>
+                                <template if:false={financial.profitAndLoss}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+
+                            <div>
+                                <p class="label">Statement Of Balance Sheet</p>
+                                <template if:true={financial.balanceSheet}>
+                                    <a href={financial.balanceSheet} target="_blank"
+                                        class="value hyper-link">{financial.balanceSheetName}</a>
+                                </template>
+                                <template if:false={financial.balanceSheet}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+
+                            <div>
+                                <p class="label">Balance Sheet Projections</p>
+                                <template if:true={financial.balanceSheetProjection}>
+                                    <a href={financial.balanceSheetProjection} target="_blank"
+                                        class="value hyper-link">{financial.balanceSheetProjectionName}</a>
+                                </template>
+                                <template if:false={financial.balanceSheetProjection}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                        </div>
+                        <!-- View All Footer -->
+                        <div class="view-all" slot="footer">
+                            <button type="button" data-id={financial.id} onclick={handleViewAll}>View Details</button>
+                        </div>
+                    </c-card>
+                </div>
+            </template>
+        </template>
+        <template if:false={initialLoading}>
+            <template if:false={hasFinancials}>
+            <c-card class="p-8 text-center">
+                <div slot="content">
+                    <p class="text-muted-foreground">No financial data added yet.</p>
+                </div>
+            </c-card>
+        </template>
+        </template>
+        <template if:true={hasMore}>
+            <div class="view-more-btn">
+                <c-button-wrapper onclick={loadMore}>
+                    View More
+                </c-button-wrapper>
+            </div>
+        </template>
+
+        <!-- View All Dialog -->
+        <template if:true={viewFinancial}>
+            <c-dialog is-open={showViewAll} show-close-button={showViewAll}
+                close-on-overlay-click={showViewAll} onclose={handleCloseViewAll}>
+                <c-dialog-header>
+                    <c-dialog-title>Financial Details</c-dialog-title>
+                </c-dialog-header>
+                <div class="view-dialog-body">
+
+                    <!-- Section: Valuation & Documents -->
+                    <div class="view-section">
+                        <div class="view-grid">
+                            <div class="view-field">
+                                <p class="label">Current Valuation</p>
+                                <template if:true={viewFinancial.currentValuation}>
+                                    <p class="value">{viewFinancial.currentValuation}</p>
+                                </template>
+                                <template if:false={viewFinancial.currentValuation}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                            <div class="view-field">
+                                <p class="label">Data As On</p>
+                                <template if:true={viewFinancial.dateAs}>
+                                    <p class="value">{viewFinancial.dateAs}</p>
+                                </template>
+                                <template if:false={viewFinancial.dateAs}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                            <div class="view-field">
+                                <p class="label">Cash Flow Statement</p>
+                                <template if:true={viewFinancial.cashFlowStatement}>
+                                    <a href={viewFinancial.cashFlowStatement} target="_blank"
+                                        class="value view-link">{viewFinancial.cashFlowStatementName}</a>
+                                </template>
+                                <template if:false={viewFinancial.cashFlowStatement}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                            <div class="view-field">
+                                <p class="label">Cash Flow Projections</p>
+                                <template if:true={viewFinancial.cashFlowProjections}>
+                                    <a href={viewFinancial.cashFlowProjections} target="_blank"
+                                        class="value view-link">{viewFinancial.cashFlowProjectionName}</a>
+                                </template>
+                                <template if:false={viewFinancial.cashFlowProjections}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                            <div class="view-field">
+                                <p class="label">Profit &amp; Loss Projections</p>
+                                <template if:true={viewFinancial.profitLossProjections}>
+                                    <a href={viewFinancial.profitLossProjections} target="_blank"
+                                        class="value view-link">{viewFinancial.profitAndLossProjectionName}</a>
+                                </template>
+                                <template if:false={viewFinancial.profitLossProjections}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                            <div class="view-field">
+                                <p class="label">Profit &amp; Loss Statement</p>
+                                <template if:true={viewFinancial.profitAndLoss}>
+                                    <a href={viewFinancial.profitAndLoss} target="_blank"
+                                        class="value view-link">{viewFinancial.profitAndLossName}</a>
+                                </template>
+                                <template if:false={viewFinancial.profitAndLoss}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                            <div class="view-field">
+                                <p class="label">Statement Of Balance Sheet</p>
+                                <template if:true={viewFinancial.balanceSheet}>
+                                    <a href={viewFinancial.balanceSheet} target="_blank"
+                                        class="value view-link">{viewFinancial.balanceSheetName}</a>
+                                </template>
+                                <template if:false={viewFinancial.balanceSheet}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                            <div class="view-field">
+                                <p class="label">Balance Sheet Projections</p>
+                                <template if:true={viewFinancial.balanceSheetProjection}>
+                                    <a href={viewFinancial.balanceSheetProjection} target="_blank"
+                                        class="value view-link">{viewFinancial.balanceSheetProjectionName}</a>
+                                </template>
+                                <template if:false={viewFinancial.balanceSheetProjection}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section: Growth Metrics -->
+                    <div class="view-section">
+                        <div class="view-grid">
+                            <div class="view-field">
+                                <p class="label">Annual Recurring Revenue</p>
+                                <template if:true={viewFinancial.arr}>
+                                    <p class="value">{viewFinancial.arr}</p>
+                                </template>
+                                <template if:false={viewFinancial.arr}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                            <div class="view-field">
+                                <p class="label">Monthly Recurring Revenue</p>
+                                <template if:true={viewFinancial.mrr}>
+                                    <p class="value">{viewFinancial.mrr}</p>
+                                </template>
+                                <template if:false={viewFinancial.mrr}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                            <div class="view-field">
+                                <p class="label">MAU</p>
+                                <template if:true={viewFinancial.mau}>
+                                    <p class="value">{viewFinancial.mau}</p>
+                                </template>
+                                <template if:false={viewFinancial.mau}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                            <div class="view-field">
+                                <p class="label">DAU</p>
+                                <template if:true={viewFinancial.dau}>
+                                    <p class="value">{viewFinancial.dau}</p>
+                                </template>
+                                <template if:false={viewFinancial.dau}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                            <div class="view-field">
+                                <p class="label">CAC</p>
+                                <template if:true={viewFinancial.cac}>
+                                    <p class="value">{viewFinancial.cac}</p>
+                                </template>
+                                <template if:false={viewFinancial.cac}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                            <div class="view-field">
+                                <p class="label">LTV</p>
+                                <template if:true={viewFinancial.ltv}>
+                                    <p class="value">{viewFinancial.ltv}</p>
+                                </template>
+                                <template if:false={viewFinancial.ltv}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                            <div class="view-field">
+                                <p class="label">Burn Rate</p>
+                                <template if:true={viewFinancial.burnRate}>
+                                    <p class="value">{viewFinancial.burnRate}</p>
+                                </template>
+                                <template if:false={viewFinancial.burnRate}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                            <div class="view-field">
+                                <p class="label">Cash in hand</p>
+                                <template if:true={viewFinancial.cashInHand}>
+                                    <p class="value">{viewFinancial.cashInHand}</p>
+                                </template>
+                                <template if:false={viewFinancial.cashInHand}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section: Profitability -->
+                    <div class="view-section">
+                        <div class="view-grid">
+                            <div class="view-field">
+                                <p class="label">Gross Profit Margin</p>
+                                <template if:true={viewFinancial.grossProfitMargin}>
+                                    <p class="value">{viewFinancial.grossProfitMargin}</p>
+                                </template>
+                                <template if:false={viewFinancial.grossProfitMargin}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                            <div class="view-field">
+                                <p class="label">Net Profit Margins</p>
+                                <template if:true={viewFinancial.netProfitMargin}>
+                                    <p class="value">{viewFinancial.netProfitMargin}</p>
+                                </template>
+                                <template if:false={viewFinancial.netProfitMargin}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                            <div class="view-field">
+                                <p class="label">EBITDA Margins</p>
+                                <template if:true={viewFinancial.ebitda}>
+                                    <p class="value">{viewFinancial.ebitda}</p>
+                                </template>
+                                <template if:false={viewFinancial.ebitda}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                            <div class="view-field">
+                                <p class="label">PAT</p>
+                                <template if:true={viewFinancial.pat}>
+                                    <p class="value">{viewFinancial.pat}</p>
+                                </template>
+                                <template if:false={viewFinancial.pat}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                            <div class="view-field">
+                                <p class="label">Revenue YTD</p>
+                                <template if:true={viewFinancial.revenueYtd}>
+                                    <p class="value">{viewFinancial.revenueYtd}</p>
+                                </template>
+                                <template if:false={viewFinancial.revenueYtd}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                            <div class="view-field">
+                                <p class="label">Revenue Last Financial Year</p>
+                                <template if:true={viewFinancial.revenueLastFY}>
+                                    <p class="value">{viewFinancial.revenueLastFY}</p>
+                                </template>
+                                <template if:false={viewFinancial.revenueLastFY}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                            <div class="view-field">
+                                <p class="label">Revenue Growth Rate</p>
+                                <template if:true={viewFinancial.revenueGrowthRate}>
+                                    <p class="value">{viewFinancial.revenueGrowthRate}</p>
+                                </template>
+                                <template if:false={viewFinancial.revenueGrowthRate}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                            <div class="view-field">
+                                <p class="label">Multiple of Revenue</p>
+                                <template if:true={viewFinancial.multipleOfRevenue}>
+                                    <p class="value">{viewFinancial.multipleOfRevenue}</p>
+                                </template>
+                                <template if:false={viewFinancial.multipleOfRevenue}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section: Customers & Debt -->
+                    <div class="view-section">
+                        <div class="view-grid">
+                            <div class="view-field">
+                                <p class="label">Number of Paying Customers</p>
+                                <template if:true={viewFinancial.numberOfPayingCustomers}>
+                                    <p class="value">{viewFinancial.numberOfPayingCustomers}</p>
+                                </template>
+                                <template if:false={viewFinancial.numberOfPayingCustomers}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                            <div class="view-field">
+                                <p class="label">Marketing spend as % of revenue</p>
+                                <template if:true={viewFinancial.marketingSpendPctRevenue}>
+                                    <p class="value">{viewFinancial.marketingSpendPctRevenue}</p>
+                                </template>
+                                <template if:false={viewFinancial.marketingSpendPctRevenue}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                            <div class="view-field">
+                                <p class="label">Interest Coverage ratio</p>
+                                <template if:true={viewFinancial.interestCoverageRatio}>
+                                    <p class="value">{viewFinancial.interestCoverageRatio}</p>
+                                </template>
+                                <template if:false={viewFinancial.interestCoverageRatio}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                            <div class="view-field">
+                                <p class="label">Yearly Interest Payments</p>
+                                <template if:true={viewFinancial.yearlyInterestPayments}>
+                                    <p class="value">{viewFinancial.yearlyInterestPayments}</p>
+                                </template>
+                                <template if:false={viewFinancial.yearlyInterestPayments}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                            <div class="view-field">
+                                <p class="label">Debt value, if any</p>
+                                <template if:true={viewFinancial.debtValue}>
+                                    <p class="value">{viewFinancial.debtValue}</p>
+                                </template>
+                                <template if:false={viewFinancial.debtValue}>
+                                    <p class="value">—</p>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </c-dialog>
+        </template>
+    </div>
+
+    <!-- Modal -->
+    <c-financials-modal is-open={isModalOpen} onclose={handleCloseModal} onsave={handleSave} recordid={userId}
+        initial-financials={selectedFinancial} is-edit={isEdit}>
+    </c-financials-modal>
+</template>

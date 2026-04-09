@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Investor__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Investor</label>
+    <referenceTo>Investor__c</referenceTo>
+    <relationshipLabel>Financials</relationshipLabel>
+    <relationshipName>Financials</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

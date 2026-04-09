@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+  body { margin: 0; padding: 0; min-width: 100%; font-family: 'Montserrat', Arial, sans-serif; line-height: 1.5; background-color: #F4F4F4; }
+  .content { width: 100%; max-width: 600px; margin: 0 auto; }
+  img { display: block; border: 0; max-width: 100%; height: auto; }
+</style>
+</head>
+<body style="background-color: #F4F4F4; margin: 0; padding: 20px;">
+  <table class="content" align="center" cellpadding="0" cellspacing="0" border="0" style="background-color: #FFFFFF; width: 600px; border-radius: 8px; overflow: hidden; box-shadow: 0px 4px 10px rgba(0,0,0,0.05);">
+
+    <!-- Logo aligned LEFT -->
+    <tr>
+      <td style="padding: 30px 40px; text-align: left; border-bottom: 1px solid #EAEAEA;">
+        <a href="https://www.mosambi.com" target="_blank">
+          <img src="https://climatecollectivefoundation--ccfuat.sandbox.my.site.com/mosambi/resource/MosambiLogo" alt="Mosambi" width="140">
+        </a>
+      </td>
+    </tr>
+
+    <!-- Title Banner -->
+    <tr>
+      <td style="padding: 40px 30px; text-align: center;">
+        <h1 style="color: #16464C; font-weight: 700; font-size: 28px; margin: 0; letter-spacing: -0.5px;">
+          Investor Role Request
+        </h1>
+      </td>
+    </tr>
+
+    <!-- Body -->
+    <tr>
+      <td style="padding: 0px 40px 10px; color: #333333;">
+        <p style="font-size: 16px; margin-top: 0; margin-bottom: 20px; font-weight: 600; color: #16464C;">
+          Hello Administrator,
+        </p>
+        <p style="font-size: 15px; color: #555555; line-height: 1.6; margin-bottom: 16px;">
+          A new request has been submitted for <strong>Investor Role</strong> access. Please review the user details below and approve or reject the request.
+        </p>
+      </td>
+    </tr>
+
+    <!-- Details Table -->
+    <tr>
+      <td style="padding: 0 40px 30px;">
+        <table width="100%" cellspacing="0" cellpadding="10" border="0" style="font-size: 14px; color: #333333; border-collapse: collapse;">
+
+          <tr style="background-color: #f9fafb;">
+            <td width="35%" style="border: 1px solid #EAEAEA; padding: 10px 14px;"><b>Name</b></td>
+            <td style="border: 1px solid #EAEAEA; padding: 10px 14px;">{!User.FirstName} {!User.LastName}</td>
+          </tr>
+
+          <tr style="height: 10px; background-color: #fff;">
+            <td colspan="2" style="border: none; padding: 0;"></td>
+          </tr>
+
+          <tr>
+            <td width="35%" style="border: 1px solid #EAEAEA; padding: 10px 14px;"><b>Email</b></td>
+            <td style="border: 1px solid #EAEAEA; padding: 10px 14px;">{!User.Email}</td>
+          </tr>
+
+          <tr style="height: 10px; background-color: #fff;">
+            <td colspan="2" style="border: none; padding: 0;"></td>
+          </tr>
+
+          <tr style="background-color: #f9fafb;">
+            <td width="35%" style="border: 1px solid #EAEAEA; padding: 10px 14px;"><b>Requested Role</b></td>
+            <td style="border: 1px solid #EAEAEA; padding: 10px 14px;">Investor</td>
+          </tr>
+
+          <tr style="height: 10px; background-color: #fff;">
+            <td colspan="2" style="border: none; padding: 0;"></td>
+          </tr>
+
+          <tr>
+            <td width="35%" style="border: 1px solid #EAEAEA; padding: 10px 14px;"><b>Approval Status</b></td>
+            <td style="border: 1px solid #EAEAEA; padding: 10px 14px;">
+              <span style="color: #B8860B; font-weight: 600;">Pending Review</span>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+
+    <!-- CTA Button — solid color, no gradient, no VML: works in Outlook + Gmail -->
+    <tr>
+      <td style="padding: 0 40px 40px; text-align: center;">
+        <p style="font-size: 15px; color: #555555; line-height: 1.6; margin-bottom: 24px;">
+          Please log in to Salesforce to review and take the appropriate action on this request.
+        </p>
+        <table width="100%" border="0" cellspacing="0" cellpadding="0">
+          <tr>
+            <td align="center">
+              <a href="{!ApprovalRequest.External_URL}"
+                target="_blank"
+                style="background-color: #16464C;
+                       color: #FFFFFF;
+                       font-size: 16px;
+                       font-weight: 600;
+                       text-decoration: none;
+                       padding: 14px 28px;
+                       border-radius: 4px;
+                       display: inline-block;
+                       font-family: 'Montserrat', Arial, sans-serif;">
+                Review Request
+              </a>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+
+    <!-- Footer line -->
+    <tr>
+      <td style="background-color: #F8F9FA; padding: 10px 40px; text-align: center; border-top: 4px solid #B2DB0D;">
+      </td>
+    </tr>
+    <tr>
+      <td style="font-size: 13px; color: #888888; text-align: center; padding: 10px 20px; line-height: 1.5;">
+        Thank you from the Mosambi Team &nbsp;|&nbsp; Salesforce System Notification
+      </td>
+    </tr>
+
+  </table>
+  <div style="height: 40px; line-height: 40px; font-size: 1px;">&nbsp;</div>
+</body>
+</html>

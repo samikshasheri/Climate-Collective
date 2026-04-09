@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Beyond_Capital_Support_For_Startup__c</fullName>
+    <label>Beyond Capital Support For Startup</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Mentorship</fullName>
+                <default>false</default>
+                <label>Mentorship</label>
+            </value>
+            <value>
+                <fullName>Networking</fullName>
+                <default>false</default>
+                <label>Networking</label>
+            </value>
+            <value>
+                <fullName>Business Strategy</fullName>
+                <default>false</default>
+                <label>Business Strategy</label>
+            </value>
+            <value>
+                <fullName>Marketing Support</fullName>
+                <default>false</default>
+                <label>Marketing Support</label>
+            </value>
+            <value>
+                <fullName>Legal Assistance</fullName>
+                <default>false</default>
+                <label>Legal Assistance</label>
+            </value>
+            <value>
+                <fullName>Accounting &amp; Finance Support</fullName>
+                <default>false</default>
+                <label>Accounting &amp; Finance Support</label>
+            </value>
+            <value>
+                <fullName>Product Development</fullName>
+                <default>false</default>
+                <label>Product Development</label>
+            </value>
+            <value>
+                <fullName>Technical Guidance</fullName>
+                <default>false</default>
+                <label>Technical Guidance</label>
+            </value>
+            <value>
+                <fullName>Talent Recruitment</fullName>
+                <default>false</default>
+                <label>Talent Recruitment</label>
+            </value>
+            <value>
+                <fullName>Training &amp; Workshops</fullName>
+                <default>false</default>
+                <label>Training &amp; Workshops</label>
+            </value>
+            <value>
+                <fullName>Market Access</fullName>
+                <default>false</default>
+                <label>Market Access</label>
+            </value>
+            <value>
+                <fullName>Operational Support</fullName>
+                <default>false</default>
+                <label>Operational Support</label>
+            </value>
+            <value>
+                <fullName>Co-working Space</fullName>
+                <default>false</default>
+                <label>Co-working Space</label>
+            </value>
+            <value>
+                <fullName>Branding &amp; Design</fullName>
+                <default>false</default>
+                <label>Branding &amp; Design</label>
+            </value>
+            <value>
+                <fullName>Sales Enablement</fullName>
+                <default>false</default>
+                <label>Sales Enablement</label>
+            </value>
+            <value>
+                <fullName>Customer Discovery</fullName>
+                <default>false</default>
+                <label>Customer Discovery</label>
+            </value>
+            <value>
+                <fullName>Pitch Coaching</fullName>
+                <default>false</default>
+                <label>Pitch Coaching</label>
+            </value>
+            <value>
+                <fullName>Community Support</fullName>
+                <default>false</default>
+                <label>Community Support</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

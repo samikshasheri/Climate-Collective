@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Grant Making</fullName>
+        <default>false</default>
+        <label>Grant Making</label>
+    </customValue>
+    <customValue>
+        <fullName>Prize Competitions</fullName>
+        <default>false</default>
+        <label>Prize Competitions</label>
+    </customValue>
+    <customValue>
+        <fullName>Challenge Grants</fullName>
+        <default>false</default>
+        <label>Challenge Grants</label>
+    </customValue>
+    <customValue>
+        <fullName>Pilot Funding</fullName>
+        <default>false</default>
+        <label>Pilot Funding</label>
+    </customValue>
+    <customValue>
+        <fullName>Subsidy</fullName>
+        <default>false</default>
+        <label>Subsidy</label>
+    </customValue>
+    <customValue>
+        <fullName>Accelerator Programs</fullName>
+        <default>false</default>
+        <label>Accelerator Programs</label>
+    </customValue>
+    <customValue>
+        <fullName>Incubator Programs</fullName>
+        <default>false</default>
+        <label>Incubator Programs</label>
+    </customValue>
+    <customValue>
+        <fullName>Pre-incubation support</fullName>
+        <default>false</default>
+        <label>Pre-incubation support</label>
+    </customValue>
+    <customValue>
+        <fullName>Ideation support</fullName>
+        <default>false</default>
+        <label>Ideation support</label>
+    </customValue>
+    <customValue>
+        <fullName>Fellowship Programs</fullName>
+        <default>false</default>
+        <label>Fellowship Programs</label>
+    </customValue>
+    <customValue>
+        <fullName>Mentor Connect</fullName>
+        <default>false</default>
+        <label>Mentor Connect</label>
+    </customValue>
+    <customValue>
+        <fullName>Office hours</fullName>
+        <default>false</default>
+        <label>Office hours</label>
+    </customValue>
+    <customValue>
+        <fullName>Sandbox Environments</fullName>
+        <default>false</default>
+        <label>Sandbox Environments</label>
+    </customValue>
+    <customValue>
+        <fullName>Demo Days</fullName>
+        <default>false</default>
+        <label>Demo Days</label>
+    </customValue>
+    <customValue>
+        <fullName>Testing support</fullName>
+        <default>false</default>
+        <label>Testing support</label>
+    </customValue>
+    <customValue>
+        <fullName>Pilot Matchmaking</fullName>
+        <default>false</default>
+        <label>Pilot Matchmaking</label>
+    </customValue>
+    <customValue>
+        <fullName>Workshops</fullName>
+        <default>false</default>
+        <label>Workshops</label>
+    </customValue>
+    <customValue>
+        <fullName>Masterclasses</fullName>
+        <default>false</default>
+        <label>Masterclasses</label>
+    </customValue>
+    <customValue>
+        <fullName>Skill building</fullName>
+        <default>false</default>
+        <label>Skill building</label>
+    </customValue>
+    <customValue>
+        <fullName>Policy Literacy</fullName>
+        <default>false</default>
+        <label>Policy Literacy</label>
+    </customValue>
+    <customValue>
+        <fullName>Financial readiness</fullName>
+        <default>false</default>
+        <label>Financial readiness</label>
+    </customValue>
+    <customValue>
+        <fullName>Fundraising Training</fullName>
+        <default>false</default>
+        <label>Fundraising Training</label>
+    </customValue>
+    <customValue>
+        <fullName>Events</fullName>
+        <default>false</default>
+        <label>Events</label>
+    </customValue>
+    <customValue>
+        <fullName>Networking sessions</fullName>
+        <default>false</default>
+        <label>Networking sessions</label>
+    </customValue>
+    <customValue>
+        <fullName>Community building</fullName>
+        <default>false</default>
+        <label>Community building</label>
+    </customValue>
+    <customValue>
+        <fullName>Advisory</fullName>
+        <default>false</default>
+        <label>Advisory</label>
+    </customValue>
+    <customValue>
+        <fullName>Research Funding</fullName>
+        <default>false</default>
+        <label>Research Funding</label>
+    </customValue>
+    <customValue>
+        <fullName>Market Intelligence</fullName>
+        <default>false</default>
+        <label>Market Intelligence</label>
+    </customValue>
+    <customValue>
+        <fullName>Impact Measurement</fullName>
+        <default>false</default>
+        <label>Impact Measurement</label>
+    </customValue>
+    <customValue>
+        <fullName>Innovation Hubs</fullName>
+        <default>false</default>
+        <label>Innovation Hubs</label>
+    </customValue>
+    <customValue>
+        <fullName>Co-working spaces</fullName>
+        <default>false</default>
+        <label>Co-working spaces</label>
+    </customValue>
+    <customValue>
+        <fullName>Toolkits</fullName>
+        <default>false</default>
+        <label>Toolkits</label>
+    </customValue>
+    <customValue>
+        <fullName>IP Support</fullName>
+        <default>false</default>
+        <label>IP Support</label>
+    </customValue>
+    <customValue>
+        <fullName>Lobbying</fullName>
+        <default>false</default>
+        <label>Lobbying</label>
+    </customValue>
+    <customValue>
+        <fullName>Startup Visibility</fullName>
+        <default>false</default>
+        <label>Startup Visibility</label>
+    </customValue>
+    <customValue>
+        <fullName>Marketing</fullName>
+        <default>false</default>
+        <label>Marketing</label>
+    </customValue>
+    <customValue>
+        <fullName>Narrative shaping</fullName>
+        <default>false</default>
+        <label>Narrative shaping</label>
+    </customValue>
+    <customValue>
+        <fullName>Other</fullName>
+        <default>false</default>
+        <label>Other</label>
+    </customValue>
+    <description>These values are used for type of activities and program type fields.</description>
+    <masterLabel>Type of Activities</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

@@ -1,0 +1,30 @@
+@import "c/cssUtility";
+
+/* ================= LOADER FIX ================= */
+:host {
+    position: relative;
+}
+
+.modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dynamic-row {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+}

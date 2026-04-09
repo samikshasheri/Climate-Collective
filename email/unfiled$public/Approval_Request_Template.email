@@ -1,0 +1,10 @@
+Hello Administrator,
+
+You have a new approval request for Contact: {!Contact.Name}.
+
+Please review and approve or reject the request by clicking the link below:
+{!ApprovalRequest.External_URL}
+
+
+Thank you,
+Mosambi Internal team.

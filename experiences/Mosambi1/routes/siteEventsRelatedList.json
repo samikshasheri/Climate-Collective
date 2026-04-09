@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "17aa6a00-ec7f-4a0c-9213-a897ca2f945c",
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "configurationTags" : [ ],
+  "devName" : "Site_Events_Related_List__c",
+  "id" : "c7427a21-81c4-45b4-9d8d-541f40f18f9b",
+  "label" : "Site Events Related List",
+  "objectApiName" : "Site_Events__c",
+  "routeType" : "relatedlist-a0c",
+  "type" : "route",
+  "urlPrefix" : "site-events"
+}

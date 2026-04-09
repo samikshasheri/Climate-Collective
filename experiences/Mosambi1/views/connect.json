@@ -1,0 +1,82 @@
+{
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "componentName" : "siteforce:dynamicLayout",
+  "dataProviders" : [ ],
+  "id" : "739e117e-4464-4a3c-9b9d-4acde5a4f65d",
+  "label" : "Connect",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "background" : "background: rgba(0,0,0,0)",
+        "backgroundOverlay" : "rgba(0,0,0,0.5)",
+        "contentAreaWidth" : 100,
+        "sectionConfig" : {
+          "UUID" : "d029d050-2e0a-449f-9f6a-882a59597462",
+          "columns" : [ {
+            "UUID" : "8a5aef29-f7c5-40c0-b5f8-f5391ff4125d",
+            "columnKey" : "1",
+            "columnName" : "Column 1",
+            "columnWidth" : "12",
+            "seedComponents" : [ ]
+          } ]
+        },
+        "sectionHeight" : 300
+      },
+      "componentName" : "forceCommunity:section",
+      "id" : "d029d050-2e0a-449f-9f6a-882a59597462",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : { },
+          "componentName" : "c:connectPeople",
+          "id" : "0fd241dc-5307-4ee4-b859-41f8dc5eb31d",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        }, {
+          "componentAttributes" : {
+            "clientVersion" : "WebV1",
+            "deploymentName" : "Service_Deployment",
+            "hideChatButtonOnLoad" : "Default",
+            "isExpSiteAuthMode" : false,
+            "scrtUrl" : "https://climatecollectivefoundation.my.salesforce-scrt.com",
+            "siteEndpoint" : "https://climatecollectivefoundation.my.site.com/ESWServiceDeployment1774350183544"
+          },
+          "componentName" : "experience_messaging:embeddedMessaging",
+          "id" : "560422a6-3b20-4f5a-b336-a298c40f220e",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "8a5aef29-f7c5-40c0-b5f8-f5391ff4125d",
+        "regionLabel" : "Column 1",
+        "regionName" : "1",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "686edfdb-8751-47fb-ab97-99577c5cb0d3",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Connect"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "5ef64917-e552-4679-bd8b-d7e5b4b35f81",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "f40f186a-b84d-4499-9e9d-bf8797c3bd13",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-connect"
+}

@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "40a0cd8a-5925-4891-9a1b-d599236c059b",
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "configurationTags" : [ ],
+  "devName" : "Article_Detail",
+  "id" : "70f708c7-7f8b-442e-b703-cea2a3430b9b",
+  "label" : "Article Detail",
+  "routeType" : "article",
+  "type" : "route",
+  "urlPrefix" : "article"
+}

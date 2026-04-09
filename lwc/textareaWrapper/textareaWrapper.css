@@ -1,0 +1,112 @@
+@import 'c/cssUtility';
+
+:host {
+  --textarea-padding: 0.5rem 0.75rem;
+  --textarea-font-size: 0.875rem;
+  --textarea-disabled-opacity: 0.6;
+  font-family: 'Montserrat';
+}
+
+/* Container for textarea and error message */
+.textarea-container {
+  position: relative;
+  width: 100%;
+}
+
+/* Base textarea style */
+.textarea-wrapper {
+  width: 100%;
+  min-height: 3rem;
+  padding: var(--textarea-padding);
+  font-size: var(--textarea-font-size);
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--card));
+  border: 1px solid black;
+  border-radius: var(--radius);
+  box-sizing: border-box;
+  resize: vertical;
+  line-height: 1.25rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.textarea-wrapper::placeholder {
+  color: #6b7280;
+  font-weight: unset;
+}
+
+.textarea-wrapper:not(:disabled):hover {
+  border-color: #b2db0d;
+  box-shadow: 0 0 0 4px rgba(178, 219, 13, 0.25);
+}
+
+/* Focus state */
+.textarea-wrapper:not(:disabled):focus {
+  outline: none;
+  border-color: #b2db0d;
+  box-shadow: 0 0 0 4px rgba(178, 219, 13, 0.25);
+}
+
+/* Disabled state */
+.textarea-wrapper.disabled {
+  opacity: var(--textarea-disabled-opacity);
+  cursor: not-allowed;
+  background-color: hsl(var(--muted));
+}
+
+/* Error state */
+.textarea-wrapper.error {
+  border-color: #c23934;
+  box-shadow: 0 0 3px rgba(194, 57, 52, 0.3);
+}
+
+.textarea-wrapper.error:focus {
+  border-color: #c23934;
+  box-shadow: 0 0 5px rgba(194, 57, 52, 0.5);
+}
+
+/* Error message styling */
+.error-message {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 0.25rem;
+  padding: 0.5rem;
+  font-size: 0.875rem;
+  color: #c23934;
+  animation: slideDown 0.2s ease;
+}
+
+.error-icon {
+  margin-right: 0.5rem;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.error-text {
+  flex: 1;
+  line-height: 1.4;
+}
+
+.searchVariant {
+  height: 40px;
+  min-height: 40px;
+  resize: none;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .textarea-wrapper {
+    font-size: 16px;
+  }
+}

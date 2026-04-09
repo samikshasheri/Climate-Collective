@@ -1,0 +1,14 @@
+<template>
+    <div class="scroll-wrapper">
+        <template if:true={hasFile}>
+            <a href="javascript:void(0);"
+               onclick={handleClick}
+               class="discovery-link">
+                {discoveryName}
+            </a>
+        </template>
+        <template if:false={hasFile}>
+            <span>{discoveryName}</span>
+        </template>
+    </div>
+</template>

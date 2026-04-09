@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "2fd90d77-c11e-46ac-b63b-e8066b1ffe4b",
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "configurationTags" : [ ],
+  "devName" : "collaborations__c",
+  "id" : "0eca8ed2-efaa-45fd-bae0-ae9ef4588466",
+  "label" : "Collaborations",
+  "pageAccess" : "UseParent",
+  "routeType" : "custom-collaborations",
+  "type" : "route",
+  "urlPrefix" : "collaborations"
+}

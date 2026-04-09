@@ -1,0 +1,75 @@
+<template>
+    <div class="w-full" data-container>
+        <template if:true={label}>
+            <label class="block text-sm font-medium text-foreground mb-2">
+                {label}
+            </label>
+        </template>
+
+        <div class="relative">
+            <button type="button" class={dropdownbtn} aria-expanded={isOpen} aria-haspopup="listbox"
+                onclick={toggleDropdown} onmousedown={stopEvent}>
+                <span class={displayTextClass}>
+                    {displayText}
+                </span>
+
+                <!-- Chevron Down -->
+                <span class={chevronClass}>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                    </svg>
+                </span>
+            </button>
+
+            <template if:true={isOpen}>
+                <div class="dropdown-menu">
+                    <template for:each={computedOptions} for:item="option">
+                        <button type="button" key={option.id} class={optionbutton} data-value={option.value}
+                            onclick={handleToggleOption} name={name} onmousedown={stopEvent}>
+                            <span class="checkbox">
+                                <template if:true={option.selected}>
+                                    <!-- Check -->
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke-width="1.5" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="m4.5 12.75 6 6 9-13.5" />
+                                    </svg>
+                                </template>
+                            </span>
+
+                            <span class="text-foreground flex-1">
+                                {option.label}
+                            </span>
+                        </button>
+                    </template>
+                </div>
+            </template>
+        </div>
+
+        <!-- Selected tags -->
+        <template if:true={hasSelections}>
+            <div class="tag-container">
+                <template for:each={selectedOptions} for:item="opt">
+                    <div key={opt.value} class="tag">
+                        {opt.label}
+                        <button type="button" class="tag-remove" data-value={opt.value} onclick={handleRemoveTag}
+                            aria-label={opt.label} onmousedown={stopEvent}>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </div>
+                </template>
+            </div>
+        </template>
+
+        <!-- Error Message Display -->
+        <template if:true={showError}>
+            <div class="error-message" role="alert">
+                <span class="error-text">{errorMessage}</span>
+            </div>
+        </template>
+    </div>
+</template>

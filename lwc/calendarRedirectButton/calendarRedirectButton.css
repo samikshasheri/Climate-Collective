@@ -1,0 +1,10 @@
+@import "c/cssUtility";
+
+c-button-wrapper {
+    width: 100%;
+}
+ @media (max-width: 576px) {
+    c-button-wrapper {
+        width: 299px;
+    }
+}

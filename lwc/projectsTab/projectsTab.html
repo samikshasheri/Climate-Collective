@@ -1,0 +1,185 @@
+<template>
+    <div class="projects-tab">
+
+        <!-- Loading State -->
+        <template if:true={isLoading}>
+            <div class="loading-container">
+                <p>Loading projects...</p>
+            </div>
+        </template>
+
+        <!-- Main Content -->
+        <template if:false={isLoading}>
+
+            <!-- Header (self only) -->
+            <template if:true={isSelf}>
+                <div class="header">
+                    <h2 class="title">Projects</h2>
+                    <c-button-wrapper class="add-project-btn" onclick={openCreateModal}>
+                        <svg class="icon-plus" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                        </svg>
+                        Add Project
+                    </c-button-wrapper>
+                </div>
+            </template>
+
+            <!-- Empty State -->
+            <template if:true={showEmptyState}>
+                <c-card class="empty-card">
+                    <div slot="content">
+                        <h3 class="empty-title">No Projects Yet</h3>
+                        <template if:true={isSelf}>
+                            <p class="empty-subtitle">Create your first project to showcase your work.</p>
+                        </template>
+                        <template if:false={isSelf}>
+                            <p class="empty-subtitle">This user hasn't added any projects yet.</p>
+                        </template>
+                    </div>
+                </c-card>
+            </template>
+
+            <!-- Projects List -->
+            <template if:true={hasProjects}>
+                <div class="projects-list">
+                    <template for:each={projects} for:item="project">
+                        <c-card key={project.id}>
+                            <template if:true={isSelf}>
+                                <div slot="header">
+                                    <c-button-wrapper variant="outline" size="sm" onclick={handleEdit}
+                                        data-id={project.id}>
+                                        Edit
+                                    </c-button-wrapper>
+                                </div>
+                            </template>
+                            <div slot="content">
+                                <!-- Project Info -->
+                                <div class="grid-view">
+                                    <div>
+                                        <p class="label">Project Title</p>
+                                        <p class="value">{project.title}</p>
+                                    </div>
+                                    <div class="grid-full-width">
+                                        <p class="label">Project Description</p>
+                                        <template if:true={project.description}>
+                                            <p class="value">{project.description}</p>
+                                        </template>
+                                        <template if:false={project.description}>
+                                            <p class="value">—</p>
+                                        </template>
+                                    </div>
+                                    <div>
+                                        <p class="label">Case Studies</p>
+                                        <template if:true={project.caseStudies}>
+                                            <a href={project.caseStudies} target="_blank"
+                                                class="resource-link hyper-link" title={project.caseStudies}>
+                                                {project.caseStudiesFileName}
+                                            </a>
+                                        </template>
+                                        <template if:false={project.caseStudies}>
+                                            <p class="value">—</p>
+                                        </template>
+                                    </div>
+
+                                    <div>
+                                        <p class="label">References</p>
+                                        <template if:true={project.references}>
+                                            <p class="value">{project.references}</p>
+                                        </template>
+                                        <template if:false={project.references}>
+                                            <p class="value">—</p>
+                                        </template>
+                                    </div>
+
+                                    <div class="resource-item">
+                                        <p class="label">Project Completed</p>
+                                        <input type="checkbox" checked={project.projectCompleted} disabled />
+                                    </div>
+                                </div>
+
+                                <!-- Reviews Section -->
+                                <div class="reviews-section">
+                                    <div class="reviews-header">
+                                        <h4 class="reviews-title">Reviews</h4>
+                                        <template if:true={isLoggedIn}>
+                                            <c-button-wrapper variant="outline" size="sm" onclick={openReviewModal}
+                                                data-id={project.id}>
+                                                Add Review
+                                            </c-button-wrapper>
+                                        </template>
+                                    </div>
+
+                                    <!-- Has Reviews -->
+                                    <template if:true={project.hasReviews}>
+                                        <template for:each={project.displayedReviews} for:item="review">
+                                            <div key={review.id} class="review-card">
+                                                <div class="review-header">
+                                                    <div class="review-author">
+                                                        <c-avatar initials={review.authorName}
+                                                            image-url={review.profilePic} avatar="avatar-image-sl">
+                                                        </c-avatar>
+                                                        <p class="author-name">{review.authorName}</p>
+                                                    </div>
+                                                    <div class="review-meta">
+                                                        <span class="review-date">{review.createdDate}</span>
+                                                        <template if:true={review.canEdit}>
+                                                            <c-button-wrapper variant="outline" size="sm"
+                                                                onclick={handleEditReview} data-project-id={project.id}
+                                                                data-review-id={review.id}>
+                                                                Edit
+                                                            </c-button-wrapper>
+                                                        </template>
+                                                    </div>
+                                                </div>
+                                                <p class="review-text">{review.reviewText}</p>
+                                            </div>
+                                        </template>
+
+                                        <template if:true={project.hasMoreReviews}>
+                                            <button class="view-more-btn" onclick={toggleExpand} data-id={project.id}>
+                                                {project.expandText}
+                                            </button>
+                                        </template>
+                                    </template>
+
+                                    <!-- No Reviews -->
+                                    <template if:false={project.hasReviews}>
+                                        <template if:true={isGuestUser}>
+                                            <p class="no-reviews">No reviews yet.</p>
+                                        </template>
+                                        <template if:false={isGuestUser}>
+                                            <p class="no-reviews">Be the first to review!</p>
+                                        </template>
+                                    </template>
+                                </div>
+                            </div>
+                        </c-card>
+                    </template>
+                </div>
+            </template>
+            <template if:true={hasMore}>
+                <div class="projects-view-more-wrapper">
+                    <c-button-wrapper onclick={loadMore}>
+                        View More
+                    </c-button-wrapper>
+                </div>
+            </template>
+        </template>
+
+        <!-- Project Modal -->
+        <template if:true={serviceProviderId}>
+            <c-project-modal is-open={isProjectModalOpen} service-provider-id={serviceProviderId}
+                editing-project={editingProject} onsave={handleSave} onclose={handleCloseModal}>
+            </c-project-modal>
+        </template>
+
+        <!-- Review Modal -->
+        <template if:true={selectedProject}>
+            <c-review-modal user-id={userId} is-open={isReviewModalOpen} project-id={selectedProject.id} editing-review={selectedReview}
+                onsave={handleSaveReview} onclose={handleCloseReviewModal}>
+            </c-review-modal>
+        </template>
+
+    </div>
+</template>

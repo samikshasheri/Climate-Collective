@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "c6412132-0a07-4335-aeda-bed788e256c7",
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "configurationTags" : [ ],
+  "devName" : "Discovery_Hub_Related_List__c",
+  "id" : "002be1f7-c5ef-4ef3-9614-8ee962057001",
+  "label" : "Discovery Hub Related List",
+  "objectApiName" : "Discovery_Hub__c",
+  "routeType" : "relatedlist-a0L",
+  "type" : "route",
+  "urlPrefix" : "discovery-hub"
+}

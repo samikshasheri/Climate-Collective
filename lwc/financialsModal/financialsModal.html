@@ -1,0 +1,231 @@
+<template>
+    <c-dialog is-open={isOpen} show-close-button={isOpen} close-on-overlay-click={isOpen} onclose={handleClose}
+        width="mdScreen">
+        <c-dialog-header>
+            <c-dialog-title>{modelTitle}</c-dialog-title>
+        </c-dialog-header>
+        <template if:true={isLoading}>
+            <div class="modal-loading-overlay">
+                <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <form class="form-grid">
+            <div>
+                <c-label-wrapper required="true"> Current Valuation</c-label-wrapper>
+                <c-input-wrapper type="number" value={formData.currentValuation} name="currentValuation"
+                    placeholder="e.g., 5000000" onchange={handleInputChange} validate-on-change="true">
+                </c-input-wrapper>
+            </div>
+
+            <div>
+                <c-label-wrapper required="true"> Data As On</c-label-wrapper>
+                <c-input-wrapper type="date" value={formData.dateAs} name="dateAs"
+                    placeholder="mm/dd/yyyy" onchange={handleInputChange} validate-on-change="true">
+                </c-input-wrapper>
+            </div>
+
+            <div>
+                <c-label-wrapper>Multiple of Revenue</c-label-wrapper>
+                <c-input-wrapper type="number" value={formData.multipleOfRevenue} name="multipleOfRevenue"
+                    placeholder="e.g., 3.5" onchange={handleInputChange} validate-on-change="true">
+                </c-input-wrapper>
+            </div>
+
+            <div>
+                <c-label-wrapper>Cash in hand</c-label-wrapper>
+                <c-input-wrapper type="number" value={formData.cashInHand} name="cashInHand"
+                    placeholder="e.g., 500000" onchange={handleInputChange} validate-on-change="true">
+                </c-input-wrapper>
+            </div>
+
+            <div>
+                <c-label-wrapper>Revenue YTD</c-label-wrapper>
+                <c-input-wrapper type="number" value={formData.revenueYtd} name="revenueYtd"
+                    placeholder="e.g., 2100000" onchange={handleInputChange} validate-on-change="true">
+                </c-input-wrapper>
+            </div>
+
+            <div>
+                <c-label-wrapper>Revenue Last Financial Year</c-label-wrapper>
+                <c-input-wrapper type="number" value={formData.revenueLastFY} name="revenueLastFY"
+                    placeholder="e.g., 1800000" onchange={handleInputChange} validate-on-change="true">
+                </c-input-wrapper>
+            </div>
+
+            <div>
+                <c-label-wrapper>Revenue Growth Rate</c-label-wrapper>
+                <c-input-wrapper type="number" value={formData.revenueGrowthRate} name="revenueGrowthRate"
+                    placeholder="e.g., 15" onchange={handleInputChange} validate-on-change="true">
+                </c-input-wrapper>
+            </div>
+
+            <div>
+                <c-label-wrapper>Burn Rate</c-label-wrapper>
+                <c-input-wrapper type="number" value={formData.burnRate} name="burnRate" placeholder="e.g., 150000"
+                    onchange={handleInputChange} validate-on-change="true">
+                </c-input-wrapper>
+            </div>
+
+            <div>
+                <c-label-wrapper>EBITDA Margins</c-label-wrapper>
+                <c-input-wrapper type="number" value={formData.ebitda} name="ebitda" placeholder="e.g., 150000"
+                    onchange={handleInputChange} validate-on-change="true">
+                </c-input-wrapper>
+            </div>
+
+            <div>
+                <c-label-wrapper>Debt value, if any</c-label-wrapper>
+                <c-input-wrapper type="number" value={formData.debtValue} name="debtValue"
+                    placeholder="e.g., 150000" onchange={handleInputChange} validate-on-change="true">
+                </c-input-wrapper>
+            </div>
+
+            <div>
+                <c-label-wrapper>Yearly Interest Payments</c-label-wrapper>
+                <c-input-wrapper type="number" value={formData.yearlyInterestPayments} name="yearlyInterestPayments"
+                    placeholder="e.g., 150000" onchange={handleInputChange} validate-on-change="true">
+                </c-input-wrapper>
+            </div>
+
+            <div>
+                <c-label-wrapper>Interest Coverage ratio</c-label-wrapper>
+                <c-input-wrapper type="number" value={formData.interestCoverageRatio} name="interestCoverageRatio"
+                    placeholder="e.g., 150000" onchange={handleInputChange} validate-on-change="true">
+                </c-input-wrapper>
+            </div>
+
+            <div>
+                <c-label-wrapper>Gross Profit Margin</c-label-wrapper>
+                <c-input-wrapper type="number" value={formData.grossProfitMargin} name="grossProfitMargin"
+                    placeholder="e.g., 65" onchange={handleInputChange} validate-on-change="true">
+                </c-input-wrapper>
+            </div>
+
+            <div>
+                <c-label-wrapper>Net Profit Margins</c-label-wrapper>
+                <c-input-wrapper type="number" value={formData.netProfitMargin} name="netProfitMargin"
+                    placeholder="e.g., 25" onchange={handleInputChange} validate-on-change="true">
+                </c-input-wrapper>
+            </div>
+
+            <div>
+                <c-label-wrapper>PAT</c-label-wrapper>
+                <c-input-wrapper type="number" value={formData.pat} name="pat" placeholder="e.g., 500000"
+                    onchange={handleInputChange} validate-on-change="true">
+                </c-input-wrapper>
+            </div>
+
+            <div>
+                <c-label-wrapper>Annual Recurring Revenue</c-label-wrapper>
+                <c-input-wrapper type="number" value={formData.arr} name="arr" placeholder="e.g., 1800000"
+                    onchange={handleInputChange} validate-on-change="true">
+                </c-input-wrapper>
+            </div>
+
+            <div>
+                <c-label-wrapper>Monthly Recurring Revenue</c-label-wrapper>
+                <c-input-wrapper type="number" value={formData.mrr} name="mrr" placeholder="e.g., 150000"
+                    onchange={handleInputChange} validate-on-change="true">
+                </c-input-wrapper>
+            </div>
+
+            <div>
+                <c-label-wrapper>CAC</c-label-wrapper>
+                <c-input-wrapper type="number" value={formData.cac} name="cac" placeholder="e.g., 500"
+                    onchange={handleInputChange} validate-on-change="true">
+                </c-input-wrapper>
+            </div>
+
+            <div>
+                <c-label-wrapper>LTV</c-label-wrapper>
+                <c-input-wrapper type="number" value={formData.ltv} name="ltv" placeholder="e.g., 1500"
+                    onchange={handleInputChange} validate-on-change="true">
+                </c-input-wrapper>
+            </div>
+
+            <div>
+                <c-label-wrapper>Marketing spend as % of revenue</c-label-wrapper>
+                <c-input-wrapper type="number" value={formData.marketingSpendPctRevenue}
+                    name="marketingSpendPctRevenue" placeholder="e.g., 10" onchange={handleInputChange}
+                    validate-on-change="true">
+                </c-input-wrapper>
+            </div>
+
+            <div>
+                <c-label-wrapper>DAU</c-label-wrapper>
+                <c-input-wrapper type="number" value={formData.dau} name="dau" placeholder="e.g., 5000"
+                    onchange={handleInputChange} validate-on-change="true">
+                </c-input-wrapper>
+            </div>
+
+            <div>
+                <c-label-wrapper>MAU</c-label-wrapper>
+                <c-input-wrapper type="number" value={formData.mau} name="mau" placeholder="e.g., 20000"
+                    onchange={handleInputChange} validate-on-change="true">
+                </c-input-wrapper>
+            </div>
+
+            <div>
+                <c-label-wrapper>Number of Paying Customers</c-label-wrapper>
+                <c-input-wrapper type="number" value={formData.numberOfPayingCustomers}
+                    name="numberOfPayingCustomers" placeholder="e.g., 1200" onchange={handleInputChange}
+                    validate-on-change="true">
+                </c-input-wrapper>
+            </div>
+            <div>
+                <c-label-wrapper>Cash Flow Statement</c-label-wrapper>
+                <c-input-wrapper type="file"
+                    accept=".pdf, .docx, .xlsx, .xls, .ppt, .pptx"
+                    name="cashFlowStatement" onchange={handleFileChange}>
+                </c-input-wrapper>
+            </div>
+
+            <div>
+                <c-label-wrapper>Profit & Loss Statement</c-label-wrapper>
+                <c-input-wrapper type="file"
+                    accept=".pdf, .docx, .xlsx, .xls, .ppt, .pptx"
+                    name="profitAndLoss" onchange={handleFileChange}>
+                </c-input-wrapper>
+            </div>
+
+            <div>
+                <c-label-wrapper>Statement Of Balance Sheet</c-label-wrapper>
+                <c-input-wrapper type="file"
+                    accept=".pdf, .docx, .xlsx, .xls, .ppt, .pptx"
+                    name="balanceSheet" onchange={handleFileChange}>
+                </c-input-wrapper>
+            </div>
+            <div>
+                <c-label-wrapper>Profit & Loss Projections</c-label-wrapper>
+                <c-input-wrapper type="file"
+                    accept=".pdf, .docx, .xlsx, .xls, .ppt, .pptx"
+                    name="profitAndLossProjection" onchange={handleFileChange}>
+                </c-input-wrapper>
+            </div>
+            <div>
+                <c-label-wrapper>Cash Flow Projections</c-label-wrapper>
+                <c-input-wrapper type="file"
+                    accept=".pdf, .docx, .xlsx, .xls, .ppt, .pptx"
+                    name="cashFlowProjection" onchange={handleFileChange}>
+                </c-input-wrapper>
+            </div>
+            <div>
+                <c-label-wrapper>Balance Sheet Projections</c-label-wrapper>
+                <c-input-wrapper type="file"
+                    accept=".pdf, .docx, .xlsx, .xls, .ppt, .pptx"
+                    name="balanceSheetProjection" onchange={handleFileChange}>
+                </c-input-wrapper>
+            </div>
+        </form>
+
+        <c-dialog-footer>
+            <c-button-wrapper variant="outline" onclick={closeDialog} class="w-full sm:w-auto">
+                Cancel
+            </c-button-wrapper>
+            <c-button-wrapper onclick={handleSubmit} disabled={isLoading} class="w-full sm:w-auto">
+                Save
+            </c-button-wrapper>
+        </c-dialog-footer>
+    </c-dialog>
+</template>

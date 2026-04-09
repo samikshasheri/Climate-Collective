@@ -1,0 +1,25 @@
+<template>
+    <template if:true={shouldRender}>
+        <div class={dialogClasses}>
+            <!-- Overlay -->
+            <div class={overlayClasses} onclick={handleOverlayClick}></div>
+            
+            <!-- Dialog Content -->
+            <div class={contentClasses} role="dialog" aria-modal="true" >
+                <div class="dialog-scroll">
+                    <slot></slot>
+                </div>
+
+                
+                <!-- Close Button -->
+                <template if:true={showCloseButton}>
+                    <button class="dialog-close-button" onclick={handleCloseClick} aria-label="Close">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="close-icon">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </template>
+            </div>
+        </div>
+    </template>
+</template>

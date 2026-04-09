@@ -1,0 +1,14 @@
+Hello {!Lead.Name} ,
+
+Thank you for reaching out and showing interest in our services.
+
+We have successfully received your request for the following service:
+
+Service Provider:{!Lead.Name}
+Service:{!Account.Service_Offering__c}
+
+Your request has been shared with the service provider.
+We appreciate your interest and look forward to helping you find the right service.
+
+Warm Regards,
+Mosambi Support Team

@@ -1,0 +1,251 @@
+<template>
+    <template if:true={isLoading}>
+        <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+    </template>
+
+    <div class="page-container">
+        <template if:false={isLoading}>
+            <div class="profile-card" key={recordId}>
+
+                <!-- COVER -->
+                <div class="cover-container">
+                    <template if:true={user.backgroundProfilePic}>
+                        <img src={user.backgroundProfilePic} alt="cover" class="image-ratio" />
+                    </template>
+                     <div class="cover-overlay"></div>
+                    <template if:true={user.isApproved}>
+                      <template if:true={user.self}>
+                            <div class={dropdownClass} onclick={stopPropagation}>
+                                <button class="cover-button" onclick={toggleDropdown} title="Options">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke-width="1.5" stroke="currentColor" class="size-6">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M12 6.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5ZM12 12.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5ZM12 18.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5Z" />
+                                    </svg>
+                                </button>
+
+                                <!-- Animated Dropdown -->
+                                <div class="dropdown-content">
+                                    <div class="dropdown-item" data-name="Change Cover Image" onclick={openUploadModal}
+                                        data-type="cover">
+                                        Change Cover Image
+                                    </div>
+                                    <div class="dropdown-item" data-name="Change Profile Pic" onclick={openUploadModal}
+                                        data-type="profile">
+                                        Change Profile Pic
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                    </template>
+                </div>
+
+                <!-- PROFILE INFO -->
+                <div class="profile-info">
+                    <div class="profile-header-info">
+
+                        <!-- LEFT: avatar + details -->
+                        <div class="profile-left-wrapper">
+                            <div class="avatar-container">
+                                <template if:true={user.profileImageUrl}>
+                                    <img src={user.profileImageUrl} alt={user.name} />
+                                </template>
+                                <template if:false={user.profileImageUrl}>
+                                    <c-avatar name={user.name}></c-avatar>
+                                </template>
+                                <template if:true={user.isApproved}>
+                                    <template if:true={user.self}>
+                                        <input type="file" hidden accept="image/jpg, image/png, image/jpeg"
+                                            onchange={handleAvatarChange} data-id="avatarInput" />
+                                    </template>
+                                </template>
+                            </div>
+
+                            <!-- NAME + DETAILS -->
+                            <div class="profile-left">
+                                <h1 class="profile-name">{user.name}</h1>
+
+                                <!-- ROLE BADGES -->
+                                <template if:true={roleBadges.length}>
+                                    <div class="role-badges">
+                                        <template for:each={roleBadges} for:item="badge">
+                                            <span key={badge.label} class={badge.cssClass}>
+                                                {badge.label}
+                                            </span>
+                                        </template>
+                                    </div>
+                                </template>
+
+                                <!-- ABOUT ME -->
+                                <p class="org-description">
+                                    {truncatedText}
+                                </p>
+
+                                <template if:true={showReadMore}>
+                                    <a class="read-more" onclick={toggleReadMore}>
+                                        {readMoreLabel}
+                                    </a>
+                                </template>
+
+                                <template if:true={user.self}>
+                                    <div class="contact-info">
+                                        <span>{user.email}</span>
+                                    </div>
+                                    <div class="contact-info">
+                                        <span>{user.address}</span>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+
+                        <!-- RIGHT: action buttons -->
+                        <div class="profile-buttons">
+                            <template if:true={user.isApproved}>
+                                <template if:true={user.self}>
+                                    <c-dialog-footer>
+                                        <c-button-wrapper onclick={handleOpenDialog}>
+                                            Edit Profile
+                                        </c-button-wrapper>
+                                        <template if:true={showLinkOrganization}>
+                                            <c-link-organization-modal role={primaryRole} onopen={increaseZIndex}
+                                                onclose={decreaseZIndex}></c-link-organization-modal>
+                                        </template>
+                                        <c-share-options-modal button-label="Share" button-variant="secondary"
+                                            preview-text="Share this profile link with others.">
+                                        </c-share-options-modal>
+                                    </c-dialog-footer>
+
+                                    <template if:true={isLoading}>
+                                        <lightning-spinner alternative-text="Loading..."
+                                            size="medium"></lightning-spinner>
+                                    </template>
+
+                                    <c-dialog is-open={isDialogOpen} show-close-button={isDialogOpen}
+                                        onclose={handleCloseDialog} close-on-overlay-click={isDialogOpen}
+                                        close-on-escape={isDialogOpen}>
+                                        <c-dialog-header>
+                                            <c-dialog-title>Edit profile</c-dialog-title>
+                                        </c-dialog-header>
+                                        <form class="edit-profile-form" onchange={handleInputChange}>
+                                            <div>
+                                                <c-label-wrapper required="true">First Name</c-label-wrapper>
+                                                <c-input-wrapper type="text" value={form.firstName} name="firstName"
+                                                    validate-on-change="true"></c-input-wrapper>
+                                            </div>
+                                            <div>
+                                                <c-label-wrapper required="true">Last Name</c-label-wrapper>
+                                                <c-input-wrapper type="text" value={form.lastName} name="lastName"
+                                                    validate-on-change="true"></c-input-wrapper>
+                                            </div>
+                                            <div>
+                                                <c-label-wrapper required="true">About Me</c-label-wrapper>
+                                                <c-textarea-wrapper type="text" value={form.aboutMe} name="aboutMe"
+                                                    validate-on-blur="true"></c-textarea-wrapper>
+                                            </div>
+                                        </form>
+                                        <c-dialog-footer>
+                                            <c-button-wrapper variant="outline" onclick={cancelProfile}>
+                                                Cancel
+                                            </c-button-wrapper>
+                                            <c-button-wrapper onclick={saveProfile}>
+                                                Save
+                                            </c-button-wrapper>
+                                        </c-dialog-footer>
+                                    </c-dialog>
+                                </template>
+                            </template>
+
+                            <template if:false={user.self}>
+                                <c-button-wrapper onclick={handleFollowUnfollow}>
+                                    {followBtnText}
+                                </c-button-wrapper>
+                            </template>
+                        </div>
+
+                    </div>
+
+                    <!-- STATS -->
+                    <template if:true={user.isApproved}>
+                        <div class="profile-stats">
+                            <a onclick={handleFollowersClick}>
+                                <div class="count">{followersCount}</div>
+                                <div class="label">Followers</div>
+                            </a>
+                            <a onclick={handleFollowingClick}>
+                                <div class="count">{followingCount}</div>
+                                <div class="label">Following</div>
+                            </a>
+                            <template if:true={user.self}>
+                                <a onclick={handleClick}>
+                                    <div class="count">{casesCount}</div>
+                                    <div class="label">Cases Raised</div>
+                                </a>
+                                <a onclick={handleFilesClick}>
+                                    <div class="count">{filesCount}</div>
+                                    <div class="label">Files</div>
+                                </a>
+                                <a onclick={handleGroupsClick}>
+                                    <div class="count">{groupsCount}</div>
+                                    <div class="label">Groups</div>
+                                </a>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+
+            </div>
+        </template>
+    </div>
+
+    <!-- GUEST USER MODAL -->
+    <c-dialog is-open={showGuestModal} show-close-button={showGuestModal} onclose={handleCloseModal}
+        close-on-overlay-click={showGuestModal} close-on-escape={showGuestModal}>
+        <div class="modal-content">
+            <div class="modal-icon">🔒</div>
+            <h2 class="modal-title">Registration Required</h2>
+            <p class="modal-message">
+                Please register or log in to follow Mosambi Users.
+            </p>
+            <div class="modal-actions">
+                <button class="modal-btn modal-btn-primary" onclick={handleRegister}>
+                    Register Now
+                </button>
+                <button class="modal-btn modal-btn-secondary" onclick={handleLogin}>
+                    Log In
+                </button>
+            </div>
+        </div>
+    </c-dialog>
+    <c-dialog is-open={isUploadModalOpen} show-close-button={isUploadModalOpen}
+        close-on-overlay-click={isUploadModalOpen} close-on-escape={isUploadModalOpen} onclose={closeUploadModal}
+        width="smScreen" data-id="uploadDialog">
+
+        <c-dialog-header>
+            <c-dialog-title>{selectedModalTitle}</c-dialog-title>
+        </c-dialog-header>
+
+        <div class="modal-body">
+
+            <div class="form-group">
+                <c-label-wrapper required="true">
+                    {selectedModalTitle}
+                </c-label-wrapper>
+
+                <c-input-wrapper type="file" name="uploadFile" accept=".png,.jpg,.jpeg" onchange={handleFileUpload}>
+                </c-input-wrapper>
+            </div>
+
+        </div>
+
+        <c-dialog-footer>
+            <c-button-wrapper variant="outline" onclick={cancleCompany}>
+                Cancel
+            </c-button-wrapper>
+
+            <c-button-wrapper onclick={handleUploadSave}>
+                Upload
+            </c-button-wrapper>
+        </c-dialog-footer>
+
+    </c-dialog>
+</template>

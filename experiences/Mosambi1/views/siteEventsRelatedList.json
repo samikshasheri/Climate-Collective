@@ -1,0 +1,39 @@
+{
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "17aa6a00-ec7f-4a0c-9213-a897ca2f945c",
+  "label" : "Site Events Related List",
+  "regions" : [ {
+    "id" : "994d958f-ff9c-4ca0-aae5-ca171570e2e7",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customTitle" : "",
+        "parentRecordId" : "{!recordId}",
+        "relatedListName" : "{!relationshipApiName}",
+        "showBreadCrumbs" : true,
+        "showCustomTitle" : false,
+        "showManualRefreshButton" : true,
+        "showRowNumbers" : true
+      },
+      "componentName" : "forceCommunity:relatedList",
+      "id" : "555732b5-f090-4eff-b5d6-e84d70b84259",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "538f7696-45cf-4096-8054-e4be60dd890a",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "68d8439d-9d9f-4947-9a34-5d436b6112db",
+    "regionName" : "footer",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "relatedlist-a0c"
+}

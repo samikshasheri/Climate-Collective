@@ -1,0 +1,181 @@
+<template>
+    <div class="theory-tab">
+        <!-- Header -->
+        <div class="header">
+            <h3 class="title">Theory of Change</h3>
+            <template if:true={isSelf}>
+                <template if:false={hasRecord}>
+                    <c-button-wrapper onclick={openModal} variant="primary">
+                        Add Theory of Change
+                    </c-button-wrapper>
+                </template>
+            </template>
+        </div>
+        <template if:true={hasRecord}>
+            <c-card class="theory-card">
+                <div slot="header">
+                    <template if:true={isSelf}>
+                        <c-button-wrapper onclick={handleEdit}>Edit</c-button-wrapper>
+                    </template>
+                </div>
+                <div slot="content" class="grid-view">
+                    <div class="grid-full-width">
+                        <p class="label">Theory of Change</p>
+                        <p class="value">{record.theoryOfChange}</p>
+                    </div>
+                    <div class="grid-full-width">
+                        <p class="label">Problem Statement</p>
+                        <p class="value">{record.problemStatement}</p>
+                    </div>
+                    <div class="grid-full-width">
+                        <p class="label">Solution</p>
+                        <p class="value">{record.solution}</p>
+                    </div>
+                    <div>
+                        <p class="label">Impact Report Doc</p>
+                        <template if:true={record.impactReportDocURL}>
+                            <a class="value hyper-link" href={record.impactReportDocURL}
+                                target="_blank">{record.impactReportDocName}</a>
+                        </template>
+                        <template if:false={record.impactReportDocURL}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                    <div>
+                        <p class="label">Theory Of Change Doc</p>
+                        <template if:true={record.theoryOfChangeDocURL}>
+                            <a class="value hyper-link" href={record.theoryOfChangeDocURL}
+                                target="_blank">{record.theoryOfChangeDocName}</a>
+                        </template>
+                        <template if:false={record.theoryOfChangeDocURL}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                    <div>
+                        <p class="label">Key Impact Metrics</p>
+                        <template if:true={record.keyImpactMetrics}>
+                            <p class="value">{record.keyImpactMetrics}</p>
+                        </template>
+                        <template if:false={record.keyImpactMetrics}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                    <div>
+                        <p class="label">Type of Activities</p>
+                        <template if:true={record.typeOfActivities}>
+                            <p class="value">{viewTypeOfActivities}</p>
+                        </template>
+                        <template if:false={record.typeOfActivities}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                    <template if:true={showOtherActivities}>
+                        <div>
+                            <p class="label">Other Type Of Activities</p>
+                            <template if:true={record.otherActivities}>
+                                <p class="value">{record.otherActivities}</p>
+                            </template>
+                            <template if:false={record.otherActivities}>
+                                <p class="value">—</p>
+                            </template>
+                        </div>
+                    </template>
+                    <div>
+                        <p class="label">Countries Of Operation</p>
+                        <template if:true={record.countriesOfOperation}>
+                            <p class="value">{viewCountriesOfOperation}</p>
+                        </template>
+                        <template if:false={record.countriesOfOperation}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                    <div>
+                        <p class="label">Office Country</p>
+                        <template if:true={record.officeCountry}>
+                            <p class="value">{record.officeCountry}</p>
+                        </template>
+                        <template if:false={record.officeCountry}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                    <div>
+                        <p class="label">Office State</p>
+                        <template if:true={record.officeState}>
+                            <p class="value">{record.officeState}</p>
+                        </template>
+                        <template if:false={record.officeState}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                    <div>
+                        <p class="label">Office City</p>
+                        <template if:true={record.officeCity}>
+                            <p class="value">{record.officeCity}</p>
+                        </template>
+                        <template if:false={record.officeCity}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                    <div>
+                        <p class="label">Office PinCode</p>
+                        <template if:true={record.officePinCode}>
+                            <p class="value">{record.officePinCode}</p>
+                        </template>
+                        <template if:false={record.officePinCode}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                    <div>
+                        <p class="label">Office Street</p>
+                        <template if:true={record.officeStreet}>
+                            <p class="value">{record.officeStreet}</p>
+                        </template>
+                        <template if:false={record.officeStreet}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                    <div>
+                        <p class="label">Target Beneficiaries</p>
+                        <template if:true={record.targetBeneficiaries}>
+                            <p class="value">{record.targetBeneficiaries}</p>
+                        </template>
+                        <template if:false={record.targetBeneficiaries}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                    <div>
+                        <p class="label">Key Impact Metrics</p>
+                        <template if:true={record.keyImpactMetrics}>
+                            <p class="value">{record.keyImpactMetrics}</p>
+                        </template>
+                        <template if:false={record.keyImpactMetrics}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                    <div>
+                        <p class="label">Impact Matrices</p>
+                        <template if:true={record.impactMetrics}>
+                            <p class="value">{record.impactMetrics}</p>
+                        </template>
+                        <template if:false={record.impactMetrics}>
+                            <p class="value">—</p>
+                        </template>
+                    </div>
+                </div>
+            </c-card>
+        </template>
+        <template if:false={hasRecord}>
+            <c-card class="empty-card">
+                <div slot="content">
+                    <p class="muted-text">No Theory of Change records added yet.</p>
+                </div>
+            </c-card>
+        </template>
+    </div>
+
+    <!-- CHILD MODAL -->
+    <c-theory-of-change is-open={isModalOpen} onsave={handleSave} onclose={handleClose} initial-record={selectedRecords}
+        set-country-options={countryOptions} set-country-to-states-map={countryToStatesMap}>
+    </c-theory-of-change>
+
+</template>

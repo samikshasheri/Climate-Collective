@@ -1,0 +1,109 @@
+<template>
+    <div class="main-container">
+        <!-- Hero Banner -->
+        <div class="hero-banner">
+            <h1>Upcoming Events</h1>
+        </div>
+
+        <!-- Loading Spinner -->
+        <template if:true={isLoading}>
+            <div class="loading-container">
+                <lightning-spinner alternative-text="Loading events..." size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <!-- Events Container -->
+        <template if:true={hasEvents}>
+            <div class="events-container">
+                <template for:each={events} for:item="event">
+                    <div key={event.id} class="event-card" data-id={event.id}>
+
+                        <!-- Event Content -->
+                        <div class="event-content">
+                            <div class='detailpage' data-id={event.id} onclick={handleCardClick}>
+
+                                <div class="event-header">
+                                    <h2 class="event-title">{event.name}</h2>
+                                    <template if:true={event.eventFormat}>
+                                        <span class="event-badge">{event.eventFormat}</span>
+                                    </template>
+                                </div>
+                                <div data-id={event.id} onclick={handleCardClick}>
+
+                                    <div class="event-details">
+                                        <!-- Date & Time -->
+                                        <div class="event-detail-item">
+                                            <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+                                                <path
+                                                    d="M128 0c17.7 0 32 14.3 32 32V64H288V32c0-17.7 14.3-32 32-32s32 14.3 32 32V64h48c26.5 0 48 21.5 48 48v48H0V112C0 85.5 21.5 64 48 64H96V32c0-17.7 14.3-32 32-32zM0 192H448V464c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V192zm64 80v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16V272c0-8.8-7.2-16-16-16H80c-8.8 0-16 7.2-16 16z" />
+                                            </svg>
+                                            <span>{event.formattedDate}</span>
+                                        </div>
+
+                                        <!-- Event Type (Optional) -->
+                                        <template if:true={event.eventType}>
+                                            <div class="event-detail-item">
+                                                <svg class='event-type-icon' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24"
+                                                    height="24" fill="none" stroke="currentColor" stroke-width="2"
+                                                    stroke-linecap="round" stroke-linejoin="round">
+                                                    <!-- Screen (Virtual) -->
+                                                    <rect x="2" y="3" width="14" height="10" rx="2" ry="2"></rect>
+                                                    <line x1="7" y1="17" x2="11" y2="17"></line>
+                                                    <line x1="9" y1="13" x2="9" y2="17"></line>
+
+                                                    <!-- Location Pin (In-person) -->
+                                                    <path
+                                                        d="M18 9c-1.66 0-3 1.34-3 3 0 2.25 3 6 3 6s3-3.75 3-6c0-1.66-1.34-3-3-3z">
+                                                    </path>
+                                                    <circle cx="18" cy="12" r="1"></circle>
+                                                </svg>
+
+                                                <span>{event.eventType}</span>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Register Button -->
+                            <div class="event-footer">
+                                <a href={event.registrationUrl} target="_blank" class="register-button">
+                                    Register Now
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+
+                <!-- View More Button -->
+                <div class="view-more-container">
+                    <button class="view-more-button" onclick={navigateToAllEvents}>
+                        View All Events
+                    </button>
+                </div>
+            </div>
+        </template>
+
+        <!-- Error State -->
+        <template if:true={error}>
+            <div class="error-container">
+                <p class="error-message">Unable to load events. Please try again later.</p>
+            </div>
+        </template>
+
+        <!-- Empty State -->
+        <template if:false={hasEvents}>
+            <template if:false={isLoading}>
+                <template if:false={error}>
+                    <div class="empty-state">
+                        <svg class="empty-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                            <path
+                                d="M464 256A208 208 0 1 0 48 256a208 208 0 1 0 416 0zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256zm177.6 62.1C192.8 334.5 218.8 352 256 352s63.2-17.5 78.4-33.9c9-9.7 24.2-10.4 33.9-1.4s10.4 24.2 1.4 33.9c-22 23.8-60 49.4-113.6 49.4s-91.7-25.5-113.6-49.4c-9-9.7-8.4-24.9 1.4-33.9s24.9-8.4 33.9 1.4zM144.4 208a32 32 0 1 1 64 0 32 32 0 1 1 -64 0zm192-32a32 32 0 1 1 0 64 32 32 0 1 1 0-64z" />
+                        </svg>
+                        <h3>No Upcoming Events</h3>
+                        <p>Check back soon for new events tailored to your interests.</p>
+                    </div>
+                </template>
+            </template>
+        </template>
+    </div>
+</template>

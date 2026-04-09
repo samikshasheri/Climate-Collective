@@ -1,0 +1,13 @@
+{
+  "componentVariants" : [ {
+    "id" : "9f269b11-f5ae-4648-9f7d-b03020ee5d53",
+    "propertyOverrides" : {
+      "activeViewId" : "6068c3ce-011b-4725-81da-17508e6697ab"
+    },
+    "targetId" : "b1f9e756-fa65-45ea-9fb4-1ea9bb0e0393",
+    "type" : "componentVariant"
+  } ],
+  "developerName" : "User_Profile_Record_Detail_Page",
+  "id" : "9b2ee2e7-09f6-47e2-b47b-9770fcef80ae",
+  "type" : "experienceVariation"
+}

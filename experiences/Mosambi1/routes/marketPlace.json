@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "72682d61-608d-4c24-8493-1f32bf51fb7f",
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "configurationTags" : [ ],
+  "devName" : "marketplace__c",
+  "id" : "485fe00a-8e9d-4854-a250-27ca34751164",
+  "label" : "Market Place",
+  "pageAccess" : "UseParent",
+  "routeType" : "custom-market-place",
+  "type" : "route",
+  "urlPrefix" : "market-place"
+}

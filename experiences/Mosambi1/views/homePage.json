@@ -1,0 +1,38 @@
+{
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "a2670733-669c-4a41-9b5d-8362140d82fc",
+  "label" : "Home Page",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Home Page"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "5493134e-41b4-4e81-818f-10e4e30a2777",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "efa9b411-2a3b-4d6a-80ba-070e89541816",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  }, {
+    "id" : "2b60ccbc-697d-4e34-9b25-e10d03ad2cc1",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "id" : "94c46e32-eaf1-4544-9044-a0d6ea08f4f3",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "50a15172-1fda-4c3d-8855-db7819a2daae",
+    "regionName" : "footer",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-home-page"
+}

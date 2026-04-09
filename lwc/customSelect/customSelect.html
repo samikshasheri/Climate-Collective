@@ -1,0 +1,75 @@
+<template>
+    <div class="select-container">
+        <div class={triggerClass} role="combobox" aria-expanded={isOpen} aria-haspopup="listbox"
+            aria-disabled={disabled} tabindex={tabIndex} onclick={handleTriggerClick} onkeydown={handleKeyDown}>
+            <span class="select-value">{displayValue}</span>
+            <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        </div>
+
+        <template if:true={isOpen}>
+            <div class={contentClass}>
+                <!-- SEARCH INPUT -->
+                <div class="search-container">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input
+                        type="text"
+                        class="search-input"
+                        placeholder="Search..."
+                        value={searchQuery}
+                        oninput={handleSearchInput}
+                        onclick={handleSearchClick}
+                    />
+                </div>
+                
+                 <div class="select-viewport" onscroll={handleViewportScroll} role="listbox">
+                    <template if:false={hasGroups}>
+                        <!-- USE filteredOptions instead of options -->
+                        <template for:each={filteredOptions} for:item="option" for:index="index">
+                            <div key={option.value} class={getOptionClass} data-value={option.value} data-index={index}
+                                role="option" aria-selected={isSelected} aria-disabled={option.disabled}
+                                onclick={handleOptionClick}>
+                                <span class={optiontext}>{option.label}</span>
+                            </div>
+                        </template>
+                        <!-- Empty state -->
+                        <template if:true={noResults}>
+                            <div class="no-results">No results found</div>
+                        </template>
+                    </template>
+                    <!-- Groups rendering also uses filteredGroups -->
+                    <template if:true={hasGroups}>
+                        <template for:each={filteredGroups} for:item="group">
+                            <div key={group.label} class="option-group">
+                                <div class="group-label">{group.label}</div>
+                                <template for:each={group.options} for:item="option" for:index="index">
+                                    <div key={option.value} class={getOptionClass} data-value={option.value}
+                                        data-index={index} role="option" aria-selected={isSelected}
+                                        aria-disabled={option.disabled} onclick={handleOptionClick}>
+                                        <span class={optiontext}>{option.label}</span>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                        <template if:true={noResults}>
+                            <div class="no-results">No results found</div>
+                        </template>
+                    </template>
+                </div>
+            </div>
+        </template>
+
+        <!-- Error Message Display -->
+        <template if:true={showError}>
+            <div class="error-message" role="alert">
+                <span class="error-text">{errorMessage}</span>
+            </div>
+        </template>
+    </div>
+</template>

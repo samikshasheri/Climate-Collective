@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <name>Service Provider Interest</name>
+    <style>none</style>
+    <subject>A New Interest Received.</subject>
+    <textOnly>Hello Team,
+
+A new service interest request has been submitted on the Mosambi platform.
+
+Details:
+Service Provider: {!Lead.Account_name__c}
+Customer Name: {!Lead.Name}
+Email: {!Lead.Email}
+Phone: {!Lead.Phone}
+Company: {!Lead.Company}
+Message: {!Lead.Description}
+
+Kindly review the request and follow up accordingly.
+
+Best Regards,
+
+Mosambi Team</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

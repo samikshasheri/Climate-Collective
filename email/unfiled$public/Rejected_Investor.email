@@ -1,0 +1,12 @@
+Hello {!Contact.Name},
+
+Thank you for your interest in joining the Climate Collective Foundation.
+
+After careful review, we regret to inform you that your registration request has not been approved at this time.
+
+This decision was made based on our current review criteria. You may contact us if you believe additional information should be considered or if you have any questions regarding this decision.
+
+We appreciate your interest and encourage you to apply again in the future if circumstances change.
+
+Kind regards,
+{!Organization.Name}

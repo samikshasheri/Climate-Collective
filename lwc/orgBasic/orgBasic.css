@@ -1,0 +1,629 @@
+@import 'c/cssUtility';
+
+:host {
+    /* map common tokens to local variables for easier use */
+    --fg: hsl(var(--foreground));
+    --muted-fg: hsl(var(--muted-foreground));
+    --card-fg: hsl(var(--card-foreground));
+    --primary: hsl(var(--primary));
+    --radius: var(--radius);
+    position: relative;
+}
+
+/* ================= LOADER FIX ================= */
+
+/* Overlay wrapper that sits over the entire screen */
+.spinner-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.15);
+    pointer-events: all;
+}
+
+/* Reset the spinner itself — let the overlay handle positioning */
+.spinner-overlay lightning-spinner {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
+    width: auto !important;
+    height: auto !important;
+    contain: none !important;
+}
+
+/* general spacing helpers used in template */
+.space-y {
+    display: block;
+}
+
+.space-y>*+* {
+    margin-top: 2rem;
+}
+
+/* Header */
+.header {
+    padding-bottom: 0.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.title {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0;
+    color: var(--card-fg);
+    cursor: default;
+}
+
+.subtitle {
+    margin: 0.25rem 0 0 0;
+    font-size: 0.875rem;
+    color: var(--muted-fg);
+}
+
+/* Section */
+.section {
+    margin: 0;
+}
+
+.section+.section {
+    margin-top: 0.75rem;
+}
+
+.section-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 0.75rem 0;
+    color: var(--card-fg);
+}
+
+/* Grid helpers */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+
+.grid-1 {
+    grid-template-columns: 1fr;
+}
+
+.gap {
+    gap: 1.25rem;
+}
+
+.field.full-col {
+    grid-column: initial;
+}
+
+/* Label & value */
+.label {
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0 0 0.5rem 0;
+    color: var(--muted-fg);
+}
+
+.value {
+    font-size: 13px;
+    color: var(--fg);
+    margin: 0;
+}
+
+.description {
+    line-height: 1.5;
+}
+
+/* Inline boolean style */
+.inline-boolean {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.inline-boolean .label {
+    margin: 0;
+}
+
+/* Badges container */
+.badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.badge-wrap {
+    display: inline-flex;
+}
+
+/* Link styling */
+.link,
+.link-anchor {
+    color: var(--primary);
+    text-decoration: none;
+    font-size: 13px;
+    word-break: break-all;
+}
+
+.link:hover,
+.link-anchor:hover {
+    text-decoration: underline;
+}
+.ip-certificate-link {
+    color: #64748b;
+    text-decoration: underline;
+    cursor: pointer;
+}
+.Company-pitch-link{
+    color: #64748b;
+    text-decoration: underline;
+    cursor: pointer;
+}
+.business-link{
+    color: #64748b;
+    text-decoration: underline;
+    cursor: pointer;
+}
+.executive-link{
+    color: #64748b;
+    text-decoration: underline;
+    cursor: pointer;
+}
+.policy{
+     text-decoration: underline;
+    cursor: pointer;
+}
+.brochure{
+    text-decoration: underline;
+    cursor: pointer;
+}
+.licenses{
+     text-decoration: underline;
+    cursor: pointer;
+}
+.Standard-Confidentiality-Agreement{
+    text-decoration: underline;
+    cursor: pointer;
+}
+.casestudies{
+    color: #64748b;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+
+/* Footer placeholder */
+.footer {
+    padding-top: 0.5rem;
+}
+
+.checkbox {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.text-area {
+    width: 100%;
+}
+
+c-multi-select-dropdown {
+    width: 100%;
+}
+
+/* ── MOBILE: max 767px ── */
+@media screen and (max-width: 767px) {
+    .header {
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .edit-btn,
+    .edit-btn c-button-wrapper {
+        width: 100%;
+    }
+}
+
+@media screen and (min-width: 768px) {
+    .grid-md-2 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid-md-3 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .md-col-span-2 {
+        grid-column: span 2;
+    }
+
+    .field.inline-boolean.md-col-span-2 {
+        grid-column: span 2;
+    }
+
+    form>div {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        width: 100%;
+        margin-bottom: 15px;
+    }
+
+    form>div>div {
+        width: 50%;
+    }
+
+    form>div .text-area {
+        width: 100%;
+    }
+}
+.content {
+    padding-top: 0.25rem;
+}
+
+:host ::slotted(*) {
+    color: var(--card-fg);
+}
+
+c-dialog {
+    overflow: visible;
+}
+
+.dialog-body {
+    scrollbar-width: thin;
+}
+
+/* Sections */
+.form-section {
+    margin-bottom: 2rem;
+}
+
+.section-heading {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--card-fg);
+}
+
+/* Grid layout */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem 1.25rem;
+}
+
+.form-grid .full {
+    grid-column: 1 / -1;
+}
+
+/* Checkbox rows */
+.checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+@media screen and (max-width: 767px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ================= FIX POPUP FIELD SPACING ================= */
+
+.startup-form>div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.startup-form c-input-wrapper,
+.startup-form c-textarea-wrapper,
+.startup-form c-custom-select {
+    width: 100%;
+    max-width: 520px;
+}
+
+.startup-form {
+    margin: 0 auto;
+}
+
+.startup-form c-textarea-wrapper {
+    min-height: 90px;
+}
+
+/* ================= FINAL POPUP POLISH ================= */
+
+.startup-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 28px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.startup-form>div:has(c-textarea-wrapper),
+.startup-form>div:has(input[type="file"]) {
+    grid-column: inherit;
+}
+
+.startup-form>div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.startup-form input[type="checkbox"] {
+    transform: scale(0.8);
+    margin-right: 6px;
+}
+
+/* Mobile: fall back to single column */
+@media screen and (max-width: 768px) {
+    .startup-form {
+        grid-template-columns: 1fr;
+        gap: 12px 28px;
+    }
+
+    .startup-form c-textarea-wrapper {
+        min-height: 77px;
+    }
+}
+
+/* ================= FIX HUGE CHECKBOX (c-input-wrapper) ================= */
+
+.startup-form c-input-wrapper[type="checkbox"] {
+    transform: scale(0.75);
+    transform-origin: left center;
+}
+
+.startup-form>div:has(c-input-wrapper[type="checkbox"]) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.startup-form>div:has(c-input-wrapper[type="checkbox"]) c-label-wrapper {
+    margin-bottom: 0;
+}
+
+/* ================= ORGANIZATION DETAILS DISPLAY ================= */
+
+.org-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 40px;
+}
+
+/* Full width rows */
+.org-grid .field.full {
+    grid-column: 1 / -1;
+}
+
+/* All fields — unified styling */
+.org-grid .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.org-grid .label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--fg);
+    cursor: default;
+}
+
+.org-grid .value {
+    font-size: 13px;
+    color: var(--muted-fg);
+    word-break: break-word;
+    cursor: default;
+}
+
+/* Long text readability */
+.org-grid .description {
+    line-height: 1.6;
+}
+
+/* Boolean rows */
+.org-grid .boolean .value {
+    font-weight: 500;
+}
+
+/* Customer type & domain — same layout as all other fields */
+.org-grid .field.customer-type,
+.org-grid .field.domain {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.org-grid .field.customer-type .label,
+.org-grid .field.domain .label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--fg);
+    display: block;
+    margin-bottom: 0;
+}
+
+.org-grid .field.customer-type .value,
+.org-grid .field.domain .value {
+    font-size: 13px;
+    color: var(--muted-fg);
+    display: block;
+    margin: 0;
+    white-space: normal;
+    word-break: break-word;
+}
+
+/* ── Mobile: max 586px ── */
+@media screen and (max-width: 586px) {
+    .org-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .checkbox {
+        width: auto;
+    }
+}
+
+@media screen and (min-width: 587px) and (max-width: 1024px) {
+
+    /* Keep header as row so edit button stays on the right */
+    .header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    /* Org display grid: single column */
+    .org-grid {
+        grid-template-columns: 1fr;
+        gap: 16px 0;
+    }
+
+    .org-grid .field.full {
+        grid-column: 1 / -1;
+    }
+
+    /* Ensure all values wrap cleanly */
+    .org-grid .value,
+    .org-grid .field.customer-type .value,
+    .org-grid .field.domain .value {
+        white-space: normal;
+        word-break: break-word;
+    }
+
+    /* Edit / create form: single column, full width */
+    .startup-form {
+        grid-template-columns: 1fr !important;
+        gap: 14px 0;
+        max-width: 100% !important;
+        padding: 0 4px;
+        box-sizing: border-box;
+    }
+
+    .startup-form c-input-wrapper,
+    .startup-form c-textarea-wrapper,
+    .startup-form c-custom-select,
+    .startup-form c-multi-select-dropdown {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .startup-form > div {
+        min-width: 0;
+        width: 100%;
+    }
+
+    /* Section form grid */
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 12px 0;
+    }
+
+    /* Prevent form rows from clipping at 50% width */
+    form > div {
+        flex-wrap: wrap;
+        align-items: flex-start;
+    }
+
+    form > div > div {
+        width: 100%;
+    }
+
+    /* Dialog: scrollable, not expanding off screen */
+    c-dialog .dialog-body,
+    c-dialog .slds-modal__content {
+        max-height: 80vh;
+        overflow-y: auto;
+    }
+
+    .inline-boolean {
+        flex-wrap: wrap;
+    }
+
+    .value,
+    .link {
+        word-break: break-word;
+    }
+
+    .checkbox {
+        width: auto;
+    }
+}
+
+/* ================= MOBILE DIALOG FIX (iPhone SE SAFE) ================= */
+
+@media screen and (max-width: 480px) {
+
+    c-dialog {
+        width: 100% !important;
+        max-width: 100vw !important;
+    }
+
+    c-dialog * {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .startup-form {
+        grid-template-columns: 1fr !important;
+        gap: 14px;
+        max-width: 100% !important;
+        padding: 0 12px;
+    }
+
+    .startup-form c-input-wrapper,
+    .startup-form c-textarea-wrapper,
+    .startup-form c-custom-select,
+    .startup-form c-multi-select-dropdown {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .startup-form > div {
+        min-width: 0;
+    }
+
+    c-dialog .dialog-body,
+    c-dialog .slds-modal__content {
+        max-height: 75vh;
+        overflow-y: auto;
+    }
+
+    .inline-boolean {
+        flex-wrap: wrap;
+    }
+
+    .value,
+    .link {
+        word-break: break-word;
+    }
+
+    /* Spinner overlay — always full screen on mobile */
+    .spinner-overlay {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        z-index: 99999 !important;
+        background: rgba(0, 0, 0, 0.15) !important;
+    }
+}

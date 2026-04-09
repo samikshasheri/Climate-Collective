@@ -1,0 +1,350 @@
+<template>
+    <!-- ================= PAGE HEADER ================= -->
+    <div class="page-header-container">
+        <h1 class="page-header-title">
+            <span class="page-header-line-primary">The Platform That</span>
+            <span class="page-header-line-secondary">Gives Everything</span>
+        </h1>
+        <p class="page-header-description">
+            Search and explore innovative mosambi service providers from industry leaders
+        </p>
+    </div>
+
+    <!-- ================= SEARCH BAR ================= -->
+    <div class="search-wrapper">
+        <div class="search-bar">
+            <span class="search-btn">
+                <svg viewBox="0 0 24 24" width="18" height="18">
+                    <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"></circle>
+                    <line x1="16.65" y1="16.65" x2="22" y2="22" stroke="currentColor" stroke-width="2"></line>
+                </svg>
+            </span>
+            <input
+                type="text"
+                class="custom-search-input"
+                placeholder="Search by service provider name..."
+                oninput={handleSearch}
+            />
+        </div>
+    </div>
+
+    <!-- ================= CARDS & FILTERS ================= -->
+    <div class="cards-and-filters">
+
+        <!-- -------- CARD GRID -------- -->
+        <div class="card-grid">
+            <template if:true={pagedProviders}>
+                <template for:each={pagedProviders} for:item="p">
+                    <div key={p.id} class="provider-card" data-id={p.id}>
+                        <div class="detailpage">
+                            <template if:true={p.coverphoto}>
+                                <img src={p.coverphoto} class="event-image clickable-image" alt="Service Provider Image"/>
+                            </template>
+                        </div>
+
+                        <!-- Card Content -->
+                        <div class="provider-card-content">
+                            <div class="provider-name-row">
+                                <div class="provider-title-block">
+                                    <p class="provider-name">{p.name}</p>
+                                </div>
+                                <template if:true={p.operatingRegion}>
+                                    <span class="provider-location-inline">
+                                        <svg
+                                            class="location-emoji-icon"
+                                            viewBox="0 0 64 64"
+                                            width="14"
+                                            height="14"
+                                            aria-hidden="true"
+                                        >
+                                            <!-- Pin body -->
+                                            <path
+                                                d="M32 2c-11.6 0-21 9.4-21 21 0 16.3 21 39 21 39s21-22.7 21-39C53 11.4 43.6 2 32 2z"
+                                                fill="#FF3B30"
+                                            />
+                                            <!-- Inner circle -->
+                                            <circle cx="32" cy="23" r="8" fill="#FFFFFF" />
+                                        </svg>
+                                        {p.operatingRegion}
+                                    </span>
+                                </template>
+                            </div>
+                            <p class="provider-company">{p.companyName}</p>
+
+                            <template if:true={p.customerRating}>
+                                <div class="provider-rating">
+                                    <template for:each={p.ratingStars} for:item="star">
+                                        <span key={star.id} class={star.class}>★</span>
+                                    </template>
+                                    <span class="rating-value">{p.customerRating}</span>
+                                </div>
+                            </template>
+
+                            <template if:false={p.customerRating}>
+                                <div class="provider-rating no-rating-wrapper">
+                                    <span class="no-rating-dot"></span>
+                                    <span class="rating-na">No Rating Provided Yet</span>
+                                </div>
+                            </template>
+
+                            <p class="provider-offering">
+                                <strong>Service Offering:</strong> {p.serviceOffering}
+                            </p>
+                            <template if:true={p.industryFocus}>
+                                <p class="provider-focus">
+                                    <strong>Focus Sector:</strong> {p.industryFocusDisplay}
+                                </p>
+                            </template>
+                            <div class="provider-details">
+                                <div>
+                                    <p>
+                                        <strong>Fee:</strong>{p.currencyIsoCode} {p.fee}
+                                        <!-- <lightning-formatted-number value={p.fee} format-style="currency"
+                                            currency-code={p.currencyIsoCode}>
+                                        </lightning-formatted-number> -->
+                                    </p>
+                                    <p>🕒 {p.durationDisplay}</p>
+                                </div>
+                            </div>
+
+                            <div class="button-group">
+                                <button
+                                    class="view-details-btn"
+                                    data-id={p.id}
+                                    onclick={handleViewDetails}
+                                >
+                                    View Details
+                                </button>
+                                <button
+                                    class="send-interest-btn"
+                                    data-id={p.id}
+                                    onclick={handleSendInterest}
+                                >
+                                    Send Interest
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </template>
+
+            <template if:true={noData}>
+                <p class="no-data">No Service Providers Found</p>
+            </template>
+        </div>
+
+        <!-- -------- FILTER SECTION -------- -->
+        <div class="filter-container">
+
+            <!-- Industry Filter -->
+            <div class="filter-block">
+                <div class={industryHeadingClass} onclick={toggleIndustryDropdown}>
+                    {industryHeadingText}
+                </div>
+
+                <div class="dropdown-list">
+                    <div class="dropdown-item" data-value="" onclick={handleIndustryFilter}>All Industries</div>
+                    <!-- <template for:each={industryOptions} for:item="opt">
+                        <div key={opt} class="dropdown-item" data-value={opt} onclick={handleIndustryFilter}>
+                            {opt}
+                        </div>
+                    </template> -->
+                    <template for:each={industryOptions} for:item="opt">
+                        <div key={opt.key} class="dropdown-item" data-value={opt.label} onclick={handleIndustryFilter}>
+                            {opt.label}
+                        </div>
+                    </template>
+                </div>
+            </div>
+
+            <!-- Fee Structure Filter -->
+            <div class="filter-block">
+                <div class={feeHeadingClass} onclick={toggleFeeDropdown}>
+                    {feeHeadingText}
+                </div>
+
+                <div class="dropdown-list">
+                    <div class="dropdown-item" data-value="" onclick={handleFeeFilter}>All Fee Structures</div>
+                    <template for:each={feeOptions} for:item="opt">
+                        <div key={opt} class="dropdown-item" data-value={opt} onclick={handleFeeFilter}>
+                            {opt}
+                        </div>
+                    </template>
+                </div>
+            </div>
+
+            <!-- Clear Filters Button -->
+            <div class="clear-filters">
+                <button class="btn-clear" onclick={clearFilters}>Clear Filters</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ================= PAGINATION ================= -->
+    <template if:true={totalPages}>
+        <div class="pagination">
+            <button class="page-btn" onclick={prevPage} disabled={isPrevDisabled}>Previous</button>
+            <span class="page-number">Page {currentPage} of {totalPages}</span>
+            <button class="page-btn" onclick={nextPage} disabled={isNextDisabled}>Next</button>
+        </div>
+    </template>
+
+    <!-- ================= SEND INTEREST MODAL ================= -->
+    <template if:true={isModalOpen}>
+        <section class="modal-backdrop">
+            <div class="interest-modal">
+                <div class="modal-header">
+                    <h2 class="modal-title">Send Your Interest</h2>
+                    <button class="modal-close" onclick={closeModal}>✕</button>
+                </div>
+
+                <div class="modal-body">
+                    <template if:true={isGuest}>
+                        <div class="guest-fields-grid">
+                            <label class="modal-label">
+                        <span class="label-text">First Name <span class="required">*</span>
+                    </span>
+                    
+                                    <input 
+                                        type="text" 
+                                        value={interestFirstName} 
+                                        oninput={onFirstNameChange}
+                                        onblur={validateFirstName}
+                                        class={firstNameInputClass}
+                                    />
+                                    <template if:true={firstNameError}>
+                                        <span class="error-message">{firstNameError}</span>
+                                    </template>
+                                </label>
+
+                            <label class="modal-label">
+                                    <span class="label-text">
+                                        Last Name<span class="required">*</span>
+                                    </span>
+                                    <input 
+                                        type="text" 
+                                        value={interestLastName} 
+                                        oninput={onLastNameChange}
+                                        onblur={validateLastName}
+                                        class={lastNameInputClass}
+                                    />
+                                    <template if:true={lastNameError}>
+                                        <span class="error-message">{lastNameError}</span>
+                                    </template>
+                                </label>
+
+                            <label class="modal-label">
+                                    <span class="label-text">
+                                    Email<span class="required">*</span>
+                                    </span>
+                                    <input 
+                                        type="email" 
+                                        value={interestEmail} 
+                                        oninput={onEmailChange}
+                                        onblur={validateEmail}
+                                        class={emailInputClass}
+                                    />
+                                    <template if:true={emailError}>
+                                        <span class="error-message">{emailError}</span>
+                                    </template>
+                                </label>
+
+                            <label class="modal-label">
+                                    <span class="label-text">
+                                    Phone<span class="required">*</span>
+                                    </span>
+                                    <input 
+                                        type="tel" 
+                                        value={interestPhone} 
+                                        oninput={onPhoneChange}
+                                        onblur={validatePhone}
+                                        class={phoneInputClass}
+                                    />
+                                    <template if:true={phoneError}>
+                                        <span class="error-message">{phoneError}</span>
+                                    </template>
+                                </label>
+
+                            <label class="modal-label full-width">
+                                    <span class="label-text">
+                                    Company<span class="required">*</span>
+                                    </span>
+                                    <input 
+                                        type="text" 
+                                        value={interestCompany} 
+                                        oninput={onCompanyChange}
+                                        onblur={validateCompany}
+                                        class={companyInputClass}
+                                    />
+                                    <template if:true={companyError}>
+                                        <span class="error-message">{companyError}</span>
+                                    </template>
+                                </label>
+
+                            <label class="modal-label full-width">
+                                    <span class="label-text">
+                                    Message<span class="required">*</span>
+                                    </span>
+                                    <textarea 
+                                        rows="6" 
+                                        value={interestMessage} 
+                                        oninput={onInterestChange}
+                                        onblur={validateMessage}
+                                        class={messageInputClass}
+                                    ></textarea>
+                                    <template if:true={messageError}>
+                                        <span class="error-message">{messageError}</span>
+                                    </template>
+                                </label>
+                        </div>
+                    </template>
+
+                    <template if:false={isGuest}>
+                        <label class="modal-label full-width">
+                                  <span class="label-text">
+                                    Message<span class="required">*</span>
+                                    </span>
+                                <textarea 
+                                    rows="6" 
+                                    value={interestMessage} 
+                                    oninput={onInterestChange} 
+                                    onblur={validateMessage}
+                                    class={messageInputClass}
+                                ></textarea>
+                                <template if:true={messageError}>
+                                    <span class="error-message">{messageError}</span>
+                                </template>
+                            </label>
+                    </template>
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn cancel" onclick={closeModal}>Cancel</button>
+                    <button class="btn submit" onclick={submitInterest}>Submit</button>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <!-- ================= GUEST REGISTRATION MODAL ================= -->
+    <template if:true={showGuestModal}>
+        <div class="modal-overlay" onclick={closeGuestModal}>
+            <div class="modal-container" onclick={stopModalClick}>
+                <button class="modal-close" onclick={closeGuestModal}>×</button>
+
+                <div class="modal-content">
+                    <div class="modal-icon">🔒</div>
+                    <h2 class="modal-title">Registration Required</h2>
+                    <p class="modal-message">
+                        Please register or log in to view service provider details.
+                    </p>
+                    <div class="modal-actions">
+                        <button class="modal-btn modal-btn-primary" onclick={goToRegister}>Register Now</button>
+                        <button class="modal-btn modal-btn-secondary" onclick={goToLogin}>Log In</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+</template>

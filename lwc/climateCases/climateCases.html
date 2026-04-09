@@ -1,0 +1,172 @@
+<template>
+ <!-- Loading -->
+    <template if:true={isLoading}>
+        <lightning-spinner alternative-text="Loading..." size="medium">
+        </lightning-spinner>
+    </template>
+
+    <!-- Main content -->
+    <template if:false={isLoading}>
+        <template if:false={sessionExpired}>
+            <div class="container">
+                <!-- Header -->
+                <div class="header">
+
+                    <template if:true={showBackButton}>
+                        <div class="back-btn">
+                            <lightning-button variant="base" label="← Back to Profile" onclick={handleBackClick}>
+                            </lightning-button>
+                        </div>
+                    </template>
+
+                    <div class="header-left">
+                        <h1 class="title">MY TICKETS</h1>
+                    </div>
+                    <div class="header-right">
+                        <!-- Search bar -->
+                        <lightning-input type="search" placeholder="Search cases..." onchange={handleSearch}
+                            class="search-bar">
+                        </lightning-input>
+                    </div>
+                </div>
+
+                <!-- Tabs -->
+                <div class="tabs">
+                    <template for:each={tabs} for:item="tab">
+                        <div key={tab.value} class={tab.className} data-value={tab.value} onclick={handleFilterChange}>
+                            <span>{tab.label}</span>
+                            <span class="tab-count">{tab.count}</span>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- Main Layout -->
+                <div class="main-layout">
+                    <!-- Left Panel -->
+                    <div class="left-panel">
+                        <div class="case-list">
+                            <!-- Show cases if available -->
+                            <template if:true={hasCases}>
+                                <template for:each={filteredCases} for:item="caseRec">
+                                    <div key={caseRec.Id} data-id={caseRec.Id} class={caseRec.cardClass}
+                                        onclick={handleSelectCase}>
+                                        <div class="case-top">
+                                            <span class="case-number">CS-{caseRec.CaseNumber}</span>
+                                            <span class={caseRec.statusClass}>{caseRec.Status}</span>
+                                        </div>
+                                        <div class="case-title">{caseRec.Subject}</div>
+                                        <div class="case-date">
+                                            Created:
+                                            <lightning-formatted-date-time value={caseRec.CreatedDate} day="2-digit"
+                                                month="short" year="numeric" time-zone="UTC">
+                                            </lightning-formatted-date-time>
+                                        </div>
+                                    </div>
+                                </template>
+                            </template>
+
+                            <!-- Show "No cases" if none -->
+                            <template if:false={hasCases}>
+                                <div class="no-cases">No cases</div>
+                            </template>
+                        </div>
+                    </div>
+
+                    <!-- Right Panel -->
+                    <div class="right-panel">
+                        <template if:true={selectedCase}>
+                            <!-- Header Section -->
+                            <div class="detail-header">
+                                <div class="case-number-line">
+                                    <span class="case-number-label">Case Number</span>
+                                    <span class="case-number-value">CS-{selectedCase.CaseNumber}</span>
+                                </div>
+                                <h2 class="case-title1">{selectedCase.Subject}</h2>
+                            </div>
+
+                            <!-- Info Grid -->
+                            <div class="detail-grid">
+                                <div class="info-box">
+                                    <label>Status:</label>
+                                    <span class={selectedCase.statusClass}>{selectedCase.Status}</span>
+                                </div>
+                                <div class="info-card info-row">
+                                    <label>Type:</label>
+                                    <span>{selectedCase.Type}</span>
+                                </div>
+                                <div class="info-card info-row">
+                                    <label>Created Date:</label>
+                                    <lightning-formatted-date-time value={selectedCase.CreatedDate} day="2-digit"
+                                        month="short" year="numeric" time-zone="UTC">
+                                    </lightning-formatted-date-time>
+                                </div>
+                                <div class="info-card info-row">
+                                    <label>Last Modified Date:</label>
+                                    <lightning-formatted-date-time value={selectedCase.LastModifiedDate} day="2-digit"
+                                        month="short" year="numeric" time-zone="UTC">
+                                    </lightning-formatted-date-time>
+                                </div>
+                            </div>
+
+                            <!-- Description Section -->
+                            <div class="detail-section">
+                                <h3>Description</h3>
+                                <p>{selectedCase.Description}</p>
+                            </div>
+                            <!-- Add Comment Composer -->
+                            <div class="comment-composer">
+                                <h3 class="composer-title">Add Comment</h3>
+
+                                <lightning-input-rich-text value={newCommentBody} onchange={handleCommentChange}
+                                    placeholder="Write your comment..." formats={allowedFormats} class="comment-editor">
+                                </lightning-input-rich-text>
+
+                                <div class="composer-actions">
+                                    <lightning-button label="Post Comment" variant="brand" onclick={handlePostComment}
+                                        disabled={isPostingComment}>
+                                    </lightning-button>
+
+                                    <template if:true={isPostingComment}>
+                                        <lightning-spinner alternative-text="Posting..."
+                                            size="small"></lightning-spinner>
+                                    </template>
+                                </div>
+                            </div>
+                            <!-- Internal Comments -->
+                            <div class="detail-section">
+                                <h3>Comments</h3>
+                                <div class="internal-comments-container">
+                                    <template if:true={internalComments.length}>
+                                        <template for:each={internalComments} for:item="comment">
+                                            <div key={comment.Id} class="internal-comment">
+                                                <div class="comment-meta">
+                                                    <span class="comment-author">{comment.CreatedBy.Name}</span>
+                                                    <lightning-formatted-date-time value={comment.CreatedDate}
+                                                        day="2-digit" month="short" year="numeric">
+                                                    </lightning-formatted-date-time>
+                                                </div>
+                                                <p class="comment-body">{comment.CommentBody}</p>
+                                            </div>
+                                        </template>
+                                    </template>
+
+                                    <template if:false={internalComments.length}>
+                                        <p class="no-comments">No comments from support team</p>
+                                    </template>
+                                </div>
+                            </div>
+                        </template>
+
+                        <!-- Show if no case selected -->
+                        <template if:false={selectedCase}>
+                            <div class="no-selection">No Case is selected</div>
+                        </template>
+
+
+                    </div>
+                </div>
+            </div>
+        </template>
+    </template>
+
+</template>

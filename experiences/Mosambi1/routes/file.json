@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "fd84ad04-6868-44ed-9df9-7189db439a3b",
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "configurationTags" : [ ],
+  "devName" : "file__c",
+  "id" : "537c8b2b-223e-42fa-af0a-a8f7d8ba1250",
+  "label" : "file",
+  "pageAccess" : "UseParent",
+  "routeType" : "custom-file",
+  "type" : "route",
+  "urlPrefix" : "file"
+}

@@ -1,0 +1,205 @@
+<template>
+    <c-dialog lwc:ref='collaborationModal' width="eventScreen" is-open={isModelOpen}
+        close-on-overlay-click={isModelOpen} show-close-button={isModelOpen} onclose={closeDialog}>
+        <c-dialog-header>
+            <c-dialog-title>{modalTitle}</c-dialog-title>
+        </c-dialog-header>
+
+        <div class="grid-view">
+
+            <!-- Program Name -->
+            <div class="form-row">
+                <c-label-wrapper>Program Name <span class="required">*</span></c-label-wrapper>
+                <c-input-wrapper type="text" name="programName" value={formData.programName}
+                    onchange={handleInputChange}>
+                </c-input-wrapper>
+            </div>
+            <!-- Program Type -->
+            <div class="form-row">
+                <c-label-wrapper variant='bold'>Program Type <span class="required">*</span></c-label-wrapper>
+                <c-multi-select-dropdown dropdown-btn-variant='dropdown-programs' optionbtn='option-btn-programs'
+                    name="programType" options={programTypeOptionsFormatted} value={formData.programType}
+                    placeholder="Select Program Type" onselect={handleMultiSelectChange}>
+                </c-multi-select-dropdown>
+
+                <template if:true={showOtherProgramType}>
+                    <c-label-wrapper>Other Program Type <span class="required">*</span></c-label-wrapper>
+                    <c-input-wrapper type="text" name="otherProgramType" value={formData.otherProgramType}
+                        placeholder="Enter other program type" onchange={handleInputChange}>
+                    </c-input-wrapper>
+                </template>
+            </div>
+
+            <!-- Description of Program -->
+            <div class="form-row full">
+                <c-label-wrapper>Description of Program <span class="required">*</span></c-label-wrapper>
+                <c-textarea-wrapper name="description" value={formData.description} onchange={handleInputChange}
+                    placeholder="Provide a detailed description of the program">
+                </c-textarea-wrapper>
+            </div>
+
+            <!-- Program Logo -->
+            <div class="form-row">
+                <c-label-wrapper>Program Logo</c-label-wrapper>
+                <c-input-wrapper type="file" accept=".jpg,.jpeg,.png" name="logo" onchange={handleFileChange}>
+                </c-input-wrapper>
+            </div>
+
+            <!-- Program Brochure -->
+            <div class="form-row">
+                <c-label-wrapper>Program Brochure</c-label-wrapper>
+                <c-input-wrapper type="file" accept=".pdf,.docx,.xlsx,.xls,.ppt,.pptx" name="brochure"
+                    onchange={handleFileChange}>
+                </c-input-wrapper>
+            </div>
+
+            <!-- Application Template -->
+            <div class="form-row">
+                <c-label-wrapper>Application Template</c-label-wrapper>
+                <c-input-wrapper type="file" accept=".pdf,.docx,.xlsx,.xls,.ppt,.pptx" name="application"
+                    onchange={handleFileChange}>
+                </c-input-wrapper>
+            </div>
+
+            <!-- Objectives of Program -->
+            <div class="form-row full">
+                <c-label-wrapper>Objectives of Program</c-label-wrapper>
+                <c-textarea-wrapper name="objectives" value={formData.objectives} onchange={handleInputChange}
+                    placeholder="List the main objectives">
+                </c-textarea-wrapper>
+            </div>
+
+            <!-- Scope of Work -->
+            <div class="form-row full">
+                <c-label-wrapper>Scope of Work</c-label-wrapper>
+                <c-textarea-wrapper name="scopeOfWork" value={formData.scopeOfWork} onchange={handleInputChange}
+                    placeholder="Define the scope of work">
+                </c-textarea-wrapper>
+            </div>
+
+            <!-- Eligible Partner Types -->
+            <div class="form-row">
+                <c-label-wrapper>Eligible Partner Types <span class="required">*</span></c-label-wrapper>
+                <c-custom-select name="eligiblePartnerTypes" value={formData.eligiblePartnerTypes}
+                    onselect={handleSelectChange} options={eligiblePartnerOptionsFormatted}>
+                </c-custom-select>
+            </div>
+
+            <!-- Expertise Needed -->
+            <div class="form-row">
+                <c-label-wrapper>Expertise Needed</c-label-wrapper>
+                <c-textarea-wrapper name="expertiseNeeded" value={formData.expertiseNeeded} onchange={handleInputChange}
+                    placeholder="Specify required expertise">
+                </c-textarea-wrapper>
+            </div>
+
+            <!-- Geographic Scope -->
+            <div class="form-row full">
+                <c-label-wrapper>Geographic Scope <span class="required">*</span></c-label-wrapper>
+                <c-input-wrapper type="text" name="street" placeholder="Street" value={formData.street}
+                    onchange={handleInputChange}>
+                </c-input-wrapper>
+
+                <c-input-wrapper type="text" name="city" placeholder="City" value={formData.city}
+                    onchange={handleInputChange}>
+                </c-input-wrapper>
+
+                <c-input-wrapper type="text" name="postalCode" placeholder="Postal Code" value={formData.postalCode}
+                    onchange={handleInputChange}>
+                </c-input-wrapper>
+
+                <!-- Country -->
+                <c-custom-select options={countryOptions} name="geoCountry" value={formData.geoCountry}
+                    onselect={handleCountryChange}>
+                </c-custom-select>
+
+                <!-- State -->
+                <c-custom-select options={stateOptions} name="geoState" value={formData.geoState}
+                    onselect={handleStateChange} disabled={isStateDisabled}>
+                </c-custom-select>
+            </div>
+
+            <!-- Prerequisites -->
+            <div class="form-row full">
+                <c-label-wrapper>Prerequisites <span class="required">*</span></c-label-wrapper>
+                <c-textarea-wrapper name="prerequisites" value={formData.prerequisites} onchange={handleInputChange}
+                    placeholder="List all prerequisites">
+                </c-textarea-wrapper>
+            </div>
+
+            <!-- Collaboration Type -->
+            <div class="form-row">
+                <c-label-wrapper variant='bold'>Collaboration Type <span class="required">*</span></c-label-wrapper>
+
+                <c-multi-select-dropdown dropdown-btn-variant='dropdown-programs' optionbtn='option-btn-programs'
+                    name="collaborationType" options={CollaborationOptionsFormatted} value={formData.collaborationType}
+                    placeholder="Select Collaboration Type" onselect={handleMultiSelectChange}>
+                </c-multi-select-dropdown>
+
+                <template if:true={showOtherCollaborationType}>
+                    <c-label-wrapper>Other Collaboration Type <span class="required">*</span></c-label-wrapper>
+                    <c-input-wrapper type="text" name="otherCollaborationType" value={formData.otherCollaborationType}
+                        placeholder="Enter other collaboration type" onchange={handleInputChange}>
+                    </c-input-wrapper>
+                </template>
+
+            </div>
+
+            <!-- Primary Contact Person -->
+            <div class="form-row">
+                <c-label-wrapper>Primary Contact Person <span class="required">*</span></c-label-wrapper>
+                <c-input-wrapper type="text" name="contactPerson" value={formData.contactPerson}
+                    onchange={handleInputChange} placeholder="Enter contact name">
+                </c-input-wrapper>
+            </div>
+
+            <!-- Designation -->
+            <div class="form-row">
+                <c-label-wrapper>Designation <span class="required">*</span></c-label-wrapper>
+                <c-input-wrapper type="text" name="designation" value={formData.designation}
+                    onchange={handleInputChange} placeholder="Enter designation">
+                </c-input-wrapper>
+            </div>
+
+            <!-- Email ID -->
+            <div class="form-row">
+                <c-label-wrapper>Email ID <span class="required">*</span></c-label-wrapper>
+                <c-input-wrapper type="email" name="email" placeholder="contact@example.com" value={formData.email}
+                    onchange={handleInputChange}>
+                </c-input-wrapper>
+            </div>
+
+            <!-- LinkedIn Profile -->
+            <div class="form-row">
+                <c-label-wrapper>LinkedIn Profile <span class="required">*</span></c-label-wrapper>
+                <c-input-wrapper type="url" name="linkedin" placeholder="https://linkedin.com/in/username"
+                    value={formData.linkedin} onchange={handleInputChange}>
+                </c-input-wrapper>
+            </div>
+
+            <!-- Phone Number -->
+            <div class="form-row">
+                <c-label-wrapper>Phone Number</c-label-wrapper>
+                <c-input-wrapper type="tel" name="phone" placeholder="+1 (555) 000-0000" value={formData.phone}
+                    onchange={handleInputChange}>
+                </c-input-wrapper>
+            </div>
+
+            <!-- Social Media Links -->
+            <div class="form-row full">
+                <c-label-wrapper>Social Media Links</c-label-wrapper>
+                <c-textarea-wrapper name="socialMedia" value={formData.socialMedia} onchange={handleInputChange}
+                    placeholder="Enter social media links (Twitter, Facebook, Instagram, etc.)">
+                </c-textarea-wrapper>
+            </div>
+
+        </div>
+
+        <c-dialog-footer>
+            <!-- <div class="button-row"> -->
+                <c-button-wrapper variant="outline" onclick={cancel}>Cancel</c-button-wrapper>
+                <c-button-wrapper onclick={createCollaboration}>{submitButtonLabel}</c-button-wrapper>
+            <!-- </div> -->
+        </c-dialog-footer>
+    </c-dialog>
+</template>

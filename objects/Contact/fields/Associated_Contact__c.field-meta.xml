@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Associated_Contact__c</fullName>
+    <description>Select your membership type to define your level of access and privileges.</description>
+    <inlineHelpText>Select your membership type to define your level of access.</inlineHelpText>
+    <label>Associated Contact</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Community_Identity__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetName>Associated_Contact</valueSetName>
+        <valueSettings>
+            <controllingFieldValue>Startup</controllingFieldValue>
+            <valueName>Founder</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Individuals</controllingFieldValue>
+            <valueName>Aspiring Entrepreneur</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Foundation</controllingFieldValue>
+            <valueName>Representative of Foundation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Investor</controllingFieldValue>
+            <valueName>Representative of Investment Company</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Government Agency</controllingFieldValue>
+            <valueName>Representative of Government Agency</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Corporate</controllingFieldValue>
+            <valueName>Representative of Corporate Company</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Service Providers</controllingFieldValue>
+            <valueName>Service Provider</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>ESO</controllingFieldValue>
+            <valueName>NGO</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

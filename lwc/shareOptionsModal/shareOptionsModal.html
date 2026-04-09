@@ -1,0 +1,70 @@
+<template>
+    <!-- Trigger button: reuse your site standard button -->
+    <c-button-wrapper onclick={openDialog} variant={buttonVariant}>
+        {buttonLabel}
+    </c-button-wrapper>
+
+    <!-- Modal -->
+    <template if:true={isOpen}>
+        <c-dialog is-open={isOpen} show-close-button={isOpen} close-on-overlay-click={isOpen} onclose={closeDialog}>
+            <!-- <section class="backdrop" onclick={closeOnBackdrop}>
+            <div class="modal" onclick={stopPropagation} role="dialog" aria-modal="true"> -->
+            <!-- Header -->
+            <!-- <div class="modal-header">
+                    <h2 class="title">Share this profile</h2>
+                    <button class="close-btn" onclick={close} title="Close" aria-label="Close">
+                        ✕
+                    </button>
+                </div>
+
+                <div class="divider"></div> -->
+            <c-dialog-header>
+                <c-dialog-title>Share Your profile</c-dialog-title>
+            </c-dialog-header>
+
+
+            <!-- Preview / message box -->
+            <div class="preview-box">
+                <div class="preview-text">
+                    <slot name="preview">
+                        {previewText}
+                    </slot>
+                </div>
+            </div>
+
+            <!-- Share icons row -->
+            <div class="share-row">
+                <button class="share-item" onclick={copyLink} title="Copy link">
+                    <span class="circle">🔗</span>
+                    <span class="label">Copy link</span>
+                </button>
+
+                <!-- <button class="share-item" onclick={shareX} title="X">
+                        <span class="circle">X</span>
+                        <span class="label">X</span>
+                    </button>
+
+                    <button class="share-item" onclick={shareLinkedIn} title="LinkedIn">
+                        <span class="circle">in</span>
+                        <span class="label">LinkedIn</span>
+                    </button>
+
+                    <button class="share-item" onclick={shareReddit} title="Reddit">
+                        <span class="circle">👽</span>
+                        <span class="label">Reddit</span>
+                    </button> -->
+
+                <!-- Optional -->
+                <!-- <button class="share-item" onclick={shareEmail} title="Email">
+                        <span class="circle">✉️</span>
+                        <span class="label">Email</span>
+                    </button> -->
+            </div>
+            <template if:true={copied}>
+                <div class="copied-message">{copiedMessage}</div>
+            </template>
+            <!-- </div>
+        </section> -->
+        </c-dialog>
+    </template>
+</template>

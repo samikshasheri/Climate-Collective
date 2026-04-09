@@ -1,0 +1,659 @@
+/* ============================================
+   MOSAMBI BRANDED CSS (COLOR-GUIDE COMPLIANT)
+   - Uses palette from brand book
+   - LWC-safe (no :root, no @import)
+   ============================================ */
+
+:host {
+  display: block;
+  font-family: 'Montserrat';
+
+  /* Brand colors from guide */
+  --mosambi-green-light: #B2DB0D;  
+  --mosambi-green-dark:  #CCC50A;  
+  --mosambi-accent:      #16464C; 
+  --mosambi-gradient:    linear-gradient(135deg, #B2DB0D, #16464C);
+
+  /* Neutral UI tokens */
+  --bg-page:    #F8FAF9;
+  --bg-panel:   #FFFFFF;
+  --border-soft:#E5E7EB;
+  --shadow-soft:0 2px 5px rgba(15,42,44,0.06);
+  --shadow-card:0 4px 12px rgba(15,42,44,0.08);
+  --radius-md:  10px;
+  --radius-lg:  18px;
+
+  --text-main:  #0F2A2C;
+  --text-muted: rgba(15,42,44,0.7);
+}
+/* comment Wrapper */
+
+
+.comment-composer {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid #e5e5e5;
+}
+
+.composer-actions {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+    justify-content: end;
+    align-items: center;
+    padding: 10px 1px;
+}
+
+.composer-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f2a2c;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    cursor: default;
+}
+/* =============================
+   PAGE WRAPPER
+   ============================= */
+.container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 1.5rem 1.75rem;
+  background-color: var(--bg-page);
+  box-sizing: border-box;
+}
+
+/* =============================
+   HEADER + BACK LINK
+   ============================= */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg-panel);
+  border-radius: var(--radius-lg);
+  padding: 0.8rem 1.2rem;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--border-soft);
+  margin-bottom: 0.75rem;
+}
+
+.header-left h1 {
+  margin: 0;
+  font-size: 48px;
+  font-weight: 800;
+  color: var(--mosambi-accent);
+  letter-spacing: 1px;
+  cursor: default;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Back to profile */
+.back-link-container {
+  margin-bottom: 0.5rem;
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--mosambi-accent);
+  cursor: pointer;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+.back-link:hover {
+  color: var(--mosambi-green-light);
+  transform: translateX(-3px);
+}
+
+/* =============================
+   SEARCH
+   ============================= */
+.search-bar input {
+  background: var(--bg-panel) !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--border-soft) !important;
+  height: 40px !important;
+  padding-left: 2.3rem !important;
+  font-size: 0.9rem !important;
+  box-shadow: none !important;
+  color: var(--text-main);
+}
+.search-bar input:focus {
+  outline: none !important;
+  box-shadow: 0 0 0 2px rgba(178,219,13,0.45) !important;
+  background-color: var(--bg-panel) !important;
+}
+
+/* =============================
+   TABS (All / Active / At Risk...)
+   ============================= */
+.tabs {
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.4rem 0;
+  background: transparent;
+  margin-bottom: 0.6rem;
+}
+
+.tab {
+  padding: 0.35rem 0.95rem;
+  background: var(--bg-panel);
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--text-main);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.tab:hover {
+  transform: translateY(-1px);
+  background: rgba(178,219,13,0.12);
+  color: var(--mosambi-accent);
+}
+
+.tab.active {
+  background: var(--mosambi-accent);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(15,42,44,0.18);
+  border-color: var(--mosambi-accent);
+}
+
+/* Tab count chip */
+.tab .tab-count {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* inactive */
+.tab:not(.active) .tab-count {
+  background: #FFFFFF;
+  color: var(--mosambi-accent);
+  border: 1px solid var(--border-soft);
+}
+
+/* active */
+.tab.active .tab-count {
+  background: rgba(255,255,255,0.18);
+  color: #FFFFFF;
+  border: none;
+}
+
+/* =============================
+   MAIN LAYOUT
+   ============================= */
+.main-layout {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 0.6rem;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* =============================
+   LEFT PANEL (LIST)
+   ============================= */
+.left-panel {
+  background: transparent;
+  padding: 0;
+  box-shadow: none;
+  border: none;
+  min-width: 320px;
+  max-width: 380px;
+}
+
+.case-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  overflow-y: auto;
+  max-height: 600px;
+  padding-right: 6px;
+}
+
+/* Case card base */
+.case-card {
+  background: var(--bg-panel);
+  border-radius: 16px;
+  padding: 0.85rem 0.9rem;
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+  color: var(--text-main);
+}
+
+/* hover */
+.case-card:hover {
+  transform: translateY(-2px);
+  background: rgba(178,219,13,0.08);
+  box-shadow: var(--shadow-card);
+}
+
+/* selected */
+.case-card.selected,
+.case-card.slds-is-selected,
+.case-card[aria-selected="true"] {
+  background: var(--mosambi-accent) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 10px 24px rgba(15,42,44,0.35) !important;
+  border-color: var(--mosambi-green-light) !important;
+}
+
+/* ensure text inside selected is white */
+.case-card.selected .case-title,
+.case-card.selected .case-description,
+.case-card.selected .case-number,
+.case-card.selected .case-date,
+.case-card.selected .badge {
+  color: #FFFFFF !important;
+}
+
+/* Inner typography */
+.case-top {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+}
+.case-number {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--mosambi-accent);
+}
+.case-title {
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  font-size: 13px;
+}
+.case-description {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.case-date {
+  font-size: 13px;
+  color: rgba(15,42,44,0.55);
+}
+.case-card.selected .case-description,
+.case-card.selected .case-date {
+  color: rgba(255,255,255,0.9) !important;
+}
+
+/* Priority/status badges (functional colors) */
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(15, 42, 44, 0.65);
+}
+
+/* You can keep traffic-light colors for clarity */
+.badge-priority-high {
+  background: #FEE2E2;
+  color: #B91C1C;
+}
+.badge-priority-medium {
+  background: #FEF3C7;
+  color: #B45309;
+}
+.badge-priority-low {
+  background: #DCFCE7;
+  color: #166534;
+}
+
+
+/* when selected, badges become subtle pills */
+.case-card.selected .badge {
+  background: rgba(255,255,255,0.18) !important;
+  color: #FFFFFF !important;
+}
+
+/* =============================
+   RIGHT PANEL (DETAIL)
+   ============================= */
+.right-panel {
+  background: var(--bg-panel);
+  border-radius: 22px;
+  box-shadow: var(--shadow-card);
+  padding: 1.6rem 1.7rem;
+  border: 1px solid var(--border-soft);
+  overflow-y: auto;
+}
+
+/* detail header */
+.detail-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.5rem;
+  cursor: default;
+}
+.case-number-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #16464c;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.case-number-value {
+  display: inline-block;
+  background: var(--mosambi-accent);
+  color: #FFFFFF;
+  padding: 0.22rem 0.7rem;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.55px;
+}
+.case-title1 {
+  font-size: 18px;
+  font-weight: 800;
+  margin: 0;
+  color: var(--mosambi-accent);
+}
+
+/* info grid */
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+  cursor: default;
+}
+.info-box,
+.info-card {
+  background: var(--bg-panel);
+
+  border-radius: 14px;
+  padding: 0.85rem 0.95rem;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--border-soft);
+}
+.info-box label,
+.info-card label {
+  font-size: 14px;
+  font-weight: 700;
+  color: rgba(15,42,44,0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.info-card span {
+  margin-left: 0.2rem;
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: rgba(15,42,44,0.65);
+}
+
+/* description / comments */
+.detail-section {
+  background: #F9FAFB;
+  border-radius: 16px;
+  padding: 1rem;
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 1rem;
+  margin-top: 10px;
+  cursor: default;
+}
+.detail-section h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #0f2a2c;
+  letter-spacing: 0.6px;
+}
+.detail-section p {
+  margin: 0;
+  font-size: 14px;
+  color: rgba(15,42,44,0.65);
+  line-height: 1.5;
+}
+
+.badge-status-new {
+  background: rgb(156 205 209 / 65%);      
+  color: #16464C;           
+  border: 1px solid #B5D3EB;
+}
+
+/* Actively being worked on */
+.badge-status-working,
+.badge-status-in-progress {
+  background: #E7F7D8;      
+  color: #3B6E22;
+  border: 1px solid #C9E3B7;
+}
+
+/* Escalated – more urgent, but softer than priority HIGH */
+.badge-status-escalated {
+  background: #FDE1DF;      
+  color: #B3261E;
+  border: 1px solid #F6B9B3;
+}
+
+/* Waiting / On Hold states */
+.badge-status-on-hold,
+.badge-status-waiting,
+.badge-status-response-received {
+  background: #FFF6D1;    
+  color: #806B00;
+  border: 1px solid #E8DEAB;
+}
+
+/* Closed / Merged – neutral grey */
+.badge-status-closed,
+.badge-status-merged {
+  background: #F1F3F4;
+  color: #555555;
+  border: 1px solid #DDDDDD;
+}
+
+/* =============================
+   NO SELECTION
+   ============================= */
+.no-selection,
+.no-cases {
+  text-align: center;
+  color: var(--text-muted);
+  font-style: italic;
+  padding: 2rem 0;
+}
+
+/* =============================
+   RESPONSIVE
+   ============================= */
+@media (max-width: 900px) {
+  .main-layout {
+    grid-template-columns: 1fr !important;
+    gap: 0.8rem;
+  }
+  .left-panel {
+    max-width: none;
+    min-width: 0;
+  }
+  .case-list {
+    max-height: none;
+  }
+}
+
+/* =========================================
+   APPLY GRADIENT TO ACTIVE TAB & TITLE
+   ========================================= */
+
+/* Active / Selected Tab with gradient */
+.tab.active {
+  background: linear-gradient(135deg, #B2DB0D, #16464C) !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  box-shadow: 0 6px 18px rgba(22,70,76,0.2) !important;
+}
+
+.tab.active .tab-count {
+  background: rgba(255,255,255,0.25) !important;
+  color: white !important;
+}
+
+/* Gradient Title: MY TICKETS */
+.header-left h1,
+.page-title,
+.my-tickets-title {
+  background: linear-gradient(135deg, #B2DB0D, #16464C);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+}
+
+.info-card lightning-formatted-date-time {
+  font-weight: 400 !important;
+  font-size: 0.92rem;
+  color: rgba(15,42,44,0.65);
+}
+
+.info-box label,
+.info-card label {
+  font-size: 14px;
+  font-weight: 700;  
+  color: #0f2a2c;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+@media (max-width: 586px) {
+  .main-layout{
+        flex: 0 !important;
+    }
+    .tabs{
+        flex-wrap: wrap !important;
+    }
+    .container {
+      padding: 3px 3px !important;
+    }
+    .header {
+      flex-direction: column;
+    }
+   
+    .header-left h1 {
+       font-size: 30px;
+    }
+}
+@media (max-width: 900px) {
+  .main-layout{
+        flex: 0 !important;
+    }
+}
+
+@media (min-width:587px) and (max-width:768px) {
+  .header-left h1 {
+    font-size: 36px;
+  }
+}
+.case-number-line {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem; 
+}
+.info-card lightning-formatted-date-time {
+  font-size: 0.92rem;
+  color: rgba(15,42,44,0.65);
+  font-weight: 400;
+}
+.info-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem; 
+}
+/* Horizontal label + value */
+.status-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;   
+}
+
+/* Remove default label spacing */
+.status-row label {
+  margin-bottom: 0;
+}
+
+/* Optional: tighten badge vertically */
+.status-row .badge {
+  line-height: 1.2;
+}
+.info-box {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;   
+}
+
+.info-box label {
+  margin-bottom: 0;
+}
+.internal-comment {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.internal-comment:last-child {
+  border-bottom: none;
+}
+
+.comment-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem; 
+  font-size: 0.75rem;
+  color: rgba(15,42,44,0.6);
+  margin-bottom: 0.35rem;
+}
+
+.comment-author {
+  font-weight: 700;
+  color: var(--mosambi-accent);
+}
+
+.comment-body {
+  font-size: 0.9rem;
+  color: rgba(15,42,44,0.75);
+  line-height: 1.5;
+}
+
+.no-comments {
+  font-style: italic;
+  color: var(--text-muted);
+}
+/* Scrollable Internal Comments */
+.internal-comments-container {
+  max-height: 120px;        
+  overflow-y: auto;
+  padding-right: 6px;      
+}
+.internal-comments-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.internal-comments-container::-webkit-scrollbar-thumb {
+  background: rgba(15,42,44,0.25);
+  border-radius: 6px;
+}
+
+.internal-comments-container::-webkit-scrollbar-track {
+  background: transparent;
+}

@@ -1,0 +1,13 @@
+@import "c/cssUtility";
+
+:host {
+    position: relative;
+}
+
+.otherPickValue {
+    color: #706E6B;
+}
+
+.otherPickValue span {
+    font-weight: 600;
+}

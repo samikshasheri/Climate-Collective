@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Beneficiary_Type__c</fullName>
+    <label>Beneficiary  Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Entrepreneurs</fullName>
+                <default>false</default>
+                <label>Entrepreneurs</label>
+            </value>
+            <value>
+                <fullName>Startups</fullName>
+                <default>false</default>
+                <label>Startups</label>
+            </value>
+            <value>
+                <fullName>Students</fullName>
+                <default>false</default>
+                <label>Students</label>
+            </value>
+            <value>
+                <fullName>Companies</fullName>
+                <default>false</default>
+                <label>Companies</label>
+            </value>
+            <value>
+                <fullName>Farmers</fullName>
+                <default>false</default>
+                <label>Farmers</label>
+            </value>
+            <value>
+                <fullName>Individuals</fullName>
+                <default>false</default>
+                <label>Individuals</label>
+            </value>
+            <value>
+                <fullName>Corporates</fullName>
+                <default>false</default>
+                <label>Corporates</label>
+            </value>
+            <value>
+                <fullName>Agri Tech Startup</fullName>
+                <default>false</default>
+                <label>Agri Tech Startup</label>
+            </value>
+            <value>
+                <fullName>Research Institutions</fullName>
+                <default>false</default>
+                <label>Research Institutions</label>
+            </value>
+            <value>
+                <fullName>MSMEs</fullName>
+                <default>false</default>
+                <label>MSMEs</label>
+            </value>
+            <value>
+                <fullName>EVOEMs</fullName>
+                <default>false</default>
+                <label>EVOEMs</label>
+            </value>
+            <value>
+                <fullName>Charging Infra Providers</fullName>
+                <default>false</default>
+                <label>Charging Infra Providers</label>
+            </value>
+            <value>
+                <fullName>Project developers</fullName>
+                <default>false</default>
+                <label>Project developers</label>
+            </value>
+            <value>
+                <fullName>Dairy Farmers</fullName>
+                <default>false</default>
+                <label>Dairy Farmers</label>
+            </value>
+            <value>
+                <fullName>Dairy</fullName>
+                <default>false</default>
+                <label>Dairy</label>
+            </value>
+            <value>
+                <fullName>Private Dairy Processors</fullName>
+                <default>false</default>
+                <label>Private Dairy Processors</label>
+            </value>
+            <value>
+                <fullName>State Governments</fullName>
+                <default>false</default>
+                <label>State Governments</label>
+            </value>
+            <value>
+                <fullName>Industries</fullName>
+                <default>false</default>
+                <label>Industries</label>
+            </value>
+            <value>
+                <fullName>Solar Developers</fullName>
+                <default>false</default>
+                <label>Solar Developers</label>
+            </value>
+            <value>
+                <fullName>Urban Local Bodies</fullName>
+                <default>false</default>
+                <label>Urban Local Bodies</label>
+            </value>
+            <value>
+                <fullName>Environmental Startups</fullName>
+                <default>false</default>
+                <label>Environmental Startups</label>
+            </value>
+            <value>
+                <fullName>Large Enterprises</fullName>
+                <default>false</default>
+                <label>Large Enterprises</label>
+            </value>
+            <value>
+                <fullName>R&amp;D Institutions</fullName>
+                <default>false</default>
+                <label>R&amp;D Institutions</label>
+            </value>
+            <value>
+                <fullName>Startups (for Component C) Battery</fullName>
+                <default>false</default>
+                <label>Startups (for Component C) Battery</label>
+            </value>
+            <value>
+                <fullName>OEMs</fullName>
+                <default>false</default>
+                <label>OEMs</label>
+            </value>
+            <value>
+                <fullName>Tier 1 Suppliers</fullName>
+                <default>false</default>
+                <label>Tier 1 Suppliers</label>
+            </value>
+            <value>
+                <fullName>Startups (with manufacturing capacity)</fullName>
+                <default>false</default>
+                <label>Startups (with manufacturing capacity)</label>
+            </value>
+            <value>
+                <fullName>Municipalities</fullName>
+                <default>false</default>
+                <label>Municipalities</label>
+            </value>
+            <value>
+                <fullName>FPOs</fullName>
+                <default>false</default>
+                <label>FPOs</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

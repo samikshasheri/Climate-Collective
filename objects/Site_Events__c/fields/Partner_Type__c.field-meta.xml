@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Partner_Type__c</fullName>
+    <label>Partner Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Anchor Partner</fullName>
+                <default>false</default>
+                <label>Anchor Partner</label>
+            </value>
+            <value>
+                <fullName>Supporting Partner</fullName>
+                <default>false</default>
+                <label>Supporting Partner</label>
+            </value>
+            <value>
+                <fullName>Strategic Partner</fullName>
+                <default>false</default>
+                <label>Strategic Partner</label>
+            </value>
+            <value>
+                <fullName>Ecosystem Partner</fullName>
+                <default>false</default>
+                <label>Ecosystem Partner</label>
+            </value>
+            <value>
+                <fullName>Sponsor</fullName>
+                <default>false</default>
+                <label>Sponsor</label>
+            </value>
+            <value>
+                <fullName>Knowledge Partner</fullName>
+                <default>false</default>
+                <label>Knowledge Partner</label>
+            </value>
+            <value>
+                <fullName>Technical Partner</fullName>
+                <default>false</default>
+                <label>Technical Partner</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

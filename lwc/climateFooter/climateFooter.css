@@ -1,0 +1,369 @@
+/* -------------------------------
+   Footer container / layout
+   ------------------------------- */
+.footer-container {
+  background: linear-gradient(180deg, #F4F4F4 -3.76%, rgba(218, 226, 130, 0.5) 70.94%, rgba(191, 207, 11, 0.6) 127.91%);
+  border-top-right-radius: 100px;
+  border-top-left-radius: 100px;
+  padding: 40px 80px 30px;
+  font-family: Montserrat;
+}
+
+/* Top section */
+.footer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.logo-nav {
+  display: flex;
+  align-items: center;
+  gap: 200px;
+}
+
+.logo {
+  height: 70px;
+    object-fit: contain;
+}
+
+/* Nav links */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  font-size: 14px;
+}
+
+ .nav-links a {
+  color: #000;
+    text-decoration: none;
+    position: relative;
+    font-weight: 400;
+    font-size: 14px;
+    vertical-align: middle;
+    font-family: "Montserrat", sans-serif !important;
+}
+ .nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: #215a3b;
+  transition: width 0.2s ease;
+} 
+
+ .nav-links a:hover::after {
+  width: 100%;
+} 
+
+/* Address block */
+.footer-address {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14.4px;
+  color: #333;
+  max-width: 480px;
+  cursor: default;
+}
+
+.footer-address p {
+  margin: 0;
+  line-height: 1.35;
+}
+
+.footer-address a {
+  color: #215a3b;
+  text-decoration: none;
+  font-weight: 500;
+  
+}
+
+.footer-address a:hover {
+  text-decoration: underline;
+}
+
+/* Contact button */
+.contact-btn {
+    border-radius: 10px;
+    background: #B2DB0D;
+    padding: 12px 32px;
+    color: #16464C;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 2px 4px 4px 0px #33333340;
+    width: 189px;
+    height: 45px;
+    font-size: 16px;
+}
+
+.contact-btn:hover {
+    background-color: #9dc400;
+}
+
+/* Divider */
+.divider {
+  background: linear-gradient(180deg, #27534A -350%, #666666 200%);
+    border: 2px solid;
+}
+
+/* Bottom Section */
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: #444;
+  gap: 24px;
+}
+
+/* -------------------------------
+   Social icons
+   ------------------------------- */
+.social-icons {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.social-icons img,
+.social-icons svg {
+  width: 36px;
+  height: 36px;
+  display: inline-block;
+  vertical-align: middle;
+  transition: transform .18s ease, opacity .18s ease;
+  -webkit-font-smoothing: antialiased;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+/* X icon visual adjust */
+.social-icons img[src$="x.svg"] {
+  transform: scale(0.92);
+}
+
+.social-icons a:hover img,
+.social-icons a:hover svg {
+  transform: translateY(-3px) scale(1.02);
+  opacity: 0.98;
+}
+ /* ===== TABLET (max-width: 768px) ===== */
+@media screen and (max-width: 768px) {
+    .footer-container {
+        padding: 2rem;
+    }
+
+    .footer-top {
+        flex-direction: column;
+        gap: 2rem;
+        align-items: stretch;
+    }
+
+    .logo-nav {
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+        text-align: center;
+    }
+
+    .logo {
+        height: 50px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem 1.5rem;
+    }
+
+    .nav-links a {
+        font-size: 0.9rem;
+    }
+
+    .contact-btn {
+        align-self: center;
+        width: fit-content;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 2rem;
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-address {
+        order: 1;
+    }
+
+    .social-icons {
+        order: 2;
+        justify-content: center;
+    }
+}
+
+/* ===== MOBILE (max-width: 480px) ===== */
+@media screen and (max-width: 480px) {
+    .footer-container {
+        padding: 1.5rem 1rem;
+    }
+
+    .footer-top {
+        gap: 1.5rem;
+    }
+
+    .logo {
+        height: 45px;
+    }
+
+    .logo-nav {
+        gap: 1.25rem;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .nav-links a {
+        font-size: 0.9rem;
+        padding: 0.5rem;
+    }
+
+    .contact-btn {
+        padding: 0.65rem 1.5rem;
+        font-size: 0.9rem;
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+        width: 47%;
+    }
+
+    .divider {
+        margin: 1.5rem 0;
+    }
+
+    .footer-bottom {
+        gap: 1.5rem;
+    }
+
+    .footer-address p {
+        font-size: 0.9rem;
+        line-height: 1.6;
+    }
+
+    .social-icons {
+        gap: 0.75rem;
+    }
+
+    .social-icons a {
+        width: 40px;
+        height: 40px;
+    }
+
+    .social-icons img {
+        width: 22px;
+        height: 22px;
+    }
+}
+
+/* ===== EXTRA SMALL MOBILE (max-width: 360px) ===== */
+@media screen and (max-width: 360px) {
+    .footer-container {
+        padding: 1.25rem 0.75rem;
+    }
+
+    .logo {
+        height: 40px;
+    }
+
+    .nav-links a {
+        font-size: 0.85rem;
+    }
+
+    .contact-btn {
+        padding: 0.6rem 1.25rem;
+        font-size: 0.85rem;
+    }
+
+    .footer-address p {
+        font-size: 0.9rem;
+    }
+
+    .social-icons a {
+        width: 38px;
+        height: 38px;
+    }
+
+    .social-icons img {
+        width: 20px;
+        height: 20px;
+    }
+
+    .footer-address p {
+    margin: 0 0 10px 0;   
+    line-height: 1.6; 
+}
+
+.footer-address {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 14.4px;
+    color: #333;
+    max-width: 480px;
+}
+
+/* Title */
+.footer-title {
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+/* Address block */
+.address {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* Registration block */
+.registrations {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 8px;
+}
+
+/* Paragraphs */
+.footer-address p {
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Email */
+.footer-email {
+    margin-top: 10px;
+}
+
+.footer-address a {
+    color: #215a3b;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.footer-address a:hover {
+    text-decoration: underline;
+}
+
+
+}

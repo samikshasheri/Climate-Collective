@@ -1,0 +1,15 @@
+{
+  "componentVariants" : [ {
+    "id" : "d366a643-e674-485f-904d-45e06376ff91",
+    "propertyOverrides" : {
+      "componentAttributes" : {
+        "navigationMenuEditorRefresh" : "Investor_Approved_Loggedin_Navigation"
+      }
+    },
+    "targetId" : "1329fb18-f1d9-409c-a03b-fd446e31b96e",
+    "type" : "componentVariant"
+  } ],
+  "developerName" : "Home_Theme_Navigation_Menu_6_Component_Properties",
+  "id" : "d16b1a8a-a2a6-466d-b0f1-dcf86e1a927b",
+  "type" : "experienceVariation"
+}

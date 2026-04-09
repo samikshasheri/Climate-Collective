@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Domain_1__c</fullName>
+    <label>Domain 1</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Decarbonisation</fullName>
+                <default>false</default>
+                <label>Decarbonisation</label>
+            </value>
+            <value>
+                <fullName>Circular Economy</fullName>
+                <default>false</default>
+                <label>Circular Economy</label>
+            </value>
+            <value>
+                <fullName>Adaptation &amp; Resilience</fullName>
+                <default>false</default>
+                <label>Adaptation &amp; Resilience</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

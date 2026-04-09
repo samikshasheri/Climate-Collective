@@ -1,0 +1,115 @@
+<template>
+    <c-dialog is-open={isOpen} show-close-button={isOpen} close-on-overlay-click={isOpen} onclose={handleCancel}
+        width="mdScreen">
+        <c-dialog-header>
+            <c-dialog-title>{modalTitle}</c-dialog-title>
+        </c-dialog-header>
+        <template if:true={isLoading}>
+            <div class="modal-loading-overlay">
+                <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <form class="form-container">
+            <!-- Product Name and description -->
+            <div class="form-group">
+                <div class="field">
+                    <c-label-wrapper required="true"> Product Name</c-label-wrapper>
+                    <c-input-wrapper type="text" name="name" value={formData.name} onchange={handleChange}
+                        validate-on-change="true">
+                    </c-input-wrapper>
+                </div>
+
+                <div class="field">
+                    <c-label-wrapper>Business Model</c-label-wrapper>
+                    <c-custom-select name="businessModel" options={businessModelOptions} value={formData.businessModel}
+                        onselect={handleSelect}>
+                    </c-custom-select>
+                </div>
+            </div>
+
+            <!-- Product Live Checkbox -->
+            <div class="form-group">
+                <div class="checkbox-group field">
+                    <c-input-wrapper type="checkbox" input-size="checkbox" name="productOnMarket"
+                        checked={formData.productOnMarket} onchange={handleChange}
+                        validate-on-change="true"></c-input-wrapper>
+                    <c-label-wrapper>Product is Live</c-label-wrapper>
+                </div>
+
+                <div class="field">
+                    <c-label-wrapper>Launch Date</c-label-wrapper>
+                    <c-input-wrapper type="date" name="periodOfLaunch" value={formData.periodOfLaunch}
+                        disabled={isLaunchDateDisabled} onchange={handleChange}
+                        validate-on-change="true"></c-input-wrapper>
+                </div>
+            </div>
+
+            <!-- Key Features, Use Cases -->
+            <div class="form-group">
+                <div class="field">
+                    <c-label-wrapper required="true"> Key Features</c-label-wrapper>
+                    <c-textarea-wrapper name="keyFeatures" value={formData.keyFeatures} placeholder="List key features"
+                        onchange={handleChange} validate-on-blur="true"></c-textarea-wrapper>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="field">
+                    <c-label-wrapper>Use Cases</c-label-wrapper>
+                    <c-textarea-wrapper name="useCases" value={formData.useCases} placeholder="Describe use cases"
+                        onchange={handleChange} validate-on-blur="true"></c-textarea-wrapper>
+                </div>
+            </div>
+
+            <!-- File Uploads -->
+            <div class="form-group">
+                <div class="field">
+                    <c-label-wrapper required="true"> <template if:false={formData.id}></template>
+                        Intro Image (jpg/png) or Video (mp4)</c-label-wrapper>
+                    <c-input-wrapper name="introductoryOfProduct" type="file" onchange={handleFileChange}
+                        accept=".jpg, .png, .mp4">
+                    </c-input-wrapper>
+                </div>
+
+                <div class="field">
+                    <c-label-wrapper required="true"> <template if:false={formData.id}></template>
+                        Case Study</c-label-wrapper>
+                    <c-input-wrapper name="caseStudies" type="file" onchange={handleFileChange}
+                        accept=".pdf, .docx, .xlsx, .xls, .ppt, .pptx">
+                    </c-input-wrapper>
+                </div>
+            </div>
+
+            <!-- Other Fields -->
+            <div class="form-group">
+                <div class="field">
+                    <c-label-wrapper>Customer Testimonials</c-label-wrapper>
+                    <c-textarea-wrapper name="customerTestimonials" value={formData.customerTestimonials}
+                        placeholder="Customer feedback" onchange={handleChange}
+                        validate-on-blur="true"></c-textarea-wrapper>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="field">
+                    <c-label-wrapper required="true"> Description</c-label-wrapper>
+                    <c-textarea-wrapper name="description" value={formData.description} onchange={handleChange}
+                        validate-on-blur="true">
+                    </c-textarea-wrapper>
+                </div>
+            </div>
+            <div>
+                <div class="field">
+                    <c-label-wrapper>Competitors in the industry</c-label-wrapper>
+                    <c-textarea-wrapper name="competitors" value={formData.competitors} placeholder="List competitors"
+                        onchange={handleChange} validate-on-blur="true"></c-textarea-wrapper>
+                </div>
+            </div>
+        </form>
+
+        <!-- Buttons -->
+        <c-dialog-footer>
+            <c-button-wrapper variant="outline" onclick={closeDialog}>Cancel</c-button-wrapper>
+            <c-button-wrapper onclick={handleSubmit} disabled={isLoading}>Save</c-button-wrapper>
+        </c-dialog-footer>
+    </c-dialog>
+</template>

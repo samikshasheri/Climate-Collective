@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "b6071f64-4be9-4780-9e47-302ed5c6ad0c",
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "configurationTags" : [ ],
+  "devName" : "Badge_Received_Related_List__c",
+  "id" : "00e71fd6-92de-4b14-818b-d301508a5311",
+  "label" : "Badge Received Related List",
+  "routeType" : "relatedlist-0W2",
+  "type" : "route",
+  "urlPrefix" : "RecognitionBadge"
+}

@@ -1,0 +1,82 @@
+{
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "componentName" : "siteforce:dynamicLayout",
+  "dataProviders" : [ ],
+  "id" : "162bae98-e2a7-4929-b6da-36faef5c3f15",
+  "label" : "TICKETS(Cases)",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "background" : "background: rgba(0,0,0,0)",
+        "backgroundOverlay" : "rgba(0,0,0,0.5)",
+        "contentAreaWidth" : 100,
+        "sectionConfig" : {
+          "UUID" : "32bb33ba-bc32-466f-b22a-273c81405d24",
+          "columns" : [ {
+            "UUID" : "91d8722a-a619-4c0c-8696-e3fa559ff02d",
+            "columnKey" : "1",
+            "columnName" : "Column 1",
+            "columnWidth" : "12",
+            "seedComponents" : [ ]
+          } ]
+        },
+        "sectionHeight" : 300
+      },
+      "componentName" : "forceCommunity:section",
+      "id" : "32bb33ba-bc32-466f-b22a-273c81405d24",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : { },
+          "componentName" : "c:climateCases",
+          "id" : "5bbf7e0e-7d2c-46b8-8ecb-9175ddadc014",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        }, {
+          "componentAttributes" : {
+            "clientVersion" : "WebV1",
+            "deploymentName" : "Service_Deployment",
+            "hideChatButtonOnLoad" : "Default",
+            "isExpSiteAuthMode" : false,
+            "scrtUrl" : "https://climatecollectivefoundation.my.salesforce-scrt.com",
+            "siteEndpoint" : "https://climatecollectivefoundation.my.site.com/ESWServiceDeployment1774350183544"
+          },
+          "componentName" : "experience_messaging:embeddedMessaging",
+          "id" : "28ffca08-389b-432d-bac7-3954b2dd7c83",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "91d8722a-a619-4c0c-8696-e3fa559ff02d",
+        "regionLabel" : "Column 1",
+        "regionName" : "1",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "5267f9c0-5324-4b57-a03e-74747dedb81d",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "TICKETS(Cases)"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "77ad5a46-af9e-4490-8007-e2e0df76f763",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "dee122b5-a799-4a40-89cf-c6769c488fb0",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-ticketscases"
+}

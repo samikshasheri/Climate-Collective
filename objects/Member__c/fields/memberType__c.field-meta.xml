@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>memberType__c</fullName>
+    <label>memberType</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Chief Executive Officer</fullName>
+                <default>false</default>
+                <label>Chief Executive Officer</label>
+            </value>
+            <value>
+                <fullName>Chief Operating Officer</fullName>
+                <default>false</default>
+                <label>Chief Operating Officer</label>
+            </value>
+            <value>
+                <fullName>Chief Financial Officer</fullName>
+                <default>false</default>
+                <label>Chief Financial Officer</label>
+            </value>
+            <value>
+                <fullName>Chief Technology Officer</fullName>
+                <default>false</default>
+                <label>Chief Technology Officer</label>
+            </value>
+            <value>
+                <fullName>Chief People Officer</fullName>
+                <default>false</default>
+                <label>Chief People Officer</label>
+            </value>
+            <value>
+                <fullName>Board Of Directors</fullName>
+                <default>false</default>
+                <label>Board Of Directors</label>
+            </value>
+            <value>
+                <fullName>Company Advisor</fullName>
+                <default>false</default>
+                <label>Company Advisor</label>
+            </value>
+            <value>
+                <fullName>Bod</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Bod</label>
+            </value>
+            <value>
+                <fullName>Company adviser</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Company adviser</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

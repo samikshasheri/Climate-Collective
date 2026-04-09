@@ -1,0 +1,145 @@
+:host {
+    display: block;
+    width: 100%;
+    font-family: 'Inter', sans-serif;
+    position: relative;
+    z-index: 9999;
+}
+
+/* Container */
+.dialog-container {
+    pointer-events: none;
+}
+
+.dialog-container.open {
+    pointer-events: auto;
+}
+
+/* Overlay */
+.dialog-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    transition: opacity 180ms ease;
+    pointer-events: none;
+    z-index: 9998;
+}
+
+.dialog-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Dialog Content */
+.dialog-content {
+    position: fixed;
+    left: 50%;
+    top: 56%;
+    transform: translate(-50%, -50%) scale(0.96);
+    z-index: 9999;
+    width: 100%;
+    max-width: 50rem;
+    max-height: 85vh;
+    display: grid;
+    gap: 1rem;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease, transform 180ms ease;
+    overflow: hidden;
+    padding: 2.5rem 1.5rem 1.5rem 1.5rem;
+}
+
+.dialog-scroll {
+    max-height: calc(85vh - 3rem); 
+    overflow-y: auto;
+    padding: 0px 8px 1rem 8px; 
+}
+.dialog-content::-webkit-scrollbar {
+    width: 5px;
+}
+
+.dialog-content::-webkit-scrollbar-thumb {
+    background-color: #8f9398;
+    border-radius: 8px;
+}
+
+.dialog-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+/* Open State */
+.dialog-content.open {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    pointer-events: auto;
+}
+/* Closing State */
+.dialog-content.closing {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.96);
+}
+
+/* Close Button */
+.dialog-close-button {
+    position: absolute;
+    right: 1rem;
+    top: 1rem;
+    z-index: 3;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.dialog-close-button:hover {
+    opacity: 1;
+}
+
+.close-icon {
+    height: 1.25rem;
+    width: 1.25rem;
+    color: black;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .dialog-content {
+        width: calc(100% - 1.5rem);
+        max-width: calc(100% - 1.5rem);
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .dialog-content {
+        top: 53%;
+    }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+    .dialog-overlay {
+        z-index: 99998 !important;
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+    }
+    .dialog-content {
+        top: 50% !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) scale(0.96);
+        z-index: 99999 !important;
+        width: calc(100% - 3rem);
+        max-width: 44rem;
+        max-height: 85vh;
+    }
+    .dialog-content.open {
+        transform: translate(-50%, -50%) scale(1);
+    }
+    .dialog-content.closing {
+        transform: translate(-50%, -50%) scale(0.96);
+    }
+}

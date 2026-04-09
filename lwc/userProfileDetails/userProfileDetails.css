@@ -1,0 +1,516 @@
+@import "c/cssUtility";
+
+:host {
+    display: block;
+    width: 100%;
+    font-family: 'Inter', sans-serif;
+}
+
+svg {
+    width: 16px;
+    color: hsl(var(--muted-foreground));
+}
+
+/* ─────────────────────────────────────────
+   PAGE CONTAINER  (mirrors .page-container)
+───────────────────────────────────────── */
+.page-container {
+
+    background: linear-gradient(to bottom,
+            hsl(var(--background)),
+            hsl(var(--muted) / 0.4));
+}
+
+/* ─────────────────────────────────────────
+   CARD  (mirrors .org-card)
+───────────────────────────────────────── */
+.profile-card {
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    border: 1px solid #B2DB0D;
+    border-radius: 1rem;
+    /* ← keeps cover flush to card top */
+}
+.profile-card:hover {
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+    border-color: #84bd00;
+}
+
+/* ─────────────────────────────────────────
+   COVER  (mirrors .org-header-gradient)
+───────────────────────────────────────── */
+.cover-container {
+    height: 9rem;
+    /* same as org page */
+    background:
+        radial-gradient(1200px 300px at -10% -20%, hsl(var(--primary) / .25), transparent),
+        radial-gradient(800px 300px at 110% 10%, hsl(var(--accent)), transparent);
+
+    position: relative;
+}
+
+/* cover photo fills the entire container */
+.cover-container .image-ratio {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    /* ← was missing, now matches org page */
+    object-fit: fill;
+    /*border-top-left-radius: 20px;
+    border-top-right-radius: 20px;*/
+}
+
+.cover-overlay {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+}
+
+/* camera icon buttons */
+.avatar-button svg,
+.cover-button svg {
+    stroke: hsl(var(--foreground)) !important;
+    stroke-width: 2px;
+    width: 16px;
+}
+
+.cover-button {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background-color: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    border-radius: 50%;
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow:
+        0 1px 3px 0 rgb(0 0 0 / 0.1),
+        0 1px 2px -1px rgb(0 0 0 / 0.1);
+}
+
+/* ─────────────────────────────────────────
+   PROFILE INFO SECTION  (mirrors .org-info)
+───────────────────────────────────────── */
+.profile-info {
+    padding: 1.5rem;
+    border: 1px solid hsl(var(--border));
+}
+
+/* ─────────────────────────────────────────
+   HEADER ROW: left + right buttons
+───────────────────────────────────────── */
+.profile-header-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.5rem;
+    position: relative;
+}
+
+/* LEFT column: avatar + text */
+.profile-left-wrapper {
+    display: flex;
+    gap: 1.5rem;
+    flex-grow: 1;
+    min-width: 0;
+}
+
+/* ─────────────────────────────────────────
+   AVATAR  (mirrors .org-avatar)
+───────────────────────────────────────── */
+.avatar-container {
+    position: relative;
+    width: 5.5rem;
+    height: 5.5rem;
+    border-radius: 9999px;
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.25rem;
+    margin-top: -2.5rem;
+    /* overlaps cover — same as org page */
+    border: 4px solid hsl(var(--background));
+    flex-shrink: 0;
+}
+
+.avatar-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.avatar-button {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background-color: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    border-radius: 50%;
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow:
+        0 1px 3px 0 rgb(0 0 0 / 0.1),
+        0 1px 2px -1px rgb(0 0 0 / 0.1);
+}
+
+/* ─────────────────────────────────────────
+   TEXT DETAILS  (mirrors .org-details)
+───────────────────────────────────────── */
+.profile-left {
+    flex: 1;
+    min-width: 0;
+}
+
+.profile-name {
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+}
+
+/* ─────────────────────────────────────────
+   ROLE BADGES
+───────────────────────────────────────── */
+.role-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 0.25rem;
+}
+
+.role-badge {
+    padding: 4px 10px;
+    font-size: 12px;
+    border-radius: 999px;
+    background: #F1F8EB;
+    color: #0a3a3f;
+    font-weight: 500;
+}
+
+.role-badge.primary {
+    background: #B2DB0D;
+    color: #0a3a3f;
+    font-weight: 600;
+}
+
+/* ─────────────────────────────────────────
+   DESCRIPTION / ABOUT ME
+───────────────────────────────────────── */
+.org-description {
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: hsl(var(--muted-foreground));
+}
+
+.read-more {
+    color: #0176d3;
+    cursor: pointer;
+    font-weight: 600;
+    margin-top: 6px;
+    display: inline-block;
+}
+
+.read-more:hover {
+    text-decoration: underline;
+}
+
+/* ─────────────────────────────────────────
+   CONTACT INFO
+───────────────────────────────────────── */
+.contact-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    color: hsl(var(--muted-foreground));
+}
+
+.contact-info span {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+/* ─────────────────────────────────────────
+   ACTION BUTTONS  (mirrors .org-buttons)
+───────────────────────────────────────── */
+.profile-buttons {
+    margin-top: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex-shrink: 0;
+    z-index: 1;
+}
+
+.profile-buttons c-button-wrapper {
+    --button-padding: 0.5rem 0.75rem;
+    font-size: 0.75rem;
+}
+
+/* ─────────────────────────────────────────
+   STATS  (mirrors .profile-stats in org)
+───────────────────────────────────────── */
+.profile-stats {
+    margin-top: 1rem;
+    display: flex;
+    gap: 1rem;
+    padding: 0;
+}
+
+.profile-stats a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    border: 1px solid #B2DB0D;
+    padding: 1rem;
+    text-decoration: none;
+    color: inherit;
+    width: 100%;
+}
+
+.profile-stats a:hover {
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+    border-color: #84bd00;
+}
+
+.profile-stats .count {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.profile-stats .label {
+    font-size: 0.875rem;
+    color: hsl(var(--muted-foreground));
+}
+
+/* ─────────────────────────────────────────
+   MODALS
+───────────────────────────────────────── */
+.modal-content {
+    text-align: center;
+}
+
+.modal-icon {
+    font-size: 64px;
+    margin-bottom: 24px;
+    animation: bounce 0.6s ease-in-out;
+}
+
+.modal-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 16px;
+    line-height: 1.3;
+}
+
+.modal-message {
+    font-size: 16px;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 32px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 12px;
+    flex-direction: column;
+}
+
+.modal-btn {
+    padding: 14px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: 100%;
+}
+
+.modal-btn-primary {
+    background: #B2DB0D;
+    color: white;
+}
+
+.modal-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(102, 126, 234, 0.4);
+}
+
+.modal-btn-secondary {
+    background: white;
+    color: #B2DB0D;
+    border: 2px solid #B2DB0D !important;
+}
+
+.modal-btn-secondary:hover {
+    background: #f8f9ff;
+    transform: translateY(-2px);
+}
+
+/* ─────────────────────────────────────────
+   RESPONSIVE — MOBILE  (≤ 576px)
+───────────────────────────────────────── */
+@media (max-width: 576px) {
+    .page-container {
+        padding: 0;
+    }
+
+    .profile-card {
+        border-radius: 0;
+    }
+
+    .profile-info {
+        padding: 0.75rem 1rem;
+    }
+
+    .profile-header-info {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .profile-left-wrapper {
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+    }
+
+    .profile-left {
+        width: 100%;
+        max-width: 100%;
+        text-align: left;
+    }
+
+    .profile-name {
+        text-align: left;
+        margin: 0.25rem 0 0;
+    }
+
+    .org-description {
+        text-align: left;
+    }
+
+    .role-badges {
+        justify-content: flex-start;
+    }
+
+    .contact-info {
+        justify-content: flex-start;
+    }
+
+    .profile-buttons {
+        width: 100%;
+        margin-top: 1rem;
+    }
+
+    c-button-wrapper,
+    c-dialog-footer,
+    c-link-organization-modal,
+    c-share-options-modal {
+        width: 100%;
+    }
+
+    .profile-stats {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .profile-stats a {
+        width: 46%;
+    }
+
+    .modal-message {
+        font-size: 14px;
+    }
+}
+
+/* ─────────────────────────────────────────
+   RESPONSIVE — TABLET+  (≥ 768px)
+───────────────────────────────────────── */
+@media (min-width: 768px) {
+    .profile-buttons {
+        position: static;
+    }
+}
+
+.dropdown {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    /* z-index: 50; */
+}
+
+.dropdown-content {
+    position: absolute;
+    right: 16px;
+    top: 3rem;
+    background: white;
+    min-width: 180px;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transform: translateY(-8px);
+
+    transition:
+        max-height 0.3s ease,
+        opacity 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* Active State */
+.dropdown.active .dropdown-content {
+    max-height: 200px;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.dropdown-item {
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.dropdown-item:hover {
+    background: #f4f6f9;
+}
+
+/* Edit Profile Modal Spacing */
+.edit-profile-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem; /* clean vertical spacing between fields */
+}
+
+.edit-profile-form > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem; /* spacing between label and input */
+}

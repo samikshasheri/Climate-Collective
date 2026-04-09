@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "4c9b5545-233c-48e4-aef1-efdc02893a7e",
+  "appPageId" : "41f2b753-5caf-4cf8-b8fd-7e6ea7d792a5",
+  "configurationTags" : [ ],
+  "devName" : "Acceleration_programs_Related_List__c",
+  "id" : "41e1e330-f5e1-4d24-9cdb-8556ba834567",
+  "label" : "Acceleration programs Related List",
+  "objectApiName" : "Acceleration_programs__c",
+  "routeType" : "relatedlist-a0G",
+  "type" : "route",
+  "urlPrefix" : "acceleration-programs"
+}

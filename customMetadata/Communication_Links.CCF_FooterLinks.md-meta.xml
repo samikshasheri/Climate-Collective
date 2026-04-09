@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>CCF_FooterLinks</label>
+    <protected>false</protected>
+    <values>
+        <field>Address__c</field>
+        <value xsi:type="xsd:string">H.No.7-5-75/1, Pavan Sagar Apts, Near Panduranga Temple,
+Pandurangapuram, Visakhapatnam, Andhra Pradesh, 530003</value>
+    </values>
+    <values>
+        <field>Email__c</field>
+        <value xsi:type="xsd:string">info@climatecollective.net</value>
+    </values>
+    <values>
+        <field>Instagram__c</field>
+        <value xsi:type="xsd:string">https://www.instagram.com/wearemosambi/</value>
+    </values>
+    <values>
+        <field>LinkedIn__c</field>
+        <value xsi:type="xsd:string">https://www.linkedin.com/company/mosambiforclimate/</value>
+    </values>
+    <values>
+        <field>Phone_number__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Support_Email__c</field>
+        <value xsi:nil="true"/>
+    </values>
+</CustomMetadata>

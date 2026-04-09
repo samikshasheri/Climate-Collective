@@ -1,0 +1,23 @@
+<template>
+    <section class="about-wrapper">
+        <!-- LEFT: Content -->
+        <div class="title-content">
+            <h2 class="about-title">{title}</h2>
+        </div>
+        <div class="content-col">
+            <div class="about-text">
+                <template for:each={lines} for:item="ln">
+                    <p key={ln} class="about-line">{ln}</p>
+                </template>
+            </div>
+             <!-- RIGHT: Image -->
+            <div class="image-col">
+                <div class="image-card">
+                    <img src={imageUrl} alt={imageAlt} class="about-image" />
+                </div>
+            </div>
+        </div>
+
+       
+    </section>
+</template>

@@ -1,0 +1,15 @@
+{
+  "componentVariants" : [ {
+    "id" : "554e69a4-f088-474b-a399-44d3e85067e7",
+    "propertyOverrides" : {
+      "componentAttributes" : {
+        "customizableUserProfileMenuEditor" : "Not_Approved_Investor_User_Profile_Name"
+      }
+    },
+    "targetId" : "73ae68e7-5879-4df1-9d81-983156db9f82",
+    "type" : "componentVariant"
+  } ],
+  "developerName" : "Default_Customizable_User_Profile_Menu_Component_Properties",
+  "id" : "47d34928-a240-466d-8650-c808aba18b5c",
+  "type" : "experienceVariation"
+}

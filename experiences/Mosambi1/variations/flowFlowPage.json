@@ -1,0 +1,13 @@
+{
+  "componentVariants" : [ {
+    "id" : "281aedf9-f0e7-4528-9046-9c61a1e1e669",
+    "propertyOverrides" : {
+      "activeViewId" : "5d4db83e-30c1-4815-ac01-6a4787ef11c2"
+    },
+    "targetId" : "23508bb2-6279-4693-89aa-ea13a53ae12b",
+    "type" : "componentVariant"
+  } ],
+  "developerName" : "Flow_Flow_Page",
+  "id" : "9c44592e-cca1-4691-92c2-e51cc95ac9b4",
+  "type" : "experienceVariation"
+}
